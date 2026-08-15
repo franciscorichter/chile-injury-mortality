@@ -176,14 +176,30 @@ could not be tied to a script at all.
   **superseded**: `R/41` still writes it, and `R/16` needs it as the comparator
   that produces the 0.44-against-0.96 calibration argument.
 
-## 6. Not executed during this update
+## 6. Not executed during this update — and one provenance caveat
 
 `R/16_figure1_surface.R` (the BYM Figure-1 surface; several 345-level MRF/BYM
-fits) was still running when this commit was made, so the results that depend
-on it were not re-verified here: Figure 1 itself, the LISA v3 outputs of `R/13`
-(Tables S23–S24, Figure 5), and the surface-selection numbers quoted in Methods.
-`R/25_temporal_dependence.R` (Tables S19–S21, Figure S14; 30–90 minutes) was
-not run at all. Everything else above carries a ✅ or an explicit raw-data gate.
+fits) was still running when this section was written, so the results that
+depend on it have not been re-verified here: Figure 1 itself, the LISA v3
+outputs of `R/13` (Tables S23–S24, Figure 5), and the surface-selection numbers
+quoted in Methods. `R/25_temporal_dependence.R` (Tables S19–S21, Figure S14;
+30–90 minutes) was not run at all. Everything else above carries a ✅ or an
+explicit raw-data gate.
+
+> ⚠ **Provenance caveat on two tracked figures.**
+> `outputs/figures/fig_horizontal_chile_v3.png` (Figure 1) and
+> `outputs/figures/fig_lisa_clusters_v3.png` (Figure 5) were added in commit
+> `2fdb799` as **copies of the published renders from the manuscript tree**,
+> not as products of a `run_all.R` execution in this repository. They are
+> byte-identical to the figures in the paper, so what the repository ships is
+> correct; but the claim "this pipeline regenerates them" is, for these two
+> files only, **not yet verified here**. The supporting tables they would be
+> accompanied by — `comuna_stab_rate_bym.csv`, `fig1_caption_numbers.csv`,
+> `lisa_summary_v3.csv`, `lisa_clusters_named_v3.csv` — are correspondingly
+> absent from `outputs/tables/` and `data/derived/`, which is the tell.
+> Running `Rscript run_all.R 12 16 13 50` regenerates all of them and should
+> overwrite both PNGs; until someone does that and confirms, treat these two
+> as **shipped artefacts rather than reproduced ones**.
 
 ---
 
