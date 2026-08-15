@@ -45,28 +45,36 @@ STEPS <- rbind.data.frame(
  c("09","R/09_descriptive_screen.R",               "med",  "no", "Non-spatial 28-cell screen, VIFs (Table S3, Fig S11)"),
  c("10","R/10_primary_spatial_models.R",           "slow", "no", "PRIMARY spatially adjusted models (Table 1, Fig 4, S5, S6)"),
  c("11","R/11_spatialplus.R",                      "med",  "no", "Spatial+ re-estimate (Table 2 block)"),
- c("12","R/12_car_bym_models.R",                   "slow", "no", "CAR / BYM areal models (not yet in the manuscript)"),
- c("13","R/13_moran_global_local.R",               "med",  "no", "Global Moran + LISA (r3 round; see RESULTS_MAP)"),
- c("14","R/14_focal_suicide_model.R",              "fast", "no", "Focal suicide mixed model (Figure 5, Figure S10, Table S2)"),
+ c("12","R/12_car_bym_models.R",                   "slow", "no", "CAR / ICAR / BYM areal models (Tables S15-S18, Fig S13)"),
+ c("16","R/16_figure1_surface.R",                  "slow", "no", "Small-area surface selection + FIGURE 1 (BYM surface)"),
+ c("13","R/13_moran_global_local.R",               "med",  "no", "Global Moran + LISA v3 (Figure 5, Tables S23-S24)"),
+ c("14","R/14_focal_suicide_model.R",              "fast", "no", "Focal suicide mixed model (Figure 6, Figure S10)"),
  c("15","R/15_diagnostics_concurvity_dispersion.R","med",  "no", "Concurvity, dispersion, basis adequacy (Table 2 rows)"),
- c("20","R/20_panel_spatiotemporal.R",             "slow", "no", "Spatio-temporal panel GAMMs (Table S13)"),
+ c("17","R/17_focal_coefficients.R",               "med",  "no", "Focal-model coefficient table (Table S2)"),
+ c("20","R/20_panel_spatiotemporal.R",             "slow", "no", "Spatio-temporal panel GAMMs (Table S12)"),
  c("21","R/21_poverty_waves.R",                    "med",  "no", "Wave-matched poverty refits (Table S9)"),
- c("22","R/22_seasonality_harmonic.R",             "fast", "no", "Harmonic seasonal model (Figure 6, Table S4)"),
+ c("22","R/22_seasonality_harmonic.R",             "med",  "no", "Harmonic seasonal model + profile-likelihood CIs (Fig 7, S4, S22)"),
  c("23","R/23_temporal_windows.R",                 "slow", "no", "Six-period replication + robustness master"),
  c("24","R/24_period_interaction_and_trends.R",    "slow", "no", "Period interactions, COVID, yearly gradient (Table S7)"),
- c("30","R/30_maup_scale.R",                       "fast", "no", "MAUP three-scale re-estimates (Table S15)"),
- c("31","R/31_specification_sensitivity_evalues.R","med",  "no", "All-subsets sensitivity + E-values (Table S14)"),
+ c("25","R/25_temporal_dependence.R",              "slow", "no", "Residual temporal dependence, AR(1), block bootstrap (S19-S21, Fig S14)"),
+ c("30","R/30_maup_scale.R",                       "fast", "no", "MAUP three-scale + fixed-metric columns (Table S14)"),
+ c("31","R/31_specification_sensitivity_evalues.R","med",  "no", "All-subsets sensitivity + E-values (Table S13)"),
  c("32","R/32_measured_mechanisms.R",              "med",  "no", "Altitude + facility density (Table S10)"),
  c("40","R/40_undetermined_intent.R",              "med",  "no", "Undetermined-intent sensitivity (Table S11)"),
- c("41","R/41_descriptives_and_rates.R",           "med",  "no", "Regional ASR, stabilized rates, Figures S4-S8 (Table S1)"),
- c("50","R/50_figures.R",                          "med",  "part","Figures 1, 2, 4, S9, S11, S12 (S1-S3 need the raw data)"),
+ c("41","R/41_descriptives_and_rates.R",           "med",  "no", "Regional ASR, superseded surface, Figures S4-S8 (Table S1)"),
+ c("50","R/50_figures.R",                          "med",  "part","Figures 2, 4, 5, S9, S11, S12 (S1-S3 need the raw data)"),
  c("51","R/51_tables.R",                           "fast", "no", "LaTeX table fragments (Tables 1, 2, S6, S7)"),
  stringsAsFactors = FALSE)
 names(STEPS) <- c("step", "script", "speed", "raw", "what")
 
 ## Order matters: 41 writes comuna_stab_rate.csv, 09/10 write the tables that
 ## 13, 24, 50 and 51 read.
-DEFAULT <- c("03","41","09","10","11","13","14","15","21","22","30","31","32","40","24","23","50","51","04")
+## Order matters. 12 -> 16 -> 13 -> 50 is a hard chain: 12 builds the comuna
+## adjacency graph, 16 fits the BYM surface of Figure 1 from it and writes
+## comuna_stab_rate_bym.csv, 13 runs LISA on that surface, 50 maps it.
+## 20 must precede 25 (which reads the fitted panel models).
+DEFAULT <- c("03","41","09","10","11","15","14","17","12","16","13",
+             "21","22","30","31","32","40","24","23","20","25","50","51","04")
 FAST    <- c("03","14","22","30","51")
 ALL     <- STEPS$step
 

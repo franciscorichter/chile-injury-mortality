@@ -2,21 +2,26 @@
 ## ---------------------------------------------------------------------------
 ## 50_figures.R  — the manuscript figures not produced by their analysis script
 ##
-## PAPER FIGURES PRODUCED HERE
-##   * Figure 1   fig_horizontal_chile_v2.png  (Chile laid along its latitude)
+## PAPER FIGURES PRODUCED HERE  (final manuscript numbering)
+##   * Figure 2   fig_covariates.png           (social covariates along latitude)
 ##   * Figure 4   fig_matrix_spatial.png       (spatially adjusted matrix)
+##   * Figure 5   fig_lisa_clusters_v3.png     (LISA clusters, BYM surface)
+##   * Figure S9  fig_sex_effects.png          (exploratory sex-stratified model)
 ##   * Figure S11 fig_covariate_matrix.png     (non-spatial descriptive matrix)
 ##   * Figure S12 fig_undetermined.png         (undetermined-intent deaths)
-##   * Figure S9  fig_sex_effects.png          (exploratory sex-stratified model)
 ##   * fig_poverty_waves.png                   (covariate timing, supports S9)
-##   * fig_lisa_clusters.png                   (LISA map, r3 round — see RESULTS_MAP)
 ##   * Figures S1-S3 fig_eda_*.png             (RAW-DATA GATED, last section)
 ##
 ## FIGURES PRODUCED ELSEWHERE
-##   Figure 2 (fig_covariates.png)    : see the note in the last section below
-##   Figure 3 (fig_concept)           : TikZ, drawn inline in paper_bmc.tex
-##   Figure 5 / Figure S10            : R/14_focal_suicide_model.R
-##   Figure 6 (fig_seasonality_model) : R/22_seasonality_harmonic.R
+##   Figure 1 (fig_horizontal_chile_v3)  : R/16_figure1_surface.R  (BYM surface)
+##   Figure 3 (fig_concept)              : TikZ, drawn inline in paper_bmc.tex
+##   Figure 6 (fig_glmm_effects) + S10   : R/14_focal_suicide_model.R
+##   Figure 7 (fig_seasonality_model_v2) : R/22_seasonality_harmonic.R
+##   Figure S13 (fig_bym)                : R/12_car_bym_models.R
+##   Figure S14 (fig_temporal_dependence): R/25_temporal_dependence.R
+##
+## REQUIRES R/16 to have run (Figure 5 reads the LISA outputs of R/13, which in
+## turn read the BYM surface written by R/16).
 ##
 ## INPUTS   the derived data plus the outputs/tables/ CSVs written by R/09,
 ##          R/10, R/13 and R/21. Run those first (run_all.R does).
@@ -28,138 +33,15 @@
 source(file.path(if (length(.f)) dirname(.f) else "R", "00_setup.R"))
 
 ## ==========================================================================
-## Figure 1 — Chile laid along its latitude
+## Figure 1 — MOVED to R/16_figure1_surface.R
 ## ==========================================================================
-# AC2 accessibility redesign of Figure 1 (fig_horizontal_chile.png -> fig_horizontal_chile_v2.png).
-# Derived from fig_horizontal_chile.R; analysis pipeline unchanged. Changes are presentational only:
-#   - cause curves distinguished by LINETYPE + DIRECT END-OF-LINE LABELS (ggrepel), not colour alone
-#   - colourblind-safe Okabe-Ito palette for the curves and background points
-#   - background comuna points at substantially higher contrast (alpha 0.08 -> 0.30, larger)
-#   - legend removed (labels are direct); map colourbar unchanged (sequential, luminance-monotone)
-suppressPackageStartupMessages({
-  library(dplyr); library(ggplot2); library(sf); library(mgcv)
-  library(chilemapas); library(patchwork); library(ggrepel)
-})
-sf_use_s2(FALSE)
-
-YRS <- 2002:2023
-nyr <- length(YRS)
-
-## ---------- comuna-level deaths by external cause (panel) — unchanged ----------
-deaths <- read.csv(path_derived("deaths_long.csv"))
-pop    <- read.csv(path_derived("pop_long.csv"))
-
-relab <- c(Suicide="Suicide", Transport="Transport", Falls="Falls",
-           Drowning="Drowning", Poisoning="Accidental poisoning",
-           Fire="Fire/smoke", Homicide="Homicide")
-dc <- deaths %>% filter(year %in% YRS, cause %in% names(relab)) %>%
-  mutate(cause=unname(relab[cause])) %>%
-  group_by(cause, com) %>% summarise(deaths=sum(deaths), .groups="drop")
-
-ppy <- pop %>% filter(year %in% YRS) %>% group_by(com) %>%
-  summarise(py=sum(pop), .groups="drop")
-
-cs <- read.csv(path_derived("comuna_suicide.csv"))[,c("com","lat")]
-causes <- c("Suicide","Falls","Drowning","Fire/smoke","Accidental poisoning","Transport","Homicide")
-cc <- expand.grid(cause=causes, com=cs$com) %>%
-  left_join(dc, by=c("cause","com")) %>%
-  left_join(cs, by="com") %>%
-  left_join(ppy, by="com") %>%
-  mutate(deaths=ifelse(is.na(deaths),0,deaths), south=-lat,
-         rate=deaths/py*1e5, cause=factor(cause, levels=causes)) %>%
-  filter(!is.na(py) & py>0)
-
-## smooth each cause vs latitude (quasi-Poisson GAM, person-year offset) — unchanged
-grid <- data.frame(south=seq(min(cc$south),max(cc$south),length=250), py=1e5*nyr)
-pred <- bind_rows(lapply(causes, function(k){
-  m <- gam(deaths ~ s(south,k=6) + offset(log(py)), family=quasipoisson, data=subset(cc,cause==k))
-  g <- grid; p <- predict(m,g)
-  data.frame(south=g$south, cause=k, rate=exp(p)/nyr)
-}))
-pred$cause <- factor(pred$cause, levels=causes)
-
-## ---------- NEW: Okabe-Ito colourblind-safe palette + linetypes ----------
-PAL_OI <- c("Suicide"="#000000",              # black: the signature cause
-            "Drowning"="#0072B2",             # blue
-            "Fire/smoke"="#D55E00",           # vermillion
-            "Accidental poisoning"="#E69F00", # orange
-            "Transport"="#56B4E9",            # sky blue
-            "Homicide"="#CC79A7",             # reddish purple
-            "Falls"="#009E73")                # bluish green
-LTY <- c("Suicide"="solid", "Falls"="dotted", "Drowning"="longdash",
-         "Fire/smoke"="dashed", "Accidental poisoning"="dotdash",
-         "Transport"="twodash", "Homicide"="31")   # "31": long dash-short gap
-LWD <- c("Suicide"=1.6, "Falls"=0.9, "Drowning"=1.0, "Fire/smoke"=1.0,
-         "Accidental poisoning"=1.0, "Transport"=1.0, "Homicide"=1.0)
-
-## ---------- rotated (horizontal) Chile map — unchanged apart from theme ----------
-geo <- sf::st_as_sf(chilemapas::mapa_comunas); geo$com <- as.integer(geo$codigo_comuna)
-crate <- read.csv(path_derived("comuna_stab_rate.csv"))   # empirical-Bayes stabilized comuna ASR (stabilized_rates.R)
-geo <- left_join(geo, crate, by="com")
-geo <- st_transform(geo, 4326)
-geo <- suppressWarnings(st_crop(geo, xmin=-76, xmax=-66, ymin=-56, ymax=-17))  # mainland
-geo <- suppressWarnings(st_cast(st_collection_extract(geo, "POLYGON"), "MULTIPOLYGON"))
-geo <- geo %>% group_by(com, rate) %>% summarise(.groups="drop")
-rot <- st_geometry(geo) * matrix(c(0,-1,1,0), 2, 2)
-co <- st_coordinates(rot); nc <- ncol(co)
-mp <- data.frame(X=co[,1], Y=co[,2],
-                 grp=do.call(paste, c(as.data.frame(co[,3:nc,drop=FALSE]), sep="_")),
-                 rate=pmin(geo$rate[co[,nc]], 25))
-XR <- c(min(cc$south)-0.5, max(cc$south)+0.5)
-
-p_map <- ggplot(mp, aes(X, Y, group=grp, fill=rate)) +
-  geom_polygon(colour="grey85", linewidth=0.05) +
-  scale_fill_gradientn(colours=SEQ_RED, name="Age-standardized\nsuicide rate / 100k", na.value="grey88",
-                       guide=guide_colourbar(title.position="top", title.hjust=0)) +
-  coord_cartesian(xlim=XR, expand=FALSE) +
-  labs(title="The geography of injury death along Chile") +
-  theme_void(base_size=11) +
-  theme(plot.title=element_text(face="bold", hjust=0, colour=INK, margin=margin(b=2)),
-        legend.position="top", legend.justification="left", legend.direction="horizontal",
-        legend.key.width=unit(0.9,"cm"), legend.key.height=unit(0.2,"cm"),
-        legend.title=element_text(size=7.5), legend.text=element_text(size=7),
-        legend.margin=margin(2,0,0,2),
-        plot.margin=margin(4,6,0,6))
-
-## ---------- NEW: direct end-of-line labels ----------
-lab <- pred %>% group_by(cause) %>% slice_max(south, n=1) %>% ungroup() %>%
-  mutate(label=as.character(cause))
-
-p_cur <- ggplot(pred, aes(south, rate, colour=cause)) +
-  geom_point(data=cc, aes(south, rate, colour=cause), alpha=0.30, size=0.5,
-             shape=16, show.legend=FALSE) +
-  geom_line(aes(linetype=cause, linewidth=cause)) +
-  geom_text_repel(data=lab, aes(label=label),
-                  size=2.9, fontface="bold", direction="y", hjust=1,
-                  bg.color="white", bg.r=0.15,
-                  nudge_x=-0.15, xlim=c(XR[2]-9, XR[2]-0.1), ylim=c(0.3, 29.7),
-                  box.padding=0.18, point.padding=0.25, force=2,
-                  segment.size=0.25, segment.colour="grey55",
-                  min.segment.length=0.15, seed=7, show.legend=FALSE) +
-  scale_colour_manual(values=PAL_OI, guide="none") +
-  scale_linetype_manual(values=LTY, guide="none") +
-  scale_linewidth_manual(values=LWD, guide="none") +
-  scale_x_continuous(limits=XR, expand=c(0,0), labels=function(x) paste0(x,"°S")) +
-  coord_cartesian(ylim=c(0,30)) +
-  labs(x="Latitude  →  toward the pole", y="Rate / 100,000 / yr") +
-  theme_suicide(base_size=11) +
-  theme(legend.position="none", plot.margin=margin(0,6,4,6))
-
-fig <- p_map / p_cur + plot_layout(heights=c(1.0, 1.7))
-ggsave(path_fig("fig_horizontal_chile_v2.png"), fig, width=10, height=6.6, dpi=200, bg="white")
-cat("wrote outputs/figures/fig_horizontal_chile_v2.png\n")
-
-## ---------- caption numbers: which causes rise toward the pole (unchanged) ----------
-slope <- sapply(causes, function(k){
-  pk <- pred[pred$cause==k,]
-  north <- mean(pk$rate[pk$south <= quantile(pk$south,0.15)])
-  south <- mean(pk$rate[pk$south >= quantile(pk$south,0.85)])
-  c(north=north, south=south, ratio=south/north)
-})
-cat("\n=== per-cause N (low lat) vs S (high lat) smoothed rate /100k/yr ===\n")
-print(round(t(slope),2))
-
-
+## In the final manuscript the map layer of Figure 1 is a Besag-York-Mollie
+## surface, not the thin-plate s(lon,lat,k=40) one. Fitting that surface needs
+## the comuna adjacency graph from R/12_car_bym_models.R, so the whole figure is
+## produced by R/16_figure1_surface.R section (5), which also writes
+## data/derived/comuna_stab_rate_bym.csv (the input to the LISA analysis below).
+## Nothing to do here.
+message("[50] Figure 1 is produced by R/16_figure1_surface.R (BYM surface). Skipping.")
 ## ==========================================================================
 ## Figure 2 — the three social covariates along latitude
 ## ==========================================================================
@@ -337,7 +219,7 @@ print(R %>% transmute(period, poverty_source, povP=signif(povP,3), povP_spatial=
 
 
 ## ==========================================================================
-## LISA cluster map (r3 round; not yet in the manuscript)
+## Figure 5 — LISA cluster map (v3, against the BYM Figure-1 surface)
 ## ==========================================================================
 # r3c --- LISA cluster maps of Chile (four surfaces, rotated-horizontal layout
 # matching Figure 1 / revision1/ac2/fig1_redesign.R).
@@ -359,8 +241,8 @@ suppressPackageStartupMessages({
 sf_use_s2(FALSE)
 OUT <- DIR_TAB
 
-L <- read.csv(path_tab("lisa_comuna.csv"))
-S <- read.csv(path_tab("lisa_summary.csv"))
+L <- read.csv(path_tab("lisa_comuna_v3.csv"))
+S <- read.csv(path_tab("lisa_summary_v3.csv"))
 
 LEV <- c("High-High","Low-Low","High-Low","Low-High","Not significant")
 PAL <- c("High-High"      = "#D55E00",   # vermillion  (dark-mid)
@@ -461,9 +343,8 @@ fig <- (pa / pb / pc / pd) +
                                              margin=margin(b=4))))
 fig <- fig / patchwork::wrap_elements(legend_only) + plot_layout(heights=c(1.55,1,1,1,0.22))
 
-ggsave(path_fig("fig_lisa_clusters.png"), fig, width=10, height=6.8, dpi=300, bg="white")
-cat("wrote outputs/figures/fig_lisa_clusters.png\n")
-
+ggsave(path_fig("fig_lisa_clusters_v3.png"), fig, width=10, height=6.8, dpi=300, bg="white")
+cat("wrote outputs/figures/fig_lisa_clusters_v3.png\n")
 
 ## ==========================================================================
 ## Figure S9 — exploratory sex-stratified model

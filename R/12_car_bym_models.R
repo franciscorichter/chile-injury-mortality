@@ -2,33 +2,39 @@
 ## ---------------------------------------------------------------------------
 ## 12_car_bym_models.R
 ##
-## PAPER RESULTS PRODUCED
-##   Areal CAR / BYM spatial-dependence models, prepared for Reviewer 3's second
-##   comment. At the time this repository was assembled these results were
-##   COMPLETE but NOT YET MERGED into paper_bmc.tex / additional_file_1.tex
-##   (earmarked for supplement Tables S16-S17) — see docs/RESULTS_MAP.md.
-##
-##   * Adjacency: 345 comunas, 794 contiguity edges, 4 isolates repaired with
-##     k=2 nearest neighbours, 2 bridging edges, 804 edges, one component,
-##     degree median 5 (range 1-12).
-##   * Suicide, six specifications: M0b non-spatial screen (poverty RR 1.220,
-##     AIC 2888.6, Moran I 0.172); M1 TPRS s(lon,lat) (1.238, AIC 2882.0,
-##     I 0.095); M3 MRF/ICAR (1.222, AIC 2844.7, I 0.001, p=0.42);
-##     M4 BYM (1.223, AIC 2715.8, I 0.029, p=0.10); M5 TPRS+iid (1.241).
-##   * BYM variance decomposition: structured SD 0.042, unstructured SD 0.167;
-##     structured share of the fitted SD 0.62; correlation of the fitted
-##     structured field with the M1 TPRS surface 0.877.
-##   * All-cause (seven-cause) BYM comparison and concordance with the primary
-##     spatially adjusted matrix.
+## PAPER RESULTS PRODUCED  (final manuscript)
+##   * Table S15 — construction of the comuna adjacency graph: queen contiguity
+##       on the official polygons gives 847 edges and 4 isolates; each isolate is
+##       linked to its 2 nearest comunas (8 edges), the 2 remaining components
+##       are joined by 1 bridging edge -> 856 edges, one connected component,
+##       degree median 5 (range 1-12, mean 4.96).
+##   * Table S16 — suicide under seven specifications (non-spatial screen, TPRS
+##       surface, iid, ICAR, BYM, TPRS+iid): poverty RR 1.220 / 1.238 / 1.190 /
+##       1.218 / 1.218 / 1.241; AIC 2888.6 / 2882.0 / 3020.7 / 2835.1 / 2714.2 /
+##       2716.7; residual Moran's I 0.172 / 0.095 / 0.271 / -0.013 / 0.016 /
+##       0.083.
+##   * Table S17 — the full 21-cell cause x covariate matrix under ICAR and BYM
+##       beside the thin-plate primary models; all 21 cells agree in direction,
+##       20 of 21 in FDR significance, largest RR shift 0.062.
+##   * Table S18 — fit and residual spatial autocorrelation for every cause under
+##       four specifications, INCLUDING the column that recomputes Moran's I with
+##       the areal effect excluded from the prediction (I = 0.12-0.61, p = 0.001
+##       throughout) — the honest reading that the near-zero areal residuals are
+##       largely mechanical.
+##   * Figure S13 — outputs/figures/fig_bym.png.
+##   * Methods, "Spatial heterogeneity and spatial dependence"; the adjacency
+##       graph is also the input to the Figure 1 BYM surface (R/16).
 ##
 ## INPUTS   data/derived/{deaths_long,pop_long,comuna_suicide,comuna_covariates}.csv
-##          comuna geometries from chilemapas (contiguity from the polygons)
-## OUTPUTS  outputs/tables/adjacency_*.csv, suicide_model_*.csv,
-##          suicide_bym_*.csv, allcause_*.csv and LaTeX table fragments
+##          comuna geometries from chilemapas (queen contiguity via sf::st_intersects)
+## OUTPUTS  outputs/tables/adjacency_*.csv, suicide_model_*.csv, suicide_bym_*.csv,
+##          allcause_*.csv, crosscheck_moran_spdep.csv, tables_S16_S19.tex
 ##          outputs/models/adjacency_nb.rds, suicide_fits.rds (git-ignored)
 ##          outputs/figures/fig_bym.png
 ##
-## SLOW: the BYM / ICAR fits carry 345-level MRF smooths; allow 15-40 minutes.
+## MUST RUN BEFORE R/16 (which needs adjacency_nb.rds for the Figure 1 surface).
+## SLOW: the ICAR/BYM fits carry 345-level MRF smooths; allow 15-40 minutes.
+## Section (7) needs the optional `spdep` package; it is a cross-check only.
 ## ---------------------------------------------------------------------------
 ## --- locate and load the shared setup (paths, theme, helpers) --------------
 .a <- commandArgs(trailingOnly = FALSE)
@@ -112,7 +118,7 @@ LAB3 <- c(zPov="Poverty", zRur="Rurality", zInd="Indigeneity")
 
 
 ## ==========================================================================
-## (1) Comuna adjacency graph: contiguity, isolate repair, bridging
+## (1) Comuna adjacency graph: queen contiguity, isolate repair, bridging (Table S15)
 ## ==========================================================================
 ## r3b / 01_adjacency.R
 ## Build the comuna adjacency (neighbourhood) graph for the MRF/ICAR smooth.
@@ -249,7 +255,7 @@ cat("\nDone (01_adjacency.R).\n")
 
 
 ## ==========================================================================
-## (2) Suicide: six specifications (non-spatial, TPRS, iid, ICAR, BYM, TPRS+iid)
+## (2) Suicide: seven specifications (Table S16)
 ## ==========================================================================
 ## r3b / 02_suicide_models.R
 ## Reviewer 3, comment 2: (a) control for spatial heterogeneity  = s(comuna, bs="re")
@@ -384,7 +390,7 @@ cat("\nDone (02_suicide_models.R).\n")
 
 
 ## ==========================================================================
-## (3) All seven causes: BYM against the primary spatial specification
+## (3) All seven causes under ICAR and BYM (Tables S17-S18)
 ## ==========================================================================
 ## r3b / 03_allcause_bym.R
 ## The spatially explicit specifications refitted for ALL SEVEN injury causes.
@@ -476,7 +482,79 @@ cat("\nDone (03_allcause_bym.R).\n")
 
 
 ## ==========================================================================
-## (4) LaTeX tables
+## (4) Residual Moran's I with the areal effect EXCLUDED (Table S18, last column)
+## ==========================================================================
+## r3b / 07_nore_moran.R
+## Areal-effect-EXCLUDED residual Moran's I for all seven causes, ICAR (M3) and BYM (M4).
+##
+## WHY. With one observation per comuna an areal random effect carries one
+## parameter per area, so it absorbs comuna-level residual structure almost by
+## construction: the near-zero residual Moran's I of the ICAR/BYM fits is largely
+## mechanical. The honest companion statistic recomputes the deviance residuals
+## from the linear predictor with the areal term(s) REMOVED -- i.e. what the
+## covariates plus offset alone leave unexplained, with the coefficients as
+## estimated under the areal model. Theta is held at its fitted value.
+##
+## Reference points already computed (03_allcause_bym.R):
+##   M0b = non-spatial 4-covariate screen; M1 = thin-plate surface.
+## Additional reference computed here:
+##   M0 = non-spatial 3-covariate model (the exact covariate set of M3/M4), so the
+##   _nore column has a like-for-like non-spatial comparator.
+NB  <- readRDS(path_model("adjacency_nb.rds")); nbl <- NB$nb
+
+## deviance residuals of an nb() GAM with the areal smooth(s) dropped from eta
+nore_resid <- function(m, y){
+  tp  <- predict(m, type="terms")
+  are <- which(grepl("comuna", colnames(tp)))
+  stopifnot(length(are) >= 1)
+  eta <- m$linear.predictors - rowSums(tp[, are, drop=FALSE])
+  mu  <- exp(eta); th <- m$family$getTheta(TRUE)
+  dev <- 2*( ifelse(y>0, y*log(y/mu), 0) - (y+th)*log((y+th)/(mu+th)) )
+  sign(y-mu)*sqrt(pmax(dev,0))
+}
+
+res <- data.frame()
+for(t in CAUSES){
+  dd <- mkdat(t)
+  m0 <- gam(deaths~zPov+zRur+zInd+offset(log(expected)),
+            family=nb(), data=dd, method="REML")
+  m3 <- gam(deaths~zPov+zRur+zInd+s(comuna,bs="mrf",xt=list(nb=nbl))+offset(log(expected)),
+            family=nb(), data=dd, method="REML")
+  m4 <- gam(deaths~zPov+zRur+zInd+s(comuna,bs="mrf",xt=list(nb=nbl))+
+              s(comuna,bs="re")+offset(log(expected)),
+            family=nb(), data=dd, method="REML")
+  a0 <- moran(residuals(m0, type="deviance"))
+  fitl <- list(M3=m3, M4=m4)
+  for(nm in c("M3","M4")){
+    m <- fitl[[nm]]
+    full <- moran(residuals(m, type="deviance"))
+    nore <- moran(nore_resid(m, dd$deaths))
+    res <- rbind(res, data.frame(cause=t, model=nm,
+      moran_I=full$I, moran_p=full$p,
+      moran_I_nore=nore$I, moran_p_nore=nore$p,
+      moran_I_M0_3cov=a0$I, moran_p_M0_3cov=a0$p))
+    cat(sprintf("%-10s %-3s  full I=%7.3f (p=%.3f)   areal-excluded I=%6.3f (p=%.3f)   [M0 3-cov I=%.3f]\n",
+                t, nm, full$I, full$p, nore$I, nore$p, a0$I))
+    flush.console()
+  }
+}
+write.csv(res, path_tab("allcause_moran_nore.csv"), row.names=FALSE)
+
+## merge into the existing allcause_moran.csv as extra columns
+mo <- read.csv(path_tab("allcause_moran.csv"))
+add <- res %>% select(cause, model, moran_I_nore, moran_p_nore) %>%
+  pivot_wider(names_from=model, values_from=c(moran_I_nore, moran_p_nore))
+mo2 <- left_join(mo, add, by="cause")
+mo2$moran_I_M0_3cov <- res$moran_I_M0_3cov[match(mo2$cause, res$cause)]
+mo2$moran_p_M0_3cov <- res$moran_p_M0_3cov[match(mo2$cause, res$cause)]
+write.csv(mo2, path_tab("allcause_moran.csv"), row.names=FALSE)
+
+cat("\n=== summary ===\n"); print(res, row.names=FALSE, digits=4)
+cat("\nDone (07_nore_moran.R).\n")
+
+
+## ==========================================================================
+## (5) LaTeX tables S15-S18
 ## ==========================================================================
 ## r3b / 04_tables.R -- publication-ready LaTeX tables S16-S18 from the r3b CSVs.
 suppressPackageStartupMessages({library(dplyr); library(tidyr)})
@@ -529,8 +607,6 @@ sprintf("\\hspace{1em} mean & $%.2f$ \\\\", gv("degree_mean")),
 sprintf("\\hspace{1em} maximum & $%d$ \\\\", gv("degree_max")),
 "\\midrule",
 "\\multicolumn{2}{@{}l@{}}{\\emph{Comunas with no contiguity neighbour, and the link inserted}} \\\\")
-NAMES <- c("05104"="Juan Fern\\'andez","05201"="Isla de Pascua","10206"="Puquelد",
-           "10206"="Puqueld\\'on","11203"="Guaitecas")
 isoS <- iso %>% group_by(comuna_code) %>%
   summarise(d=sprintf("%.0f--%.0f\\,km", min(centroid_dist_km), max(centroid_dist_km)),
             .groups="drop")
@@ -584,56 +660,104 @@ CA <- c("Suicide","Transport","Falls","Drowning","Poisoning","Fire","Homicide")
 CL <- c(Suicide="Suicide", Transport="Transport", Falls="Falls", Drowning="Drowning",
         Poisoning="Acc.\\ poisoning", Fire="Fire/smoke", Homicide="Homicide")
 b4 <- acof %>% filter(model=="M4")
+b3 <- acof %>% filter(model=="M3")
 b1 <- acof %>% filter(model=="M1")
+cmp <- read.csv(path_tab("allcause_m1_vs_m4.csv"))
 s18 <- c(
 "\\begin{table}[htbp]",
 "\\centering\\small",
-paste0("\\caption{\\textbf{Table S18.} All seven injury causes under the BYM specification ",
-"(structured ICAR $+$ unstructured iid comuna effects on the adjacency graph of Table~S16), ",
-"beside the thin-plate-surface primary models of Table~3. Rate ratio per $+1$ SD with $95\\%$ CI; ",
-"$q$ is the Benjamini--Hochberg value across the $21$ cause$\\times$covariate tests within the BYM ",
-"specification. $345$ comunas, 2002--2023; negative-binomial family, offset $=$ log expected count.}"),
-"\\begin{tabular}{@{}llcccc@{}}",
+sprintf(paste0("\\caption{\\textbf{Table S18.} The full cause$\\times$covariate matrix under the two ",
+"adjacency-based areal specifications---an intrinsic conditional autoregressive (ICAR) comuna effect, ",
+"and the BYM combination of that effect with an unstructured comuna effect, both on the graph of ",
+"Table~S16---beside the thin-plate-surface primary models of Table~\\ref{tab:spatmatrix}. ",
+"Rate ratio per $+1$ SD with $95\\%%$ CI; $q$ is the Benjamini--Hochberg value across the $21$ ",
+"cause$\\times$covariate tests \\emph{within} each specification. $345$ comunas, 2002--2023; ",
+"negative-binomial family, offset $=$ log expected count. All $21$ cells agree in direction across ",
+"the three specifications and $20$ of $21$ agree in FDR significance, the exception being ",
+"rurality and accidental poisoning; the largest shift in any rate ratio between the surface and ",
+"the BYM model is $%.3f$.}"), max(cmp$absdiff)),
+"\\begin{tabular}{@{}llcccccc@{}}",
 "\\toprule",
-" & & \\multicolumn{2}{c}{BYM (ICAR $+$ iid)} & \\multicolumn{2}{c}{TPRS surface (primary)} \\\\",
-"\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}",
-"Cause & Covariate & RR ($95\\%$ CI) & $q$ & RR ($95\\%$ CI) & $q$ \\\\",
+" & & \\multicolumn{2}{c}{TPRS surface (primary)} & \\multicolumn{2}{c}{ICAR} & \\multicolumn{2}{c}{BYM (ICAR $+$ iid)} \\\\",
+"\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+"Cause & Covariate & RR ($95\\%$ CI) & $q$ & RR ($95\\%$ CI) & $q$ & RR ($95\\%$ CI) & $q$ \\\\",
 "\\midrule")
 for(t in CA){
   first <- TRUE
   for(v in c("Poverty","Rurality","Indigeneity")){
-    r4 <- b4[b4$cause==t & b4$cov==v,]; r1 <- b1[b1$cause==t & b1$cov==v,]
-    s18 <- c(s18, sprintf("%s & %s & %s & %s & %s & %s \\\\",
-      if(first) CL[t] else "", v, ci(r4$RR,r4$lo,r4$hi), fmtq(r4$q),
-      ci(r1$RR,r1$lo,r1$hi), fmtq(r1$q)))
+    r4 <- b4[b4$cause==t & b4$cov==v,]; r3 <- b3[b3$cause==t & b3$cov==v,]
+    r1 <- b1[b1$cause==t & b1$cov==v,]
+    s18 <- c(s18, sprintf("%s & %s & %s & %s & %s & %s & %s & %s \\\\",
+      if(first) CL[t] else "", v,
+      ci(r1$RR,r1$lo,r1$hi), fmtq(r1$q),
+      ci(r3$RR,r3$lo,r3$hi), fmtq(r3$q),
+      ci(r4$RR,r4$lo,r4$hi), fmtq(r4$q)))
     first <- FALSE
   }
   if(t != tail(CA,1)) s18 <- c(s18, "\\addlinespace")
 }
 s18 <- c(s18, "\\bottomrule", "\\end{tabular}", "\\end{table}", "")
 
-## ---------------- Table S19: residual Moran's I by cause and specification ----
-mo <- adia %>% select(cause, model, moran_I, moran_p) %>%
-  pivot_wider(names_from=model, values_from=c(moran_I,moran_p))
+## ---------------- Table S19: fit and residual autocorrelation by cause -------
+## The fifth column is the ordinary residual Moran's I. The sixth recomputes it
+## with the areal effect EXCLUDED from the linear predictor (07_nore_moran.R):
+## with one observation per comuna an areal random effect absorbs comuna-level
+## residual structure almost by construction, so column five is largely
+## mechanical for the ICAR and BYM rows and must not be read as evidence that
+## spatial dependence has been explained away.
+nore <- read.csv(path_tab("allcause_moran_nore.csv"))
+MOD <- c("M0b","M1","M3","M4")
+MNM <- c(M0b="Non-spatial screen", M1="TPRS surface", M3="ICAR", M4="BYM")
+nr  <- range(nore$moran_I_nore)
+n0  <- range(nore$moran_I_M0_3cov)
+n_exceed <- sum(nore$moran_I_nore > nore$moran_I_M0_3cov)
+stopifnot(all(nore$moran_p_nore <= 0.001))          # caption asserts this
+stopifnot(n_exceed == nrow(nore))                   # caption asserts this
 s19 <- c(
 "\\begin{table}[htbp]",
 "\\centering\\small",
-paste0("\\caption{\\textbf{Table S19.} Residual global Moran's $I$ (deviance residuals; $k=8$ ",
-"nearest-neighbour row-standardized weights, $999$-permutation $p$) for every injury cause under ",
-"four specifications: the non-spatial descriptive screen, the thin-plate-surface primary model, ",
-"the ICAR-only model and the BYM model. The adjacency-based terms remove the residue that the ",
-"continuous surface leaves for suicide, fire/smoke and homicide.}"),
-"\\begin{tabular}{@{}lcccc@{}}",
+sprintf(paste0("\\caption{\\textbf{Table S19.} Fit and residual spatial autocorrelation for every ",
+"injury cause under four specifications: the non-spatial descriptive screen, the ",
+"thin-plate-surface primary model, the ICAR model and the BYM model. EDF is the total effective ",
+"degrees of freedom of the model ($345$ comunas); Moran's $I$ is computed on the deviance residuals ",
+"with $k=8$ nearest-neighbour row-standardized weights and a $999$-permutation $p$. The ICAR model ",
+"lowers the AIC relative to the surface for every cause. Residual Moran's $I$ must be read with care ",
+"once an areal effect is in the model: because that effect carries one parameter per comuna, it ",
+"absorbs comuna-level residual structure almost by construction, so the near-zero values in the ICAR ",
+"and BYM rows of the fifth column are largely mechanical rather than evidence that spatial dependence ",
+"has been explained away. The final column recomputes the same statistic with the areal effect ",
+"\\emph{excluded} from the prediction. It is substantial and highly significant for every cause ",
+"($I=%.2f$--$%.2f$, $p=0.001$ throughout) and in all $%d$ fits it \\emph{exceeds} the residual $I$ of ",
+"the corresponding non-spatial model on the same three covariates ($%.2f$--$%.2f$): estimating the ",
+"covariates alongside an areal term leaves more spatial structure in the covariate part of the ",
+"prediction, not less. The honest reading is therefore that the areal specifications fit better and ",
+"leave the covariate estimates essentially unchanged (Table~S18), not that they eliminate spatial ",
+"dependence. In the BYM fits for transport, drowning, accidental poisoning and homicide the ",
+"unstructured component shrinks to zero effective degrees of freedom, so the BYM model collapses onto ",
+"the ICAR model; for suicide, falls and fire/smoke it instead absorbs the negative-binomial ",
+"overdispersion (the dispersion parameter $\\theta$ diverging), which is the known non-identifiability ",
+"of an area-level unstructured effect and a count-model dispersion parameter when there is one ",
+"observation per area.}"),
+  nr[1], nr[2], nrow(nore), n0[1], n0[2]),
+"\\begin{tabular}{@{}llrrcc@{}}",
 "\\toprule",
-" & Non-spatial screen & TPRS surface & ICAR only & BYM \\\\",
-"Cause & $I$ ($p$) & $I$ ($p$) & $I$ ($p$) & $I$ ($p$) \\\\",
+" & & & & \\multicolumn{2}{c}{Residual Moran's $I$ ($p$)} \\\\",
+"\\cmidrule(lr){5-6}",
+"Cause & Specification & Total EDF & AIC & Full model & Areal effect excluded \\\\",
 "\\midrule")
 for(t in CA){
-  r <- mo[mo$cause==t,]
-  cell <- function(i,p) sprintf("$%.3f$ (%s)", i, sub("^\\$","$",fmtp(p)))
-  s19 <- c(s19, sprintf("%s & %s & %s & %s & %s \\\\", CL[t],
-    cell(r$moran_I_M0b,r$moran_p_M0b), cell(r$moran_I_M1,r$moran_p_M1),
-    cell(r$moran_I_M3,r$moran_p_M3),   cell(r$moran_I_M4,r$moran_p_M4)))
+  first <- TRUE
+  for(k in MOD){
+    r  <- adia[adia$cause==t & adia$model==k,]
+    rn <- nore[nore$cause==t & nore$model==k,]
+    cell_nore <- if(nrow(rn)==1)
+      sprintf("$%.3f$ (%s)", rn$moran_I_nore, sub("^\\$","$",fmtp(rn$moran_p_nore))) else "---"
+    s19 <- c(s19, sprintf("%s & %s & $%.1f$ & $%.1f$ & $%.3f$ (%s) & %s \\\\",
+      if(first) CL[t] else "", MNM[k], r$edf_total, r$aic, r$moran_I,
+      sub("^\\$","$",fmtp(r$moran_p)), cell_nore))
+    first <- FALSE
+  }
+  if(t != tail(CA,1)) s19 <- c(s19, "\\addlinespace")
 }
 s19 <- c(s19, "\\bottomrule", "\\end{tabular}", "\\end{table}", "")
 
@@ -648,7 +772,7 @@ print(sdec, row.names=FALSE, digits=4)
 
 
 ## ==========================================================================
-## (5) Figure
+## (6) Figure S13
 ## ==========================================================================
 ## r3b / 05_figure.R -- Figure S-BYM: heterogeneity vs dependence.
 suppressPackageStartupMessages({library(dplyr); library(tidyr); library(ggplot2);
@@ -672,8 +796,8 @@ pA <- ggplot(eff, aes(-lat, effect, colour=component)) +
   facet_wrap(~component, ncol=1) +
   scale_colour_manual(values=c(SUICIDE, "#6a8caf"), guide="none") +
   scale_x_south() +
-  labs(title="A  BYM components of the suicide model",
-       subtitle="Fitted comuna effects, log scale. The structured term follows geography;\nthe unstructured term is spatially white.",
+  labs(title="A  BYM components, suicide",
+       subtitle="Fitted comuna effects (log scale). The structured term\nfollows geography; the unstructured term is spatially white.",
        x="Latitude", y="Fitted effect (log rate ratio)")
 
 cf <- read.csv(path_tab("suicide_model_coefs.csv")) %>% filter(cov=="Poverty")
@@ -684,10 +808,10 @@ LB <- c(M0b="Non-spatial screen (4 cov.)", M0="Non-spatial (3 cov.)",
 cf$lab <- factor(LB[cf$model], levels=rev(LB[LV]))
 pB <- ggplot(cf, aes(RR, lab)) +
   geom_vline(xintercept=1, colour="grey70", linewidth=.3) +
-  geom_errorbarh(aes(xmin=lo, xmax=hi), height=.18, colour=SUICIDE, linewidth=.5) +
+  geom_errorbar(aes(xmin=lo, xmax=hi), orientation="y", width=.18, colour=SUICIDE, linewidth=.5) +
   geom_point(size=2.1, colour=SUICIDE) +
-  labs(title="B  Suicide poverty association is insensitive to the spatial specification",
-       subtitle="Rate ratio per +1 SD of comuna poverty, 95% CI",
+  labs(title="B  Poverty association by specification",
+       subtitle="Suicide: rate ratio per +1 SD of comuna poverty, 95% CI",
        x="Rate ratio per SD", y=NULL)
 
 md <- read.csv(path_tab("allcause_diagnostics.csv")) %>%
@@ -700,7 +824,8 @@ pC <- ggplot(md, aes(model, moran_I, group=cause, colour=moran_p<0.05)) +
   geom_hline(yintercept=0, colour="grey70", linewidth=.3) +
   geom_line(colour="grey75", linewidth=.35) +
   geom_point(size=1.9) +
-  facet_wrap(~cause, nrow=2) +
+  facet_wrap(~cause, nrow=2, drop=FALSE) +
+  scale_x_discrete(drop=FALSE) +
   scale_colour_manual(values=c(`TRUE`=SUICIDE, `FALSE`="grey55"),
                       labels=c(`TRUE`="p < .05", `FALSE`="n.s."), name=NULL) +
   labs(title="C  Residual spatial autocorrelation by cause and specification",
@@ -710,6 +835,58 @@ pC <- ggplot(md, aes(model, moran_I, group=cause, colour=moran_p<0.05)) +
         legend.position="top")
 
 fig <- (pA | pB) / pC + plot_layout(heights=c(1,1.05))
-ggsave(path_fig("fig_bym.png"), fig, width=11.5, height=9.2, dpi=300, bg="white")
+ggsave(path_fig("fig_bym.png"), fig, width=12, height=9.2, dpi=300, bg="white")
 cat("wrote fig_bym.png\n")
+
+
+## ==========================================================================
+## (7) Cross-check of the adjacency graph and Moran's I against spdep (optional)
+## ==========================================================================
+## r3b / 06_crosscheck.R -- independent verification with spdep (installed for this
+## check only; nothing in the primary deliverable depends on it).
+##   (i)  spdep::poly2nb queen contiguity vs our st_touches graph
+##   (ii) spdep::moran.mc vs our hand-rolled Moran statistic, on both the k=8 NN
+##        weights used throughout the paper and on the CAR adjacency weights
+##   (iii) residual Moran's I on the ADJACENCY weights (the weight matrix the ICAR
+##         model actually uses) for the four suicide specifications
+suppressPackageStartupMessages({library(spdep); library(sf)})
+NB   <- readRDS(path_model("adjacency_nb.rds"))
+fits <- readRDS(path_model("suicide_fits.rds"))
+
+## (i) contiguity cross-check
+sf::sf_use_s2(FALSE)
+gsub_ <- geo[match(base$com, geo$com), ]
+nb_sp <- suppressWarnings(poly2nb(sf::st_geometry(gsub_), queen=TRUE))
+A_sp  <- matrix(0L, N, N)
+for(i in seq_len(N)) if(nb_sp[[i]][1] != 0) A_sp[i, nb_sp[[i]]] <- 1L
+A_mine <- NB$A
+## rebuild our contiguity-only matrix from the degrees file
+deg <- read.csv(path_tab("adjacency_degrees.csv"))
+cat(sprintf("(i) spdep::poly2nb edges = %d ; our st_intersects edges = %d ; identical = %s\n",
+            sum(A_sp)/2, sum(deg$n_neighbours_contiguity)/2,
+            sum(A_sp)/2 == sum(deg$n_neighbours_contiguity)/2))
+cat(sprintf("    spdep isolates = %d ; ours = %d\n",
+            sum(rowSums(A_sp)==0), sum(deg$n_neighbours_contiguity==0)))
+
+## (ii)+(iii) Moran on two weight conventions
+lw_knn <- nb2listw(knn2nb(knearneigh(as.matrix(base[,c("LON","LAT")]), k=8)),
+                   style="W")
+lw_adj <- mat2listw(A_mine, style="W")
+res <- data.frame()
+for(nm in names(fits)){
+  m <- fits[[nm]]; if(inherits(m,"try-error")) next
+  r <- residuals(m, type="deviance")
+  set.seed(7); a <- moran.mc(r, lw_knn, nsim=999, alternative="greater")
+  set.seed(7); b <- moran.mc(r, lw_adj, nsim=999, alternative="greater")
+  mine <- moran(r)
+  res <- rbind(res, data.frame(model=nm,
+    I_knn8_manual=mine$I, p_knn8_manual=mine$p,
+    I_knn8_spdep=as.numeric(a$statistic), p_knn8_spdep=a$p.value,
+    I_adjacency_spdep=as.numeric(b$statistic), p_adjacency_spdep=b$p.value))
+}
+res$absdiff_knn8 <- abs(res$I_knn8_manual - res$I_knn8_spdep)
+print(res, row.names=FALSE, digits=4)
+cat(sprintf("\n(ii) max |I_manual - I_spdep| on k=8 NN weights = %.2e\n", max(res$absdiff_knn8)))
+write.csv(res, path_tab("crosscheck_moran_spdep.csv"), row.names=FALSE)
+cat("\nDone (06_crosscheck.R).\n")
 

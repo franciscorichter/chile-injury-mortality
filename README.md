@@ -2,10 +2,10 @@
 
 Replication code and derived data for
 
-> **Decomposing the Latitude Gradient of Injury-Cause Mortality across Chile's
-> Comunas, 2002–2023: an ecological study**
+> **The Latitude Gradient of Injury-Cause Mortality across Chile's Comunas,
+> 2002–2023: an ecological study**
 > Francisco Richter (Università della Svizzera italiana, Lugano)
-> Under revision at the *International Journal of Health Geographics*.
+> *International Journal of Health Geographics*.
 
 ## What the paper does
 
@@ -124,21 +124,25 @@ R/04_documentation_audit.R person-years, exclusions, Moran spec, influence
 R/09_descriptive_screen.R  non-spatial 28-cell screen, VIFs (Table S3, Fig S11)
 R/10_primary_spatial_models.R  PRIMARY models (Table 1, Fig 4, Tables S5, S6)
 R/11_spatialplus.R        Spatial+ re-estimate (Table 2 block)
-R/12_car_bym_models.R     CAR / BYM areal models (prepared, not yet in the paper)
-R/13_moran_global_local.R global Moran + LISA (prepared, not yet in the paper)
-R/14_focal_suicide_model.R focal mixed model (Figure 5, Figure S10, Table S2)
+R/12_car_bym_models.R     adjacency graph + ICAR/BYM areal models (S15–S18, Fig S13)
+R/16_figure1_surface.R    small-area surface selection + FIGURE 1 (BYM surface)
+R/13_moran_global_local.R global Moran + LISA v3 (Figure 5, Tables S23–S24)
+R/14_focal_suicide_model.R focal mixed model (Figure 6, Figure S10)
 R/15_diagnostics_concurvity_dispersion.R  concurvity, dispersion (Table 2)
-R/20_panel_spatiotemporal.R  panel GAMMs + sparsity (Table S13)
+R/17_focal_coefficients.R focal-model coefficient table (Table S2)
+R/20_panel_spatiotemporal.R  panel GAMMs + sparsity (Table S12)
 R/21_poverty_waves.R      wave-matched poverty refits (Table S9)
-R/22_seasonality_harmonic.R  harmonic seasonal model (Figure 6, Table S4)
+R/22_seasonality_harmonic.R  harmonic model + profile-likelihood CIs (Fig 7, S4, S22)
 R/23_temporal_windows.R   six-period replication + robustness master
 R/24_period_interaction_and_trends.R  period LRTs, COVID, yearly gradient (S7)
-R/30_maup_scale.R         MAUP three-scale re-estimates (Table S15)
-R/31_specification_sensitivity_evalues.R  all-subsets + E-values (Table S14)
+R/25_temporal_dependence.R  residual temporal dependence, AR(1), block bootstrap
+                            (Tables S19–S21, Figure S14)
+R/30_maup_scale.R         MAUP three-scale + fixed-metric columns (Table S14)
+R/31_specification_sensitivity_evalues.R  all-subsets + E-values (Table S13)
 R/32_measured_mechanisms.R  altitude + facility density (Table S10)
 R/40_undetermined_intent.R  misclassification sensitivity (Table S11)
-R/41_descriptives_and_rates.R  regional ASR, stabilized rates (Table S1, S4–S8 figs)
-R/50_figures.R            Figures 1, 2, 4, S9, S11, S12 (S1–S3 need raw)
+R/41_descriptives_and_rates.R  regional ASR, superseded surface (Table S1, S4–S8 figs)
+R/50_figures.R            Figures 2, 4, 5, S9, S11, S12 (S1–S3 need raw)
 R/51_tables.R             LaTeX fragments for Tables 1, 2, S6, S7
 data/raw/                 empty by design; README documents every source
 data/derived/             the tables the analysis runs on; README describes each
@@ -148,22 +152,33 @@ docs/sessionInfo.txt      the recorded computational environment
 ```
 
 Every script carries a header stating which paper results it produces, its
-inputs and its outputs, and runs standalone given the derived data.
+inputs and its outputs, and runs standalone given the derived data — with one
+hard chain that `run_all.R` respects: **R/12 → R/16 → R/13 → R/50**. `R/12`
+builds the comuna adjacency graph; `R/16` fits the Besag–York–Mollié surface of
+Figure 1 on that graph and writes `data/derived/comuna_stab_rate_bym.csv`;
+`R/13` runs the local Moran analysis on that surface; `R/50` maps it. `R/25`
+likewise needs the fitted panel models from `R/20`.
 
 ## Where does each number come from?
 
 **[`docs/RESULTS_MAP.md`](docs/RESULTS_MAP.md)** is the map: one row per result
-in the manuscript and in Additional file 1 — every numbered figure, every table
-including the supplement's S1–S15, and the load-bearing in-text numbers —
-against the script and output file that produce it. It records which values
+in the manuscript and in Additional file 1 — all seven main-text figures, the
+three main tables, the supplement's Tables S1–S24 and Figures S1–S14, and the
+load-bearing in-text numbers — against the script and output file that produce
+it. It records which values
 were re-executed and verified when this repository was assembled, and it ends
 with an explicit **UNTRACED** section listing what could *not* be tied to a
 script. Read that section: it is the honest boundary of this replication.
 
-Two complete analyses (CAR/BYM areal models, `R/12`; local Moran/LISA, `R/13`)
-are included although their text and tables had not yet been merged into the
-manuscript when this repository was assembled. They are flagged as such
-throughout.
+The map is written against the **final** manuscript. Note two consequences of
+the last revision round: the map layer of Figure 1 is now a Besag–York–Mollié
+surface rather than a thin-plate one (the thin-plate surface compressed
+variation in well-measured comunas — calibration slope 0.44 against 0.96), and
+the local-Moran analysis was recomputed against it, which changed the cluster
+counts materially (global *I* 0.93 → 0.57; 92/82 High-High/Low-Low → 22/61).
+The superseded figures have been deleted from `outputs/figures/`;
+`data/derived/comuna_stab_rate.csv` is kept only as the comparator that
+`R/16` needs to make the calibration argument.
 
 ## Data provenance and licensing
 

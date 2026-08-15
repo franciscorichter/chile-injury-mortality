@@ -1,0 +1,6 @@
+"block","term","RR","lo","hi","p"
+"Linear (per +1 SD)","Rurality (per +1 SD = 28.8 pp)",0.989910635882547,0.947712066094083,1.03398817224314,0.648217810559037
+"Linear (per +1 SD)","Indigeneity (per +1 SD = 17.4 pp)",1.0489038531526,0.998992553412347,1.10130880295386,0.0549238582659119
+"Smooth contrast","Poverty smooth: RR at 90th vs 10th percentile",1.68596914352441,1.4833890155507,1.91399391613093,0
+"Smooth contrast","Latitude smooth: RR at 90th vs 10th percentile",1.30905800951258,1.14933128337269,1.49431791180988,0
+"Variance component","Region random-effect SD (log scale)",0.0590104220263564,0.0237069063821653,0.146886727926186,NA

@@ -1,34 +1,39 @@
 #!/usr/bin/env Rscript
 ## ---------------------------------------------------------------------------
-## 13_moran_global_local.R
+## 13_moran_global_local.R   (LISA v3 — recomputed against the BYM surface)
 ##
-## PAPER RESULTS PRODUCED
-##   * Global Moran's I of the suicide model residuals (Table 2, tab:diag:
-##       non-spatial screen 0.17; primary spatial model 0.09) — recomputed here
-##       as a cross-check of R/10, using the identical k=8 row-standardized
-##       weights, 999 permutations, seed 7.
-##   * Local Moran / LISA cluster counts and named clusters (supplement
-##       Tables S18-S19 of the r3 revision round). NOTE: at the time this
-##       repository was assembled these two supplement tables were prepared but
-##       not yet merged into additional_file_1.tex — see docs/RESULTS_MAP.md.
-##       Headline counts: crude SMR 16 HH / 35 LL / 4 HL / 1 LH; stabilized
-##       Figure-1 surface 92 HH / 82 LL; non-spatial residuals 7 significant;
-##       primary spatial residuals 0 significant.
+## PAPER RESULTS PRODUCED  (final manuscript)
+##   * Figure 5 (fig:lisa) — data layer; the map is drawn by R/50_figures.R.
+##   * Table S23 — LISA cluster counts per surface. Against the FINAL Figure 1
+##       surface (BYM, data/derived/comuna_stab_rate_bym.csv) the global Moran's
+##       I is 0.572 and the significant clusters are 22 High-High / 61 Low-Low,
+##       replacing the 0.928 and 92/82 of the superseded thin-plate surface.
+##   * Table S24 — the comunas forming each significant local cluster.
+##   * The global Moran's I cross-check of the suicide model residuals
+##       (non-spatial screen 0.172; primary spatial model 0.095), computed with
+##       the identical k=8 row-standardized weights, 999 permutations, seed 7.
+##
+## Four surfaces are analysed: crude comuna SMR, the stabilized BYM rate mapped
+## in Figure 1, and the deviance residuals of the suicide models before and
+## after spatial adjustment.
 ##
 ## INPUTS   data/derived/{deaths_long,pop_long,comuna_suicide,comuna_covariates,
-##                        comuna_stab_rate}.csv ; chilemapas geometry
-## OUTPUTS  outputs/tables/lisa_comuna.csv, lisa_summary.csv,
-##          lisa_global_check.csv, lisa_clusters_named.csv,
-##          lisa_clusters_by_region.csv
+##                        comuna_stab_rate_bym}.csv ; chilemapas geometry
+##          comuna_stab_rate_bym.csv is written by R/16_figure1_surface.R
+## OUTPUTS  outputs/tables/lisa_comuna_v3.csv, lisa_summary_v3.csv,
+##          lisa_global_check_v3.csv, lisa_clusters_named_v3.csv,
+##          lisa_clusters_by_region_v3.csv
 ##
-## Runs standalone from the derived data. Slow-ish (9,999 conditional
-## permutations x 345 comunas x 4 surfaces): about 1-2 minutes.
+## MUST RUN AFTER R/16. About 1-2 minutes (9,999 conditional permutations).
 ## ---------------------------------------------------------------------------
 ## --- locate and load the shared setup (paths, theme, helpers) --------------
 .a <- commandArgs(trailingOnly = FALSE)
 .f <- sub("^--file=", "", .a[grep("^--file=", .a)])
 source(file.path(if (length(.f)) dirname(.f) else "R", "00_setup.R"))
 
+## ==========================================================================
+## Local Moran (LISA) v3, computed against the BYM Figure-1 surface
+## ==========================================================================
 # r3c / R3C3 --- LOCAL Moran's I (LISA) for the Chile injury-mortality paper.
 #
 # Reviewer 3, comment 3 asks for local spatial contrasts, not only the global
@@ -74,7 +79,7 @@ source(file.path(if (length(.f)) dirname(.f) else "R", "00_setup.R"))
 suppressPackageStartupMessages({
   library(dplyr); library(mgcv); library(sf); library(chilemapas)
 })
-OUT  <- DIR_TAB
+OUT <- DIR_TAB
 y0 <- 2002; y1 <- 2023
 
 ## ---------------------------------------------------------------- 1. data
@@ -117,7 +122,7 @@ stopifnot(!any(is.na(base$LON)))
 n <- nrow(base); cat(sprintf("N comunas = %d\n", n))
 
 ## Figure 1 quantity: empirical-Bayes stabilized comuna ASR
-stab <- read.csv(path_derived("comuna_stab_rate.csv"))
+stab <- read.csv(path_derived("comuna_stab_rate_bym.csv"))
 base <- base %>% left_join(stab, by="com")
 cat(sprintf("stabilized rate available for %d of %d comunas\n", sum(!is.na(base$rate)), n))
 
@@ -224,9 +229,9 @@ for (s in names(SURF)){
       cnt[["High-Low"]], cnt[["Low-High"]], cnt[["Not significant"]]))
 }
 SUM <- bind_rows(summ); GC <- bind_rows(gcheck)
-write.csv(res,  file.path(OUT,"lisa_comuna.csv"), row.names=FALSE)
-write.csv(SUM,  file.path(OUT,"lisa_summary.csv"), row.names=FALSE)
-write.csv(GC,   file.path(OUT,"lisa_global_check.csv"), row.names=FALSE)
+write.csv(res,  path_tab(paste0("lisa_comuna",SUF,".csv")), row.names=FALSE)
+write.csv(SUM,  path_tab(paste0("lisa_summary",SUF,".csv")), row.names=FALSE)
+write.csv(GC,   path_tab(paste0("lisa_global_check",SUF,".csv")), row.names=FALSE)
 
 ## ---------------------------------------------- 6. named clusters, by region
 named <- bind_rows(lapply(names(SURF), function(s){
@@ -238,12 +243,12 @@ named <- bind_rows(lapply(names(SURF), function(s){
              smr=round(res$deaths/res$expected,2)) %>%
     filter(cluster != "Not significant") %>% arrange(cluster, region, comuna)
 }))
-write.csv(named, file.path(OUT,"lisa_clusters_named.csv"), row.names=FALSE)
+write.csv(named, path_tab(paste0("lisa_clusters_named",SUF,".csv")), row.names=FALSE)
 
 ## region-level tallies of the significant clusters
 reg <- named %>% count(surface, cluster, region, name="n_comunas") %>%
   arrange(surface, cluster, desc(n_comunas))
-write.csv(reg, file.path(OUT,"lisa_clusters_by_region.csv"), row.names=FALSE)
+write.csv(reg, path_tab(paste0("lisa_clusters_by_region",SUF,".csv")), row.names=FALSE)
 
 cat("\n=== significant clusters by region ===\n")
 for (s in names(SURF)){
@@ -258,3 +263,4 @@ for (s in names(SURF)){
 }
 cat("\n=== consistency check mean(I_i) vs global I ===\n"); print(GC, row.names=FALSE)
 cat("\nDone.\n")
+

@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Table S2.} Coefficients of the focal age-adjusted negative-binomial mixed model of comuna suicide counts (345 comunas, 2002--2023; region random intercept; offset $=$ log expected count from the comuna age structure $\times$ national age-specific rates; $\theta=24.3$; deviance explained $50.7\%$). Linear terms are reported as the rate ratio for a $+1$ SD increase; the two smooths are summarised by the fitted rate ratio at the 90th versus the 10th percentile of the covariate, with a $95\%$ interval from $20{,}000$ posterior draws of the model coefficients (Bayesian covariance with smoothing-parameter uncertainty). RR $=$ suicide rate ratio.
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Term & RR & $95\%$ CI & $p$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Linear terms (per $+1$ SD)}} \\
+\quad Rurality ($+28.8$ pp) & $0.99$ & $[0.95,\,1.03]$ & $0.648$ \\
+\quad Indigeneity ($+17.4$ pp) & $1.05$ & $[1.00,\,1.10]$ & $0.055$ \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Smooth terms (90th vs 10th percentile of the covariate)}} \\
+\quad Poverty ($14.8\%$ vs $3.6\%$; edf $3.2$) & $1.69$ & $[1.48,\,1.91]$ & $$<0.001$$ \\
+\quad Latitude ($41.7^{\circ}$S vs $30.2^{\circ}$S; edf $2.4$) & $1.31$ & $[1.15,\,1.49]$ & $$<0.001$$ \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Variance component}} \\
+\quad Region random effect, SD (log scale) & $0.059$ & $[0.024,\,0.147]$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
