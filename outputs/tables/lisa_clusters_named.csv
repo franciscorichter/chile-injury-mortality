@@ -1,0 +1,238 @@
+"surface","com","comuna","provincia","region","cluster","Ii","q","deaths","expected","smr"
+"raw_smr",8314,"Alto Biobio","Biobio","Biobio","High-High",4.78718680031891,0.0291333333333333,47,14,3.35
+"raw_smr",8302,"Antuco","Biobio","Biobio","High-High",1.67394394757666,0.00766666666666667,16,9.7,1.66
+"raw_smr",8203,"Canete","Arauco","Biobio","High-High",1.32093232720426,0.0396382978723404,139,78.2,1.78
+"raw_smr",8204,"Contulmo","Arauco","Biobio","High-High",1.57064376361732,0.0138,25,14.2,1.76
+"raw_smr",8308,"Quilaco","Biobio","Biobio","High-High",0.330528863049529,0.0209090909090909,13,9.7,1.34
+"raw_smr",8309,"Quilleco","Biobio","Biobio","High-High",1.69858869820262,0.0153333333333333,43,23.4,1.84
+"raw_smr",8311,"Santa Barbara","Biobio","Biobio","High-High",2.18729405089149,0.0190344827586207,65,31.9,2.04
+"raw_smr",8207,"Tirua","Arauco","Biobio","High-High",2.49954320881017,0.0138,47,22.9,2.05
+"raw_smr",8312,"Tucapel","Biobio","Biobio","High-High",3.19372144571026,0.0138,72,33.2,2.17
+"raw_smr",9102,"Carahue","Cautin","La Araucania","High-High",3.51348024325541,0.0138,141,57.1,2.47
+"raw_smr",9207,"Lumaco","Malleco","La Araucania","High-High",3.04997017836909,0.0216857142857143,57,23.4,2.44
+"raw_smr",9208,"Puren","Malleco","La Araucania","High-High",2.05212705720734,0.0209090909090909,56,28,2
+"raw_smr",9116,"Saavedra","Cautin","La Araucania","High-High",3.13152629504862,0.0216857142857143,72,29.4,2.45
+"raw_smr",9118,"Tolten","Cautin","La Araucania","High-High",0.053242077066244,0.0492857142857143,29,23.5,1.23
+"raw_smr",16106,"Pinto","Diguillin","Nuble","High-High",2.15929394911681,0.0138,51,26,1.96
+"raw_smr",16109,"Yungay","Diguillin","Nuble","High-High",1.61585302915717,0.0138,74,41.4,1.79
+"raw_smr",2201,"Calama","El Loa","Antofagasta","High-Low",-0.128796828369517,0.00766666666666667,460,365.8,1.26
+"raw_smr",12101,"Punta Arenas","Magallanes","Magallanes y de la Antartica Chilena","High-Low",-0.114677516456593,0.00766666666666667,385,308.1,1.25
+"raw_smr",12303,"Timaukel","Tierra del Fuego","Magallanes y de la Antartica Chilena","High-Low",-3.87208848941403,0.00766666666666667,2,0.8,2.37
+"raw_smr",1402,"Camina","Tamarugal","Tarapaca","High-Low",-1.45506001858029,0.00766666666666667,5,2.8,1.8
+"raw_smr",10303,"Purranque","Osorno","Los Lagos","Low-High",-0.482539034569589,0.046,48,48.4,0.99
+"raw_smr",2302,"Maria Elena","Tocopilla","Antofagasta","Low-Low",2.13384694498065,0.01725,3,17.2,0.17
+"raw_smr",2102,"Mejillones","Antofagasta","Antofagasta","Low-Low",0.856214014222488,0.046,19,26.6,0.72
+"raw_smr",2202,"Ollague","El Loa","Antofagasta","Low-Low",2.26268226411394,0.0269268292682927,0,0.7,0
+"raw_smr",2203,"San Pedro de Atacama","El Loa","Antofagasta","Low-Low",0.553477873839808,0.0261081081081081,17,18.5,0.92
+"raw_smr",2103,"Sierra Gorda","Antofagasta","Antofagasta","Low-Low",0.649127422969267,0.0269268292682927,3,3.5,0.87
+"raw_smr",2301,"Tocopilla","Tocopilla","Antofagasta","Low-Low",0.901129112939791,0.0138,46,57.6,0.8
+"raw_smr",15101,"Arica","Arica","Arica y Parinacota","Low-Low",0.727716997065628,0.0209090909090909,426,499,0.85
+"raw_smr",15102,"Camarones","Arica","Arica y Parinacota","Low-Low",1.54148442184478,0.039,1,2.8,0.35
+"raw_smr",15202,"General Lagos","Parinacota","Arica y Parinacota","Low-Low",1.30681251868702,0.0272790697674419,1,1.9,0.51
+"raw_smr",15201,"Putre","Parinacota","Arica y Parinacota","Low-Low",0.680708881305646,0.0207,5,5.7,0.88
+"raw_smr",12201,"Cabo de Hornos","Antartica Chilena","Magallanes y de la Antartica Chilena","Low-Low",2.2033793737926,0.0138,1,4.3,0.23
+"raw_smr",12102,"Laguna Blanca","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",2.06986459473179,0.04554,0,0.8,0
+"raw_smr",12401,"Natales","Ultima Esperanza","Magallanes y de la Antartica Chilena","Low-Low",0.424368601584317,0.00766666666666667,54,50.6,1.07
+"raw_smr",12301,"Porvenir","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",0.367132533275485,0.00766666666666667,16,14.9,1.07
+"raw_smr",12302,"Primavera","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",1.65131640026598,0.00766666666666667,1,1.9,0.52
+"raw_smr",12103,"Rio Verde","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",2.06986459473179,0.0436530612244898,0,0.7,0
+"raw_smr",12104,"San Gregorio","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",2.5807562099731,0.0138,0,2,0
+"raw_smr",12402,"Torres del Paine","Ultima Esperanza","Magallanes y de la Antartica Chilena","Low-Low",2.96440677216731,0.00766666666666667,0,2.3,0
+"raw_smr",13113,"La Reina","Santiago","Metropolitana de Santiago","Low-Low",1.52071388017355,0.0138,129,232.7,0.55
+"raw_smr",13114,"Las Condes","Santiago","Metropolitana de Santiago","Low-Low",1.58858274284903,0.0138,339,715.8,0.47
+"raw_smr",13115,"Lo Barnechea","Santiago","Metropolitana de Santiago","Low-Low",1.42233379891072,0.0138,128,224.1,0.57
+"raw_smr",13118,"Macul","Santiago","Metropolitana de Santiago","Low-Low",1.0509785031572,0.0261081081081081,197,294.4,0.67
+"raw_smr",13120,"Nunoa","Santiago","Metropolitana de Santiago","Low-Low",1.43324751271841,0.0138,278,521,0.53
+"raw_smr",13122,"Penalolen","Santiago","Metropolitana de Santiago","Low-Low",0.693408557023266,0.0138,500,562.9,0.89
+"raw_smr",13123,"Providencia","Santiago","Metropolitana de Santiago","Low-Low",1.20095538663813,0.0272790697674419,203,359.7,0.56
+"raw_smr",13127,"Recoleta","Santiago","Metropolitana de Santiago","Low-Low",0.422647809823875,0.043125,381,392.4,0.97
+"raw_smr",13129,"San Joaquin","Santiago","Metropolitana de Santiago","Low-Low",0.875255371989116,0.0291333333333333,177,242.8,0.73
+"raw_smr",13203,"San Jose de Maipo","Cordillera","Metropolitana de Santiago","Low-Low",0.175729708674178,0.046,42,38,1.11
+"raw_smr",13132,"Vitacura","Santiago","Metropolitana de Santiago","Low-Low",1.26414125129245,0.046,99,211.1,0.47
+"raw_smr",1107,"Alto Hospicio","Iquique","Tarapaca","Low-Low",0.920840734668935,0.0269268292682927,150,207.7,0.72
+"raw_smr",1403,"Colchane","Tamarugal","Tarapaca","Low-Low",1.56039009853153,0.0464181818181818,1,3.4,0.29
+"raw_smr",1404,"Huara","Tamarugal","Tarapaca","Low-Low",1.00160007434523,0.0269268292682927,4,5.9,0.68
+"raw_smr",1101,"Iquique","Iquique","Tarapaca","Low-Low",0.640446623109221,0.0138,411,444.4,0.92
+"raw_smr",1405,"Pica","Tamarugal","Tarapaca","Low-Low",1.8748255833332,0.0138,4,10.8,0.37
+"raw_smr",1401,"Pozo Almonte","Tamarugal","Tarapaca","Low-Low",1.18763905337852,0.0153333333333333,19,29.3,0.65
+"stab_rate",11201,"Aisen","Aisen","Aysen del General Carlos Ibanez del Campo","High-High",1.44858976275932,0.0140723684210526,125,53.1,2.36
+"stab_rate",11401,"Chile Chico","General Carrera","Aysen del General Carlos Ibanez del Campo","High-High",0.933535574783744,0.0423035714285714,18,11.2,1.61
+"stab_rate",11202,"Cisnes","Aisen","Aysen del General Carlos Ibanez del Campo","High-High",1.12990417568744,0.01334,14,12.7,1.1
+"stab_rate",11301,"Cochrane","Capitan Prat","Aysen del General Carlos Ibanez del Campo","High-High",0.660844518560416,0.0357777777777778,8,7.7,1.04
+"stab_rate",11101,"Coihaique","Coihaique","Aysen del General Carlos Ibanez del Campo","High-High",0.742906253571274,0.0270759493670886,161,126.9,1.27
+"stab_rate",11203,"Guaitecas","Aisen","Aysen del General Carlos Ibanez del Campo","High-High",1.59934854637405,0.00259398496240602,3,3.4,0.88
+"stab_rate",11402,"Rio Ibanez","General Carrera","Aysen del General Carlos Ibanez del Campo","High-High",0.985098560841955,0.0435789473684211,12,6.2,1.93
+"stab_rate",8314,"Alto Biobio","Biobio","Biobio","High-High",4.5898477598795,0.000831325301204819,47,14,3.35
+"stab_rate",8302,"Antuco","Biobio","Biobio","High-High",3.99581903808205,0.000831325301204819,16,9.7,1.66
+"stab_rate",8203,"Canete","Arauco","Biobio","High-High",1.42523148451068,0.00304411764705882,139,78.2,1.78
+"stab_rate",8204,"Contulmo","Arauco","Biobio","High-High",1.69854956300463,0.00213953488372093,25,14.2,1.76
+"stab_rate",8201,"Lebu","Arauco","Biobio","High-High",0.683026124754999,0.0282075471698113,95,59.4,1.6
+"stab_rate",8305,"Mulchen","Biobio","Biobio","High-High",2.20316107207516,0.000831325301204819,88,68.7,1.28
+"stab_rate",8308,"Quilaco","Biobio","Biobio","High-High",3.62305423600285,0.000831325301204819,13,9.7,1.34
+"stab_rate",8309,"Quilleco","Biobio","Biobio","High-High",2.77977748105462,0.000831325301204819,43,23.4,1.84
+"stab_rate",8311,"Santa Barbara","Biobio","Biobio","High-High",3.64517370066325,0.000831325301204819,65,31.9,2.04
+"stab_rate",8207,"Tirua","Arauco","Biobio","High-High",2.7887808408091,0.000831325301204819,47,22.9,2.05
+"stab_rate",8312,"Tucapel","Biobio","Biobio","High-High",2.99082503430994,0.000831325301204819,72,33.2,2.17
+"stab_rate",9201,"Angol","Malleco","La Araucania","High-High",0.804747655430349,0.0186967741935484,208,121.4,1.71
+"stab_rate",9102,"Carahue","Cautin","La Araucania","High-High",3.17484446283313,0.000831325301204819,141,57.1,2.47
+"stab_rate",9121,"Cholchol","Cautin","La Araucania","High-High",2.416732896687,0.000831325301204819,28,25.1,1.11
+"stab_rate",9202,"Collipulli","Malleco","La Araucania","High-High",1.85713736905955,0.000831325301204819,81,55.5,1.46
+"stab_rate",9103,"Cunco","Cautin","La Araucania","High-High",1.33978515640062,0.00136633663366337,54,41.4,1.3
+"stab_rate",9203,"Curacautin","Malleco","La Araucania","High-High",2.51854100404099,0.000831325301204819,60,40.9,1.47
+"stab_rate",9104,"Curarrehue","Cautin","La Araucania","High-High",1.35434010818134,0.00136633663366337,31,16.3,1.9
+"stab_rate",9204,"Ercilla","Malleco","La Araucania","High-High",1.49961970786889,0.00136633663366337,38,18.9,2.01
+"stab_rate",9105,"Freire","Cautin","La Araucania","High-High",1.43861330146696,0.000831325301204819,79,57.3,1.38
+"stab_rate",9106,"Galvarino","Cautin","La Araucania","High-High",1.96794882765573,0.000831325301204819,43,28.1,1.53
+"stab_rate",9107,"Gorbea","Cautin","La Araucania","High-High",1.46847673529653,0.00136633663366337,53,35.5,1.49
+"stab_rate",9108,"Lautaro","Cautin","La Araucania","High-High",1.56628702600998,0.00136633663366337,105,84.6,1.24
+"stab_rate",9109,"Loncoche","Cautin","La Araucania","High-High",1.16355793597359,0.00213953488372093,76,55.1,1.38
+"stab_rate",9205,"Lonquimay","Malleco","La Araucania","High-High",3.11663375957639,0.000831325301204819,55,23.8,2.31
+"stab_rate",9206,"Los Sauces","Malleco","La Araucania","High-High",1.26759291016063,0.00213953488372093,40,17.5,2.28
+"stab_rate",9207,"Lumaco","Malleco","La Araucania","High-High",2.3003849268947,0.000831325301204819,57,23.4,2.44
+"stab_rate",9110,"Melipeuco","Cautin","La Araucania","High-High",1.91018049884082,0.00136633663366337,19,13.8,1.38
+"stab_rate",9111,"Nueva Imperial","Cautin","La Araucania","High-High",2.47751793112178,0.000831325301204819,98,73.2,1.34
+"stab_rate",9112,"Padre las Casas","Cautin","La Araucania","High-High",1.67417910133754,0.000831325301204819,153,164.8,0.93
+"stab_rate",9113,"Perquenco","Cautin","La Araucania","High-High",1.6307780954309,0.00136633663366337,21,15.8,1.33
+"stab_rate",9114,"Pitrufquen","Cautin","La Araucania","High-High",1.70717076645979,0.00178448275862069,86,57.1,1.51
+"stab_rate",9115,"Pucon","Cautin","La Araucania","High-High",1.06508969489681,0.00213953488372093,84,60.2,1.4
+"stab_rate",9208,"Puren","Malleco","La Araucania","High-High",1.58267266128017,0.00136633663366337,56,28,2
+"stab_rate",9209,"Renaico","Malleco","La Araucania","High-High",0.752994186954806,0.0284625,32,23.4,1.37
+"stab_rate",9116,"Saavedra","Cautin","La Araucania","High-High",3.17780446189679,0.000831325301204819,72,29.4,2.45
+"stab_rate",9101,"Temuco","Cautin","La Araucania","High-High",1.77279462858565,0.000831325301204819,639,658.5,0.97
+"stab_rate",9117,"Teodoro Schmidt","Cautin","La Araucania","High-High",2.7455373467669,0.000831325301204819,90,36,2.5
+"stab_rate",9118,"Tolten","Cautin","La Araucania","High-High",2.11352110231928,0.000831325301204819,29,23.5,1.23
+"stab_rate",9210,"Traiguen","Malleco","La Araucania","High-High",1.72904504545856,0.000831325301204819,60,44,1.36
+"stab_rate",9211,"Victoria","Malleco","La Araucania","High-High",1.81080259305544,0.000831325301204819,108,80.1,1.35
+"stab_rate",9119,"Vilcun","Cautin","La Araucania","High-High",1.62007235998083,0.000831325301204819,98,61.4,1.6
+"stab_rate",9120,"Villarrica","Cautin","La Araucania","High-High",0.877642275397294,0.0063169014084507,138,122.6,1.13
+"stab_rate",10202,"Ancud","Chiloe","Los Lagos","High-High",1.58376859158587,0.00213953488372093,146,96,1.52
+"stab_rate",10102,"Calbuco","Llanquihue","Los Lagos","High-High",1.08877263098477,0.00304411764705882,110,79,1.39
+"stab_rate",10201,"Castro","Chiloe","Los Lagos","High-High",1.60354884165304,0.00213953488372093,143,102.4,1.4
+"stab_rate",10401,"Chaiten","Palena","Los Lagos","High-High",0.390012956648297,0.0426176470588235,15,12.2,1.23
+"stab_rate",10203,"Chonchi","Chiloe","Los Lagos","High-High",1.62735363955384,0.00178448275862069,59,34.1,1.73
+"stab_rate",10204,"Curaco de Velez","Chiloe","Los Lagos","High-High",1.38381899631917,0.00178448275862069,12,8.8,1.37
+"stab_rate",10205,"Dalcahue","Chiloe","Los Lagos","High-High",1.51530654135784,0.00178448275862069,49,31.3,1.56
+"stab_rate",10104,"Fresia","Llanquihue","Los Lagos","High-High",1.59084336578217,0.00213953488372093,52,29.4,1.77
+"stab_rate",10105,"Frutillar","Llanquihue","Los Lagos","High-High",1.06755280693552,0.0048936170212766,47,42.2,1.11
+"stab_rate",10107,"Llanquihue","Llanquihue","Los Lagos","High-High",1.11020017608802,0.00259398496240602,40,41.1,0.97
+"stab_rate",10106,"Los Muermos","Llanquihue","Los Lagos","High-High",1.50554156522136,0.00178448275862069,92,40.4,2.28
+"stab_rate",10108,"Maullin","Llanquihue","Los Lagos","High-High",1.33527306942313,0.00213953488372093,55,35.5,1.55
+"stab_rate",10301,"Osorno","Osorno","Los Lagos","High-High",1.2086614625162,0.00347482014388489,508,378.9,1.34
+"stab_rate",10404,"Palena","Palena","Los Lagos","High-High",0.231821993830414,0.0424615384615385,7,4.2,1.68
+"stab_rate",10101,"Puerto Montt","Llanquihue","Los Lagos","High-High",0.567830101124793,0.0268089171974522,701,535.4,1.31
+"stab_rate",10206,"Puqueldon","Chiloe","Los Lagos","High-High",1.42617598081306,0.00213953488372093,12,9.8,1.22
+"stab_rate",10303,"Purranque","Osorno","Los Lagos","High-High",1.51554621066552,0.00213953488372093,48,48.4,0.99
+"stab_rate",10207,"Queilen","Chiloe","Los Lagos","High-High",1.34641582007753,0.00178448275862069,14,12.4,1.13
+"stab_rate",10208,"Quellon","Chiloe","Los Lagos","High-High",1.69294601465785,0.00178448275862069,102,60,1.7
+"stab_rate",10209,"Quemchi","Chiloe","Los Lagos","High-High",1.26267222764217,0.00178448275862069,32,20.3,1.58
+"stab_rate",10210,"Quinchao","Chiloe","Los Lagos","High-High",1.16350079936618,0.00136633663366337,40,19.6,2.04
+"stab_rate",10305,"Rio Negro","Osorno","Los Lagos","High-High",1.56729087751412,0.00178448275862069,44,33.7,1.31
+"stab_rate",10306,"San Juan de la Costa","Osorno","Los Lagos","High-High",1.81742001375997,0.00136633663366337,67,19,3.53
+"stab_rate",10307,"San Pablo","Osorno","Los Lagos","High-High",1.4233431802372,0.00136633663366337,43,24.4,1.76
+"stab_rate",14102,"Corral","Valdivia","Los Rios","High-High",1.78944052236935,0.00178448275862069,9,12.7,0.71
+"stab_rate",14201,"La Union","Ranco","Los Rios","High-High",1.6388821679295,0.00136633663366337,135,89.8,1.5
+"stab_rate",14103,"Lanco","Valdivia","Los Rios","High-High",0.995986951961781,0.00259398496240602,72,37.6,1.92
+"stab_rate",14104,"Los Lagos","Valdivia","Los Rios","High-High",0.72253898843432,0.0234423076923077,49,45.9,1.07
+"stab_rate",14105,"Mafil","Valdivia","Los Rios","High-High",1.16349094082055,0.00347482014388489,32,16.6,1.93
+"stab_rate",14106,"Mariquina","Valdivia","Los Rios","High-High",1.6725862358345,0.00136633663366337,68,47.1,1.44
+"stab_rate",14107,"Paillaco","Valdivia","Los Rios","High-High",1.10259616103497,0.00213953488372093,63,46.3,1.36
+"stab_rate",14108,"Panguipulli","Valdivia","Los Rios","High-High",0.535998242072984,0.0374451219512195,133,79.2,1.68
+"stab_rate",14204,"Rio Bueno","Ranco","Los Rios","High-High",0.567762360270619,0.0454682080924856,113,75.9,1.49
+"stab_rate",14101,"Valdivia","Valdivia","Los Rios","High-High",1.50535535927744,0.00178448275862069,416,384.4,1.08
+"stab_rate",7404,"Parral","Linares","Maule","High-High",0.680128356750929,0.0413173652694611,116,95.7,1.21
+"stab_rate",16302,"Coihueco","Punilla","Nuble","High-High",1.92517089685223,0.00136633663366337,75,60.4,1.24
+"stab_rate",16104,"El Carmen","Diguillin","Nuble","High-High",1.9325751684225,0.000831325301204819,78,28.9,2.7
+"stab_rate",16105,"Pemuco","Diguillin","Nuble","High-High",1.01096421648938,0.00304411764705882,44,19.9,2.21
+"stab_rate",16106,"Pinto","Diguillin","Nuble","High-High",2.73008421590248,0.000831325301204819,51,26,1.96
+"stab_rate",16304,"San Fabian","Punilla","Nuble","High-High",1.32377228862098,0.01334,15,9.8,1.53
+"stab_rate",16108,"San Ignacio","Diguillin","Nuble","High-High",1.08511788365309,0.0161298701298701,79,38.1,2.08
+"stab_rate",16109,"Yungay","Diguillin","Nuble","High-High",1.99056174849794,0.00136633663366337,74,41.4,1.79
+"stab_rate",2101,"Antofagasta","Antofagasta","Antofagasta","Low-Low",1.05616085296057,0.0116554054054054,525,824.4,0.64
+"stab_rate",2201,"Calama","El Loa","Antofagasta","Low-Low",2.12927456562222,0.000831325301204819,460,365.8,1.26
+"stab_rate",2302,"Maria Elena","Tocopilla","Antofagasta","Low-Low",2.55986780095098,0.000831325301204819,3,17.2,0.17
+"stab_rate",2102,"Mejillones","Antofagasta","Antofagasta","Low-Low",2.50642060313349,0.000831325301204819,19,26.6,0.72
+"stab_rate",2202,"Ollague","El Loa","Antofagasta","Low-Low",2.12904902514017,0.000831325301204819,0,0.7,0
+"stab_rate",2203,"San Pedro de Atacama","El Loa","Antofagasta","Low-Low",1.58432746876777,0.000831325301204819,17,18.5,0.92
+"stab_rate",2103,"Sierra Gorda","Antofagasta","Antofagasta","Low-Low",1.97935331238313,0.000831325301204819,3,3.5,0.87
+"stab_rate",2301,"Tocopilla","Tocopilla","Antofagasta","Low-Low",2.71282827930919,0.000831325301204819,46,57.6,0.8
+"stab_rate",15101,"Arica","Arica","Arica y Parinacota","Low-Low",2.69151402209626,0.000831325301204819,426,499,0.85
+"stab_rate",15102,"Camarones","Arica","Arica y Parinacota","Low-Low",2.88781698846465,0.000831325301204819,1,2.8,0.35
+"stab_rate",15202,"General Lagos","Parinacota","Arica y Parinacota","Low-Low",2.48841509984341,0.000831325301204819,1,1.9,0.51
+"stab_rate",15201,"Putre","Parinacota","Arica y Parinacota","Low-Low",2.76399368467952,0.000831325301204819,5,5.7,0.88
+"stab_rate",6110,"Mostazal","Cachapoal","Libertador General Bernardo OHiggins","Low-Low",0.75024179749089,0.0374451219512195,72,56.8,1.27
+"stab_rate",12201,"Cabo de Hornos","Antartica Chilena","Magallanes y de la Antartica Chilena","Low-Low",2.04563661688226,0.0071875,1,4.3,0.23
+"stab_rate",12102,"Laguna Blanca","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",0.913022995545456,0.0103265306122449,0,0.8,0
+"stab_rate",12301,"Porvenir","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",1.37273589132168,0.00178448275862069,16,14.9,1.07
+"stab_rate",12302,"Primavera","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",1.40624394873344,0.00178448275862069,1,1.9,0.52
+"stab_rate",12101,"Punta Arenas","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",0.664998533325964,0.000831325301204819,385,308.1,1.25
+"stab_rate",12103,"Rio Verde","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",0.428431330619582,0.00443571428571429,0,0.7,0
+"stab_rate",12104,"San Gregorio","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",1.2761083049613,0.00178448275862069,0,2,0
+"stab_rate",12303,"Timaukel","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",1.25346202753351,0.00178448275862069,2,0.8,2.37
+"stab_rate",13402,"Buin","Maipo","Metropolitana de Santiago","Low-Low",1.14527782141939,0.00213953488372093,192,205.9,0.93
+"stab_rate",13403,"Calera de Tango","Maipo","Metropolitana de Santiago","Low-Low",1.28477177883875,0.00136633663366337,46,55.5,0.83
+"stab_rate",13102,"Cerrillos","Santiago","Metropolitana de Santiago","Low-Low",1.5582874672169,0.000831325301204819,157,190.4,0.82
+"stab_rate",13103,"Cerro Navia","Santiago","Metropolitana de Santiago","Low-Low",1.54923954729835,0.000831325301204819,398,330.8,1.2
+"stab_rate",13301,"Colina","Chacabuco","Metropolitana de Santiago","Low-Low",1.28042157702766,0.00136633663366337,287,288.5,0.99
+"stab_rate",13104,"Conchali","Santiago","Metropolitana de Santiago","Low-Low",1.58655224647449,0.000831325301204819,352,323.9,1.09
+"stab_rate",13503,"Curacavi","Melipilla","Metropolitana de Santiago","Low-Low",1.04105012227502,0.00347482014388489,83,72.4,1.15
+"stab_rate",13105,"El Bosque","Santiago","Metropolitana de Santiago","Low-Low",1.54473357585283,0.000831325301204819,421,398.5,1.06
+"stab_rate",13602,"El Monte","Talagante","Metropolitana de Santiago","Low-Low",0.884231494381868,0.00808965517241379,65,78.2,0.83
+"stab_rate",13106,"Estacion Central","Santiago","Metropolitana de Santiago","Low-Low",1.57326643151648,0.000831325301204819,266,363.5,0.73
+"stab_rate",13107,"Huechuraba","Santiago","Metropolitana de Santiago","Low-Low",1.60280085936265,0.000831325301204819,221,215.3,1.03
+"stab_rate",13108,"Independencia","Santiago","Metropolitana de Santiago","Low-Low",1.60477261313862,0.000831325301204819,263,245.3,1.07
+"stab_rate",13603,"Isla de Maipo","Talagante","Metropolitana de Santiago","Low-Low",0.846588248585673,0.00897945205479452,77,78.4,0.98
+"stab_rate",13109,"La Cisterna","Santiago","Metropolitana de Santiago","Low-Low",1.5703649688984,0.000831325301204819,171,225.1,0.76
+"stab_rate",13110,"La Florida","Santiago","Metropolitana de Santiago","Low-Low",1.63135526273388,0.000831325301204819,669,906.5,0.74
+"stab_rate",13111,"La Granja","Santiago","Metropolitana de Santiago","Low-Low",1.585194808743,0.000831325301204819,327,292.9,1.12
+"stab_rate",13112,"La Pintana","Santiago","Metropolitana de Santiago","Low-Low",1.54482122015148,0.000831325301204819,544,417.9,1.3
+"stab_rate",13113,"La Reina","Santiago","Metropolitana de Santiago","Low-Low",1.65747908897158,0.000831325301204819,129,232.7,0.55
+"stab_rate",13302,"Lampa","Chacabuco","Metropolitana de Santiago","Low-Low",1.34260449566415,0.000831325301204819,183,191.6,0.96
+"stab_rate",13114,"Las Condes","Santiago","Metropolitana de Santiago","Low-Low",1.65609046764555,0.000831325301204819,339,715.8,0.47
+"stab_rate",13115,"Lo Barnechea","Santiago","Metropolitana de Santiago","Low-Low",1.59098495760752,0.000831325301204819,128,224.1,0.57
+"stab_rate",13116,"Lo Espejo","Santiago","Metropolitana de Santiago","Low-Low",1.56574609588586,0.000831325301204819,301,248.1,1.21
+"stab_rate",13117,"Lo Prado","Santiago","Metropolitana de Santiago","Low-Low",1.56531815763815,0.000831325301204819,241,245.7,0.98
+"stab_rate",13118,"Macul","Santiago","Metropolitana de Santiago","Low-Low",1.63070359590959,0.000831325301204819,197,294.4,0.67
+"stab_rate",13119,"Maipu","Santiago","Metropolitana de Santiago","Low-Low",1.42462789656327,0.000831325301204819,765,1232.5,0.62
+"stab_rate",13504,"Maria Pinto","Melipilla","Metropolitana de Santiago","Low-Low",0.741207508515472,0.0342857142857143,30,30.2,0.99
+"stab_rate",13120,"Nunoa","Santiago","Metropolitana de Santiago","Low-Low",1.64544453498419,0.000831325301204819,278,521,0.53
+"stab_rate",13604,"Padre Hurtado","Talagante","Metropolitana de Santiago","Low-Low",1.29095109224012,0.00136633663366337,121,134,0.9
+"stab_rate",13404,"Paine","Maipo","Metropolitana de Santiago","Low-Low",0.826017842003118,0.0161298701298701,139,156.7,0.89
+"stab_rate",13121,"Pedro Aguirre Cerda","Santiago","Metropolitana de Santiago","Low-Low",1.58308254276506,0.000831325301204819,223,263.8,0.85
+"stab_rate",13605,"Penaflor","Talagante","Metropolitana de Santiago","Low-Low",1.13614626678911,0.00213953488372093,181,198.3,0.91
+"stab_rate",13122,"Penalolen","Santiago","Metropolitana de Santiago","Low-Low",1.65336994151814,0.000831325301204819,500,562.9,0.89
+"stab_rate",13202,"Pirque","Cordillera","Metropolitana de Santiago","Low-Low",1.45174286953207,0.000831325301204819,54,56.5,0.95
+"stab_rate",13123,"Providencia","Santiago","Metropolitana de Santiago","Low-Low",1.63651966596945,0.000831325301204819,203,359.7,0.56
+"stab_rate",13124,"Pudahuel","Santiago","Metropolitana de Santiago","Low-Low",1.41299187685251,0.000831325301204819,489,522.7,0.94
+"stab_rate",13201,"Puente Alto","Cordillera","Metropolitana de Santiago","Low-Low",1.58287329558293,0.000831325301204819,1075,1307.9,0.82
+"stab_rate",13125,"Quilicura","Santiago","Metropolitana de Santiago","Low-Low",1.54778950905623,0.000831325301204819,341,441.2,0.77
+"stab_rate",13126,"Quinta Normal","Santiago","Metropolitana de Santiago","Low-Low",1.58383991782203,0.000831325301204819,251,283.7,0.88
+"stab_rate",13127,"Recoleta","Santiago","Metropolitana de Santiago","Low-Low",1.62408927579224,0.000831325301204819,381,392.4,0.97
+"stab_rate",13128,"Renca","Santiago","Metropolitana de Santiago","Low-Low",1.56017456507759,0.000831325301204819,387,341,1.14
+"stab_rate",13401,"San Bernardo","Maipo","Metropolitana de Santiago","Low-Low",1.41931813643721,0.000831325301204819,623,671.9,0.93
+"stab_rate",13129,"San Joaquin","Santiago","Metropolitana de Santiago","Low-Low",1.61478163834785,0.000831325301204819,177,242.8,0.73
+"stab_rate",13203,"San Jose de Maipo","Cordillera","Metropolitana de Santiago","Low-Low",1.5024229267884,0.000831325301204819,42,38,1.11
+"stab_rate",13130,"San Miguel","Santiago","Metropolitana de Santiago","Low-Low",1.60304766158713,0.000831325301204819,151,259.6,0.58
+"stab_rate",13131,"San Ramon","Santiago","Metropolitana de Santiago","Low-Low",1.57513136514053,0.000831325301204819,219,210.5,1.04
+"stab_rate",13101,"Santiago","Santiago","Metropolitana de Santiago","Low-Low",1.61482754310705,0.000831325301204819,494,978.7,0.5
+"stab_rate",13601,"Talagante","Talagante","Metropolitana de Santiago","Low-Low",1.07436446135742,0.00259398496240602,127,164.9,0.77
+"stab_rate",13303,"Tiltil","Chacabuco","Metropolitana de Santiago","Low-Low",0.923197136688306,0.0137086092715232,42,42.3,0.99
+"stab_rate",13132,"Vitacura","Santiago","Metropolitana de Santiago","Low-Low",1.63596251721147,0.000831325301204819,99,211.1,0.47
+"stab_rate",1107,"Alto Hospicio","Iquique","Tarapaca","Low-Low",2.95663299710082,0.000831325301204819,150,207.7,0.72
+"stab_rate",1402,"Camina","Tamarugal","Tarapaca","Low-Low",3.03257752892882,0.000831325301204819,5,2.8,1.8
+"stab_rate",1403,"Colchane","Tamarugal","Tarapaca","Low-Low",3.01090766611053,0.000831325301204819,1,3.4,0.29
+"stab_rate",1404,"Huara","Tamarugal","Tarapaca","Low-Low",3.04356617276034,0.000831325301204819,4,5.9,0.68
+"stab_rate",1101,"Iquique","Iquique","Tarapaca","Low-Low",2.83203954064803,0.000831325301204819,411,444.4,0.92
+"stab_rate",1405,"Pica","Tamarugal","Tarapaca","Low-Low",2.79358539756139,0.000831325301204819,4,10.8,0.37
+"stab_rate",1401,"Pozo Almonte","Tamarugal","Tarapaca","Low-Low",2.75258514537046,0.000831325301204819,19,29.3,0.65
+"stab_rate",5302,"Calle Larga","Los Andes","Valparaiso","Low-Low",0.768922697566709,0.0403192771084337,35,31.4,1.12
+"stab_rate",5301,"Los Andes","Los Andes","Valparaiso","Low-Low",0.968842602723056,0.0071875,147,148.9,0.99
+"stab_rate",5803,"Olmue","Marga Marga","Valparaiso","Low-Low",0.700924149904305,0.0467931034482759,44,39.9,1.1
+"stab_rate",5801,"Quilpue","Marga Marga","Valparaiso","Low-Low",0.678657205112028,0.0397272727272727,265,358.1,0.74
+"stab_rate",5303,"Rinconada","Los Andes","Valparaiso","Low-Low",0.655105814938003,0.0453313953488372,21,21.3,0.98
+"resid_ns",8302,"Antuco","Biobio","Biobio","High-High",0.246040524247911,0.0394285714285714,16,9.7,1.66
+"resid_ns",12303,"Timaukel","Tierra del Fuego","Magallanes y de la Antartica Chilena","High-Low",-0.75631154294773,0.0276,2,0.8,2.37
+"resid_ns",1101,"Iquique","Iquique","Tarapaca","High-Low",-0.97295940444884,0.0345,411,444.4,0.92
+"resid_ns",12401,"Natales","Ultima Esperanza","Magallanes y de la Antartica Chilena","Low-Low",1.06724742683363,0.0276,54,50.6,1.07
+"resid_ns",12301,"Porvenir","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",0.996692606361765,0.0276,16,14.9,1.07
+"resid_ns",12302,"Primavera","Tierra del Fuego","Magallanes y de la Antartica Chilena","Low-Low",1.15747343076514,0.0276,1,1.9,0.52
+"resid_ns",12101,"Punta Arenas","Magallanes","Magallanes y de la Antartica Chilena","Low-Low",0.592293600640977,0.0276,385,308.1,1.25

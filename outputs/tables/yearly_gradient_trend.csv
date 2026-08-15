@@ -1,0 +1,13 @@
+"quantity","value"
+"n_years",22
+"n_positive_slopes",22
+"n_significant_slopes",21
+"min_slope",0.100430045975461
+"max_slope",0.372064057739481
+"mean_slope",0.246369009173311
+"mean_slope_2002_2012",0.258498843785092
+"mean_slope_2013_2023",0.234239174561531
+"trend_per_year_ivw",-0.000109097492681918
+"trend_p_ivw",0.957647242454301
+"trend_per_year_unw",8.11751821365542e-05
+"trend_p_unw",0.967418267253391

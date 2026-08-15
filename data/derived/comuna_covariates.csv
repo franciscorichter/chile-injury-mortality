@@ -1,0 +1,347 @@
+"comuna_code","comuna_name","region","poverty_rate","pct_rural","pct_indigenous","median_income","poverty_rate_2020","census_pop_2017"
+"01101","Iquique","Tarapaca",7.89,1.26,17.25,,12.32,191468
+"01107","Alto Hospicio","Tarapaca",15.26,2.3,29.6,,16.1,108375
+"01401","Pozo Almonte","Tarapaca",15.33,35.75,42.11,,15.65,15711
+"01402","Camina","Tarapaca",24.04,100,85.68,,22.83,1250
+"01403","Colchane","Tarapaca",22.25,100,81.19,,21.21,1728
+"01404","Huara","Tarapaca",18.07,59.38,60.4,,20.24,2730
+"01405","Pica","Tarapaca",10.73,57.92,45.46,,16.77,9296
+"02101","Antofagasta","Antofagasta",7.23,2.15,7.79,,8.16,361873
+"02102","Mejillones","Antofagasta",7.14,3.81,9.24,,12.85,13467
+"02103","Sierra Gorda","Antofagasta",2.11,100,13.61,,12.79,10186
+"02104","Taltal","Antofagasta",11.48,16.48,25.48,,13.09,13317
+"02201","Calama","Antofagasta",8.14,4.37,23.97,,10.57,165731
+"02202","Ollague","Antofagasta",8.72,100,66.98,,13.19,321
+"02203","San Pedro de Atacama","Antofagasta",4.87,49.76,50.23,,14.56,10996
+"02301","Tocopilla","Antofagasta",10.43,2.2,7.8,,8.57,25186
+"02302","Maria Elena","Antofagasta",5.55,23.73,12.19,,17.6,6457
+"03101","Copiapo","Atacama",7.23,1.93,17.59,,8.32,153937
+"03102","Caldera","Atacama",4.11,10.68,17.72,,10.21,17662
+"03103","Tierra Amarilla","Atacama",6.87,29.13,31.21,,12.06,14019
+"03201","Chanaral","Atacama",11.46,9.3,10.63,,10.17,12219
+"03202","Diego de Almagro","Atacama",5.68,4.81,12.85,,8.03,13925
+"03301","Vallenar","Atacama",10.73,11.36,23.82,,9.8,51917
+"03302","Alto del Carmen","Atacama",15.06,100,51.39,,12.47,5299
+"03303","Freirina","Atacama",13.39,34.82,15.71,,12.52,7041
+"03304","Huasco","Atacama",11.37,12.29,15.22,,9.29,10149
+"04101","La Serena","Coquimbo",5.93,9.23,8.59,,11.57,221054
+"04102","Coquimbo","Coquimbo",7.06,5.79,8.02,,10.76,227730
+"04103","Andacollo","Coquimbo",10.45,9.38,6.27,,11.17,11044
+"04104","La Higuera","Coquimbo",10.75,69.51,11.6,,15.58,4241
+"04105","Paiguano","Coquimbo",8.29,100,8.09,,12.09,4497
+"04106","Vicuna","Coquimbo",10.91,38.81,10.75,,13.99,27771
+"04201","Illapel","Coquimbo",8.05,31.76,6.78,,11.9,30848
+"04202","Canela","Coquimbo",16.31,78.44,4.59,,14.63,9093
+"04203","Los Vilos","Coquimbo",8.45,20.05,6.25,,14.86,21382
+"04204","Salamanca","Coquimbo",9.11,42.74,9.12,,9.6,29347
+"04301","Ovalle","Coquimbo",9.51,21.33,9.91,,11.11,111272
+"04302","Combarbala","Coquimbo",10.99,54.98,9.55,,13.39,13322
+"04303","Monte Patria","Coquimbo",12.77,50.12,8.91,,16.05,30751
+"04304","Punitaqui","Coquimbo",14.46,46.62,12.18,,14.54,10956
+"04305","Rio Hurtado","Coquimbo",7.77,100,6.24,,12.97,4278
+"05101","Valparaiso","Valparaiso",7.38,0.25,6.79,,13.31,296655
+"05102","Casablanca","Valparaiso",8.22,33,6.23,,9.6,26867
+"05103","Concon","Valparaiso",2.72,6.51,5.43,,8.16,42152
+"05104","Juan Fernandez","Valparaiso",2.47,100,6.48,,12.23,926
+"05105","Puchuncavi","Valparaiso",3.29,14.49,6.16,,13.29,18546
+"05107","Quintero","Valparaiso",7.72,15.78,7.16,,13.62,31923
+"05109","Vina del Mar","Valparaiso",6.48,0,6.16,,10.97,334248
+"05201","Isla de Pascua","Valparaiso",5.43,5.52,51.3,,11.77,7750
+"05301","Los Andes","Valparaiso",8.13,8.53,5.5,,10.29,66708
+"05302","Calle Larga","Valparaiso",7,27.92,5.72,,11.47,14832
+"05303","Rinconada","Valparaiso",8.11,20.99,6.63,,12.13,10207
+"05304","San Esteban","Valparaiso",8.47,39.69,5.31,,10.78,18855
+"05401","La Ligua","Valparaiso",8.18,26.51,7.67,,13.2,35390
+"05402","Cabildo","Valparaiso",8.93,37.21,4.8,,8.61,19388
+"05403","Papudo","Valparaiso",7.25,14.82,8.78,,13.49,6356
+"05404","Petorca","Valparaiso",4.54,58.24,6.65,,11.52,9826
+"05405","Zapallar","Valparaiso",4.31,31.69,7.1,,8.58,7339
+"05501","Quillota","Valparaiso",5.3,13.46,5.58,,10.19,90517
+"05502","Calera","Valparaiso",7.09,3.73,5.79,,13.33,50554
+"05503","Hijuelas","Valparaiso",9.08,34.76,4.88,,13.22,17988
+"05504","La Cruz","Valparaiso",3.17,11.97,4.75,,8.63,22098
+"05506","Nogales","Valparaiso",5.56,15.1,5.58,,12.49,22120
+"05601","San Antonio","Valparaiso",6.63,5.23,9.3,,11.6,91350
+"05602","Algarrobo","Valparaiso",6.06,21.12,8.06,,9.69,13817
+"05603","Cartagena","Valparaiso",7.42,8.32,8.93,,18.44,22738
+"05604","El Quisco","Valparaiso",8.96,6.82,9.19,,11.91,15955
+"05605","El Tabo","Valparaiso",3.31,5.05,7.83,,15.14,13286
+"05606","Santo Domingo","Valparaiso",5.98,42.97,6.5,,8.27,10900
+"05701","San Felipe","Valparaiso",7.02,9.4,5.67,,10.99,76844
+"05702","Catemu","Valparaiso",12.04,44.18,5.52,,11.02,13998
+"05703","Llaillay","Valparaiso",9.19,26.97,6.78,,12.5,24608
+"05704","Panquehue","Valparaiso",9.49,47.67,4.37,,10.66,7273
+"05705","Putaendo","Valparaiso",10.03,59.81,6.77,,13.47,16754
+"05706","Santa Maria","Valparaiso",8.9,35.78,5.76,,12.25,15241
+"05801","Quilpue","Valparaiso",5.55,1.39,6.61,,9.27,151708
+"05802","Limache","Valparaiso",6.88,15.07,5.1,,10.47,46121
+"05803","Olmue","Valparaiso",7.5,29.91,5.43,,15.23,17516
+"05804","Villa Alemana","Valparaiso",4.44,0.96,5.98,,9.26,126548
+"06101","Rancagua","Libertador General Bernardo OHiggins",6.33,3.14,7.64,,8.91,241774
+"06102","Codegua","Libertador General Bernardo OHiggins",5.55,45.96,6.21,,13.02,12988
+"06103","Coinco","Libertador General Bernardo OHiggins",9.82,53.47,5.88,,13.19,7359
+"06104","Coltauco","Libertador General Bernardo OHiggins",10.02,42.79,5.29,,11.1,19597
+"06105","Donihue","Libertador General Bernardo OHiggins",9.06,21.37,5.45,,9.14,20887
+"06106","Graneros","Libertador General Bernardo OHiggins",5.27,10.81,9.36,,10.28,33437
+"06107","Las Cabras","Libertador General Bernardo OHiggins",7.58,61.13,7.97,,11.13,24640
+"06108","Machali","Libertador General Bernardo OHiggins",3.04,1.91,6.35,,6.96,52505
+"06109","Malloa","Libertador General Bernardo OHiggins",9.79,59.29,5.8,,11.84,13407
+"06110","Mostazal","Libertador General Bernardo OHiggins",7.31,17.32,6.71,,12.74,25343
+"06111","Olivar","Libertador General Bernardo OHiggins",7.96,31.75,7.5,,10.98,13608
+"06112","Peumo","Libertador General Bernardo OHiggins",7.72,16.16,6,,9.2,14313
+"06113","Pichidegua","Libertador General Bernardo OHiggins",10.92,52.81,3.77,,11.55,19714
+"06114","Quinta de Tilcoco","Libertador General Bernardo OHiggins",9.04,44.02,5.03,,13.08,13002
+"06115","Rengo","Libertador General Bernardo OHiggins",5.43,21.89,6.61,,10.52,58825
+"06116","Requinoa","Libertador General Bernardo OHiggins",2.98,41.78,8.14,,10.48,27968
+"06117","San Vicente","Libertador General Bernardo OHiggins",9.2,43.96,5.09,,9.09,46766
+"06201","Pichilemu","Libertador General Bernardo OHiggins",6.87,21.29,6.48,,10.78,16394
+"06202","La Estrella","Libertador General Bernardo OHiggins",9.73,62.74,3.39,,7.53,3041
+"06203","Litueche","Libertador General Bernardo OHiggins",9.37,46.49,3.65,,12.18,6294
+"06204","Marchihue","Libertador General Bernardo OHiggins",9.15,54.56,4.06,,10.83,7308
+"06205","Navidad","Libertador General Bernardo OHiggins",12.31,100,4.94,,14.38,6641
+"06206","Paredones","Libertador General Bernardo OHiggins",14.94,70.23,3.1,,13.56,6188
+"06301","San Fernando","Libertador General Bernardo OHiggins",6.81,13.87,5.79,,8.92,73973
+"06302","Chepica","Libertador General Bernardo OHiggins",8.87,42.5,3.09,,13.94,15037
+"06303","Chimbarongo","Libertador General Bernardo OHiggins",8.53,42.13,4.82,,10.68,35399
+"06304","Lolol","Libertador General Bernardo OHiggins",11.46,64.34,2.57,,14.38,6811
+"06305","Nancagua","Libertador General Bernardo OHiggins",8.91,36.41,4.45,,12.71,17833
+"06306","Palmilla","Libertador General Bernardo OHiggins",8.12,72.25,4.89,,10.08,12482
+"06307","Peralillo","Libertador General Bernardo OHiggins",7.18,39.7,3.3,,11.39,11007
+"06308","Placilla","Libertador General Bernardo OHiggins",9.59,72.82,5.57,,12.64,8738
+"06309","Pumanque","Libertador General Bernardo OHiggins",12.36,100,3.45,,12.99,3421
+"06310","Santa Cruz","Libertador General Bernardo OHiggins",6.7,39.71,3.86,,7.65,37855
+"07101","Talca","Maule",5.73,4.28,4.21,,10.73,220357
+"07102","Constitucion","Maule",10.81,19.09,5.23,,11.03,46068
+"07103","Curepto","Maule",14.1,64.13,6.3,,12.68,9448
+"07104","Empedrado","Maule",12.59,27.38,3.52,,16.35,4142
+"07105","Maule","Maule",9.07,21.9,4.44,,12.69,49721
+"07106","Pelarco","Maule",11.78,69.28,2.84,,14.24,8422
+"07107","Pencahue","Maule",11.69,58.3,2.07,,12.37,8245
+"07108","Rio Claro","Maule",9.4,68.27,4.75,,12.63,13906
+"07109","San Clemente","Maule",10.53,49.93,4.19,,14.94,43269
+"07110","San Rafael","Maule",11.26,45.95,5.15,,13.04,9191
+"07201","Cauquenes","Maule",11.57,18.12,2.77,,13.09,40441
+"07202","Chanco","Maule",14.32,56.08,2.84,,15.73,8928
+"07203","Pelluhue","Maule",12.79,46.1,3.63,,15.7,7571
+"07301","Curico","Maule",7.27,11.11,6.23,,10.05,149136
+"07302","Hualane","Maule",9.21,40.53,5.64,,12.71,9657
+"07303","Licanten","Maule",7.35,25.37,14.84,,13,6653
+"07304","Molina","Maule",7.87,18.83,6.31,,12.98,45976
+"07305","Rauco","Maule",10.47,47.24,4.12,,13.96,10484
+"07306","Romeral","Maule",7.65,57.01,7.76,,11.98,15187
+"07307","Sagrada Familia","Maule",8.76,57.47,4.67,,11.24,18544
+"07308","Teno","Maule",7.54,67.04,5.22,,12.64,28921
+"07309","Vichuquen","Maule",8.72,72.47,12.22,,14,4322
+"07401","Linares","Maule",8.86,17.02,4.15,,10.89,93602
+"07402","Colbun","Maule",11.81,56.41,4.57,,14.76,20765
+"07403","Longavi","Maule",11.61,69.72,4.98,,16.36,30534
+"07404","Parral","Maule",9.28,26.04,3.22,,13.99,41637
+"07405","Retiro","Maule",12.18,64.64,3,,17,19974
+"07406","San Javier","Maule",9.71,28.49,3.45,,12.86,45547
+"07407","Villa Alegre","Maule",9.77,40.35,3.38,,16.18,16221
+"07408","Yerbas Buenas","Maule",11.57,65.78,3.91,,16.65,18081
+"08101","Concepcion","Biobio",5.41,2.02,8.75,,10.93,223574
+"08102","Coronel","Biobio",6.28,2.74,11.83,,13.84,116262
+"08103","Chiguayante","Biobio",5.71,0.09,8.75,,10.87,85938
+"08104","Florida","Biobio",10.78,57.08,4.09,,15.97,10624
+"08105","Hualqui","Biobio",10.34,14.15,7.7,,17.28,24333
+"08106","Lota","Biobio",8.42,0.25,12.07,,14.43,43535
+"08107","Penco","Biobio",6.05,0.99,8.87,,12.54,47367
+"08108","San Pedro de la Paz","Biobio",5.42,0.09,9.53,,12.22,131808
+"08109","Santa Juana","Biobio",12.8,30.22,9.14,,13.85,13749
+"08110","Talcahuano","Biobio",5.08,0.94,8.12,,11.48,151749
+"08111","Tome","Biobio",7.98,9.84,6.44,,13.79,54946
+"08112","Hualpen","Biobio",3.22,0.86,9.15,,10.38,91773
+"08201","Lebu","Biobio",10.52,8.01,28.17,,17.27,25522
+"08202","Arauco","Biobio",9.2,24.65,16.67,,13.05,36257
+"08203","Canete","Biobio",13.27,43.56,35.52,,18.62,34537
+"08204","Contulmo","Biobio",12.29,49.25,29.32,,16.79,6031
+"08205","Curanilahue","Biobio",8.48,6.55,14.59,,13.64,32288
+"08206","Los Alamos","Biobio",11.11,10.98,27.08,,16.94,21035
+"08207","Tirua","Biobio",20.08,64.12,70.37,,21.29,10417
+"08301","Los Angeles","Biobio",8.45,25.33,6.12,,13.45,202331
+"08302","Antuco","Biobio",14.45,49.01,6.87,,14.75,4073
+"08303","Cabrero","Biobio",10.35,24.53,6,,13.37,28573
+"08304","Laja","Biobio",11.26,27.54,7.59,,13.5,22389
+"08305","Mulchen","Biobio",12.16,18.49,11.61,,16.49,29627
+"08306","Nacimiento","Biobio",10.97,12.48,6.24,,14.54,26315
+"08307","Negrete","Biobio",9.95,37.81,8.21,,15.2,9737
+"08308","Quilaco","Biobio",13.03,53.11,11.48,,19.67,3988
+"08309","Quilleco","Biobio",13.48,41.73,4.29,,18.37,9587
+"08310","San Rosendo","Biobio",10.97,14.8,4.54,,18.21,3412
+"08311","Santa Barbara","Biobio",14.74,42.02,14.35,,19.62,13773
+"08312","Tucapel","Biobio",10.95,15.9,4.54,,14.36,14134
+"08313","Yumbel","Biobio",12.56,40.04,4.84,,16.5,21198
+"08314","Alto Biobio","Biobio",22.11,100,84.18,,28.97,5923
+"09101","Temuco","La Araucania",8.59,6.82,24.21,,14.77,282415
+"09102","Carahue","La Araucania",17.91,45.98,40.92,,22.87,24533
+"09103","Cunco","La Araucania",14.81,49.52,31.03,,20.74,17526
+"09104","Curarrehue","La Araucania",15.22,69.61,66.04,,24.75,7489
+"09105","Freire","La Araucania",14.41,67.95,54.12,,18.79,24606
+"09106","Galvarino","La Araucania",16.76,65.41,69.25,,23.79,11996
+"09107","Gorbea","La Araucania",12.75,29.51,18.74,,19.13,14414
+"09108","Lautaro","La Araucania",8.81,28.13,38.3,,18.52,38013
+"09109","Loncoche","La Araucania",12.28,29.73,33.19,,16.81,23612
+"09110","Melipeuco","La Araucania",15.67,54.27,52.25,,18.33,6138
+"09111","Nueva Imperial","La Araucania",12.83,41.92,56.25,,19.96,32510
+"09112","Padre las Casas","La Araucania",12.7,40.31,48.86,,18.86,76126
+"09113","Perquenco","La Araucania",14.14,48.39,50.89,,18.7,6905
+"09114","Pitrufquen","La Araucania",10.68,33.44,33.91,,15.93,24837
+"09115","Pucon","La Araucania",8.16,35.65,27.9,,15.27,28523
+"09116","Saavedra","La Araucania",24.28,78.08,79.61,,22.36,12450
+"09117","Teodoro Schmidt","La Araucania",19.93,64.09,53.1,,21.86,15045
+"09118","Tolten","La Araucania",16.79,60.21,43.23,,19.61,9722
+"09119","Vilcun","La Araucania",11.71,45.22,35.04,,17.26,28151
+"09120","Villarrica","La Araucania",7.67,34.24,27.12,,15.14,55478
+"09121","Cholchol","La Araucania",19.69,62.48,75.3,,23.32,11611
+"09201","Angol","La Araucania",9.03,8.17,12.81,,14.86,53262
+"09202","Collipulli","La Araucania",13.14,25.45,26.78,,19.61,24598
+"09203","Curacautin","La Araucania",10.93,26.27,14,,20.17,17413
+"09204","Ercilla","La Araucania",17.85,52.93,52.33,,23.7,7733
+"09205","Lonquimay","La Araucania",18.36,63.06,54.47,,22.53,10251
+"09206","Los Sauces","La Araucania",17.36,39.19,29.18,,15.52,7265
+"09207","Lumaco","La Araucania",21.47,57.76,45.57,,21.75,9548
+"09208","Puren","La Araucania",12.95,36.05,28.06,,21.58,11779
+"09209","Renaico","La Araucania",12.48,18.52,12.22,,17.85,10250
+"09210","Traiguen","La Araucania",14.15,23.84,30.05,,18.24,18843
+"09211","Victoria","La Araucania",14.35,27.28,27.21,,17.91,34182
+"10101","Puerto Montt","Los Lagos",6.5,10.48,21.34,,10.47,245902
+"10102","Calbuco","Los Lagos",8.51,52.93,29.87,,11.3,33985
+"10103","Cochamo","Los Lagos",10.8,100,15.54,,17.08,4023
+"10104","Fresia","Los Lagos",11.21,40.21,23.39,,19.09,12261
+"10105","Frutillar","Los Lagos",5.84,29.72,25.21,,12.12,18428
+"10106","Los Muermos","Los Lagos",11.65,52.51,16.13,,16.58,17068
+"10107","Llanquihue","Los Lagos",5.92,19.15,30.16,,12.32,17591
+"10108","Maullin","Los Lagos",12.7,53.39,21.7,,13.17,14216
+"10109","Puerto Varas","Los Lagos",2.11,27.74,18.53,,8.45,44578
+"10201","Castro","Los Lagos",3.23,22.29,28.41,,9.01,43807
+"10202","Ancud","Los Lagos",5.53,27.51,28.01,,12.05,38991
+"10203","Chonchi","Los Lagos",9.28,61.54,38.89,,13.24,14858
+"10204","Curaco de Velez","Los Lagos",9.45,71.12,31.13,,14.63,3829
+"10205","Dalcahue","Los Lagos",9.35,47.68,28.36,,11.77,13762
+"10206","Puqueldon","Los Lagos",17.76,100,31.91,,10.65,3921
+"10207","Queilen","Los Lagos",12.26,56.86,51.29,,14.12,5385
+"10208","Quellon","Los Lagos",9.01,34.49,48.51,,11.89,27192
+"10209","Quemchi","Los Lagos",12.38,69.92,37.36,,10.03,8352
+"10210","Quinchao","Los Lagos",12.44,60.32,49.75,,14.24,8088
+"10301","Osorno","Los Lagos",6.16,8.44,29.27,,10.53,161460
+"10302","Puerto Octay","Los Lagos",7.53,77.19,33.01,,13.82,8999
+"10303","Purranque","Los Lagos",8.59,29.29,27.5,,11.6,20369
+"10304","Puyehue","Los Lagos",9.57,57.16,33.17,,14.68,11667
+"10305","Rio Negro","Los Lagos",8.31,50.42,34.68,,13.34,14085
+"10306","San Juan de la Costa","Los Lagos",12.85,84.42,77.94,,22.22,7512
+"10307","San Pablo","Los Lagos",9.83,54.05,42.77,,12.32,10030
+"10401","Chaiten","Los Lagos",8.95,67.6,26.37,,10.32,5071
+"10402","Futaleufu","Los Lagos",5.6,29.17,18.57,,13.43,2623
+"10403","Hualaihue","Los Lagos",10.36,59.29,34.76,,12.83,8944
+"10404","Palena","Los Lagos",9.12,37.17,19.58,,12.93,1711
+"11101","Coihaique","Aysen del General Carlos Ibanez del Campo",2.88,13.58,25.6,,5.86,57818
+"11102","Lago Verde","Aysen del General Carlos Ibanez del Campo",0.87,100,27,,6.1,852
+"11201","Aisen","Aysen del General Carlos Ibanez del Campo",5.28,15.24,33.73,,6.92,23959
+"11202","Cisnes","Aysen del General Carlos Ibanez del Campo",4.95,36.87,31.24,,8.31,6517
+"11203","Guaitecas","Aysen del General Carlos Ibanez del Campo",6.05,7.49,50.52,,7.32,1843
+"11301","Cochrane","Aysen del General Carlos Ibanez del Campo",6.33,18.6,18.94,,9.83,3490
+"11302","OHiggins","Aysen del General Carlos Ibanez del Campo",9.16,100,28.96,,1.4,625
+"11303","Tortel","Aysen del General Carlos Ibanez del Campo",4.59,100,38.43,,5.93,523
+"11401","Chile Chico","Aysen del General Carlos Ibanez del Campo",6.2,35.01,24.19,,6.36,4865
+"11402","Rio Ibanez","Aysen del General Carlos Ibanez del Campo",6.98,100,29.03,,14.52,2666
+"12101","Punta Arenas","Magallanes y de la Antartica Chilena",3.5,4.3,21.53,,5.37,131592
+"12102","Laguna Blanca","Magallanes y de la Antartica Chilena",2.25,100,23.36,,5,274
+"12103","Rio Verde","Magallanes y de la Antartica Chilena",2.82,100,23.5,,13.18,617
+"12104","San Gregorio","Magallanes y de la Antartica Chilena",8.06,100,18.52,,7.83,799
+"12201","Cabo de Hornos","Magallanes y de la Antartica Chilena",1.19,9.16,20.75,,3.14,2063
+"12202","Antartica","Magallanes y de la Antartica Chilena",,100,8.7,,,138
+"12301","Porvenir","Magallanes y de la Antartica Chilena",3.63,10.87,26.78,,8.21,6801
+"12302","Primavera","Magallanes y de la Antartica Chilena",1.3,100,22.37,,8.38,1158
+"12303","Timaukel","Magallanes y de la Antartica Chilena",6.43,100,19.01,,5.18,405
+"12401","Natales","Magallanes y de la Antartica Chilena",3.1,10.7,29.45,,6.5,21477
+"12402","Torres del Paine","Magallanes y de la Antartica Chilena",5.27,100,14.72,,6.9,1209
+"13101","Santiago","Metropolitana de Santiago",3.86,0,8.11,,8.41,404495
+"13102","Cerrillos","Metropolitana de Santiago",5.23,0,11.08,,9.04,80832
+"13103","Cerro Navia","Metropolitana de Santiago",6.01,0,15.69,,12.92,132622
+"13104","Conchali","Metropolitana de Santiago",6.08,0,10.11,,12.46,126955
+"13105","El Bosque","Metropolitana de Santiago",6.2,0,11.9,,12.56,162505
+"13106","Estacion Central","Metropolitana de Santiago",5.04,0,10.7,,11.69,147041
+"13107","Huechuraba","Metropolitana de Santiago",4.28,0.1,9.69,,8.25,98671
+"13108","Independencia","Metropolitana de Santiago",5.83,0,7.15,,13.93,100281
+"13109","La Cisterna","Metropolitana de Santiago",4.09,0,9.01,,7.81,90119
+"13110","La Florida","Metropolitana de Santiago",3.53,0.03,10.22,,8.01,366916
+"13111","La Granja","Metropolitana de Santiago",6.03,0,12.35,,11.94,116571
+"13112","La Pintana","Metropolitana de Santiago",9.29,0,15.53,,15.34,177335
+"13113","La Reina","Metropolitana de Santiago",1.6,0,6.34,,4.69,92787
+"13114","Las Condes","Metropolitana de Santiago",0.91,0,3.28,,2.78,294838
+"13115","Lo Barnechea","Metropolitana de Santiago",0.9,2.55,4.98,,5.49,105833
+"13116","Lo Espejo","Metropolitana de Santiago",6.78,0,11.32,,14.42,98804
+"13117","Lo Prado","Metropolitana de Santiago",5.33,0,13.79,,13.68,96249
+"13118","Macul","Metropolitana de Santiago",3.47,0,9.91,,6.95,116534
+"13119","Maipu","Metropolitana de Santiago",3.25,0.66,9.92,,7.03,521627
+"13120","Nunoa","Metropolitana de Santiago",1.49,0,6.77,,3.97,208237
+"13121","Pedro Aguirre Cerda","Metropolitana de Santiago",5.47,0,10.52,,11.72,101174
+"13122","Penalolen","Metropolitana de Santiago",3.24,0,12.64,,10.6,241599
+"13123","Providencia","Metropolitana de Santiago",1.32,0,4.95,,3.63,142079
+"13124","Pudahuel","Metropolitana de Santiago",4.37,1.8,12.29,,8.88,230293
+"13125","Quilicura","Metropolitana de Santiago",5.22,0.26,11,,8.53,210410
+"13126","Quinta Normal","Metropolitana de Santiago",2.15,0,9.97,,9.16,110026
+"13127","Recoleta","Metropolitana de Santiago",5.14,0,10.51,,13.24,157851
+"13128","Renca","Metropolitana de Santiago",5.26,0,13.38,,10.19,147151
+"13129","San Joaquin","Metropolitana de Santiago",4.84,0,10.29,,11.8,94492
+"13130","San Miguel","Metropolitana de Santiago",2.17,0,7.65,,5.32,107954
+"13131","San Ramon","Metropolitana de Santiago",6.88,0,13.24,,13.15,82900
+"13132","Vitacura","Metropolitana de Santiago",0.89,0,2.83,,3.33,85384
+"13201","Puente Alto","Metropolitana de Santiago",5.04,0,10.97,,7.99,568106
+"13202","Pirque","Metropolitana de Santiago",2.74,56,6.47,,9.25,26521
+"13203","San Jose de Maipo","Metropolitana de Santiago",4.69,38.38,8.62,,9.24,18189
+"13301","Colina","Metropolitana de Santiago",5.11,19.28,8.81,,8.59,146207
+"13302","Lampa","Metropolitana de Santiago",4.95,20.85,10.77,,10.25,102034
+"13303","Tiltil","Metropolitana de Santiago",6.06,32.32,7.76,,10.06,19312
+"13401","San Bernardo","Metropolitana de Santiago",5.99,1.68,11.18,,10.69,301313
+"13402","Buin","Metropolitana de Santiago",4.45,14.18,8.14,,8.51,96614
+"13403","Calera de Tango","Metropolitana de Santiago",3.48,54.53,5.96,,9.23,25392
+"13404","Paine","Metropolitana de Santiago",5.87,35.74,8.55,,11.02,72759
+"13501","Melipilla","Metropolitana de Santiago",7.57,31.47,7.02,,9.11,123627
+"13502","Alhue","Metropolitana de Santiago",9.61,56.8,4.86,,7.19,6444
+"13503","Curacavi","Metropolitana de Santiago",6,37.51,7.19,,9.6,32579
+"13504","Maria Pinto","Metropolitana de Santiago",7.31,50.94,7.59,,10.33,13590
+"13505","San Pedro","Metropolitana de Santiago",14.1,100,7.57,,13.28,9726
+"13601","Talagante","Metropolitana de Santiago",6.26,20.24,7.98,,8.86,74237
+"13602","El Monte","Metropolitana de Santiago",7.08,16.36,9.79,,11.78,35923
+"13603","Isla de Maipo","Metropolitana de Santiago",6.42,25.62,7.44,,11.46,36219
+"13604","Padre Hurtado","Metropolitana de Santiago",3.66,11.89,10.53,,9.02,63250
+"13605","Penaflor","Metropolitana de Santiago",7.33,7.91,8,,8.99,90201
+"14101","Valdivia","Los Rios",3.43,6.84,17.38,,9.79,166080
+"14102","Corral","Los Rios",7.59,34.35,30.74,,15.42,5302
+"14103","Lanco","Los Rios",3.94,30.71,31.79,,14.24,16752
+"14104","Los Lagos","Los Rios",6.73,50.1,15.71,,14.53,19634
+"14105","Mafil","Los Rios",7.16,40.2,18.73,,15.53,7095
+"14106","Mariquina","Los Rios",7.85,53.2,41.1,,14.82,21278
+"14107","Paillaco","Los Rios",6.43,38.32,19.57,,14.78,20188
+"14108","Panguipulli","Los Rios",10.2,55.78,42.77,,14.07,34539
+"14201","La Union","Los Rios",8.65,29.9,26.76,,12.5,38036
+"14202","Futrono","Los Rios",9.31,44.2,33.05,,15.84,14665
+"14203","Lago Ranco","Los Rios",12.37,77.07,52.58,,13.62,9896
+"14204","Rio Bueno","Los Rios",5.72,45.36,26.7,,13.57,31372
+"15101","Arica","Arica y Parinacota",9.14,7.36,34.28,,11.76,221364
+"15102","Camarones","Arica y Parinacota",12.58,100,70.76,,22.94,1255
+"15201","Putre","Arica y Parinacota",7.35,22.17,58.01,,20.45,2765
+"15202","General Lagos","Arica y Parinacota",21.24,100,74.27,,25.88,684
+"16101","Chillan","Nuble",10.51,8.71,5.2,,13.71,184739
+"16102","Bulnes","Nuble",12.74,37.23,4.22,,15.36,21493
+"16103","Chillan Viejo","Nuble",8.55,11.32,5.94,,14.59,30907
+"16104","El Carmen","Nuble",14.92,59.64,3.23,,17.11,12044
+"16105","Pemuco","Nuble",19.02,50.66,4.36,,16.54,8448
+"16106","Pinto","Nuble",10.27,49.59,4.23,,15.84,10827
+"16107","Quillon","Nuble",15.97,40.39,4.96,,16.81,17485
+"16108","San Ignacio","Nuble",15.74,57.7,3.3,,18.68,16079
+"16109","Yungay","Nuble",10.83,25.21,5.14,,11.36,17787
+"16201","Quirihue","Nuble",7.77,18.29,4.06,,14.88,11594
+"16202","Cobquecura","Nuble",19.05,71.01,5.93,,19.16,5012
+"16203","Coelemu","Nuble",13.05,28.51,5.72,,12.6,15995
+"16204","Ninhue","Nuble",16.13,71.24,2.93,,14.06,5213
+"16205","Portezuelo","Nuble",15.11,62.9,2.84,,17.42,4862
+"16206","Ranquil","Nuble",16.77,72.42,4.17,,15.28,5755
+"16207","Treguaco","Nuble",17.15,67.15,4.61,,18.95,5401
+"16301","San Carlos","Nuble",13.69,37.27,3.36,,14.5,53024
+"16302","Coihueco","Nuble",13.49,66.15,4.77,,16.69,26881
+"16303","Niquen","Nuble",13.84,89.66,2.76,,19.18,11152
+"16304","San Fabian","Nuble",14.96,60.68,5.18,,18.72,4308
+"16305","San Nicolas","Nuble",10.78,57.88,3.56,,10.18,11603

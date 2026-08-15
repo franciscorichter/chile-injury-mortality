@@ -1,0 +1,7 @@
+"model","df","logLik","AIC"
+"M0: region only (no seasonality)",17,-812.499268633743,1658.99853726749
+"H1: region + 1st harmonic",19,-741.412082465216,1520.82416493043
+"H2: region + 1st + 2nd harmonic",21,-740.995964014201,1523.9919280284
+"INT1: H1 + latitude x harmonic",21,-740.938997532664,1523.87799506533
+"INT2: H2 + latitude x harmonic",23,-740.522976085933,1527.04595217187
+"SAT: region-specific harmonics",49,-720.481246530386,1538.96249306077

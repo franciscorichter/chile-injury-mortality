@@ -1,0 +1,15 @@
+"quantity","value"
+"Rref_per100k_yr",10.4771628220744
+"HH_n",16
+"HH_smr_min",1.23223159641904
+"HH_smr_max",3.34671524699967
+"LL_n",35
+"LL_smr_min",0
+"LL_smr_max",1.10575548009303
+"LL_n_zero_deaths",5
+"SantiagoEast_smr_min",0.468994759073264
+"SantiagoEast_smr_max",0.571285116784681
+"Magallanes_crude_SMR",1.18732044727834
+"Magallanes_mean_smoothed_SMR",0.928468322793251
+"PuntaArenas_crude_SMR",1.24957451592699
+"PuntaArenas_smoothed_SMR",1.06147159433536

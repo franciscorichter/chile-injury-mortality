@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or the derived data tables, please cite both the
+  software (this repository) and the article it replicates.
+title: >-
+  Replication code and derived data for "Decomposing the Latitude Gradient of
+  Injury-Cause Mortality across Chile's Comunas, 2002-2023"
+abstract: >-
+  Full analysis pipeline in R for a national comuna-level ecological study of
+  suicide and six other external (injury) causes of death in Chile, 2002-2023:
+  ICD-10 cause classification, WHO direct and indirect age standardization,
+  per-cause age-adjusted negative-binomial models with a thin-plate spatial
+  smooth, a Spatial+ re-estimate, CAR/BYM areal models, global and local
+  Moran's I, spatio-temporal panel GAMMs, historical poverty-wave refits, a
+  harmonic seasonal model, MAUP and specification-sensitivity analyses,
+  E-values, an undetermined-intent misclassification analysis, and all
+  manuscript figures and tables.
+type: software
+authors:
+  - family-names: Richter
+    given-names: Francisco
+    email: richtf@usi.ch
+    affiliation: Università della Svizzera italiana, Lugano, Switzerland
+license: MIT
+repository-code: "https://github.com/franciscorichter/chile-injury-mortality"
+keywords:
+  - injury mortality
+  - suicide
+  - ecological study
+  - latitude gradient
+  - small-area analysis
+  - spatial confounding
+  - Chile
+  - reproducibility
+preferred-citation:
+  type: article
+  title: >-
+    Decomposing the Latitude Gradient of Injury-Cause Mortality across Chile's
+    Comunas, 2002-2023: an ecological study
+  authors:
+    - family-names: Richter
+      given-names: Francisco
+      email: richtf@usi.ch
+      affiliation: Università della Svizzera italiana, Lugano, Switzerland
+  journal: International Journal of Health Geographics
+  year: 2026
+  status: submitted

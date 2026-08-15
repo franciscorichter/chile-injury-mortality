@@ -1,0 +1,31 @@
+"surface","cluster","region","n_comunas"
+"raw_smr","High-High","Biobio",9
+"raw_smr","High-High","La Araucania",5
+"raw_smr","High-High","Nuble",2
+"raw_smr","High-Low","Magallanes y de la Antartica Chilena",2
+"raw_smr","High-Low","Antofagasta",1
+"raw_smr","High-Low","Tarapaca",1
+"raw_smr","Low-High","Los Lagos",1
+"raw_smr","Low-Low","Metropolitana de Santiago",11
+"raw_smr","Low-Low","Magallanes y de la Antartica Chilena",8
+"raw_smr","Low-Low","Antofagasta",6
+"raw_smr","Low-Low","Tarapaca",6
+"raw_smr","Low-Low","Arica y Parinacota",4
+"resid_ns","High-High","Biobio",1
+"resid_ns","High-Low","Magallanes y de la Antartica Chilena",1
+"resid_ns","High-Low","Tarapaca",1
+"resid_ns","Low-Low","Magallanes y de la Antartica Chilena",4
+"stab_rate","High-High","La Araucania",32
+"stab_rate","High-High","Los Lagos",24
+"stab_rate","High-High","Biobio",11
+"stab_rate","High-High","Los Rios",10
+"stab_rate","High-High","Aysen del General Carlos Ibanez del Campo",7
+"stab_rate","High-High","Nuble",7
+"stab_rate","High-High","Maule",1
+"stab_rate","Low-Low","Metropolitana de Santiago",49
+"stab_rate","Low-Low","Antofagasta",8
+"stab_rate","Low-Low","Magallanes y de la Antartica Chilena",8
+"stab_rate","Low-Low","Tarapaca",7
+"stab_rate","Low-Low","Valparaiso",5
+"stab_rate","Low-Low","Arica y Parinacota",4
+"stab_rate","Low-Low","Libertador General Bernardo OHiggins",1

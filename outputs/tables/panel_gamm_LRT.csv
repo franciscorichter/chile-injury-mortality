@@ -1,0 +1,3 @@
+"test","chi2","df","p","dAIC"
+"poverty x period | spatial surface + comuna RE",38.982135455004,6.41959257702652,1.11181677373082e-06,26.1429503009495
+"spatio-temporal surface ti(lon,lat,period)",112.568838051388,31.2624478286599,4.11328031709308e-11,50.0439423940661

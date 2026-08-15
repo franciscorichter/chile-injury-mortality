@@ -1,0 +1,16 @@
+"quantity","value"
+"n_comunas",345
+"edges_contiguity_only",847
+"isolates_contiguity_only",4
+"k_nearest_used_for_isolates",2
+"edges_added_isolate_repair",8
+"components_after_isolate_repair",2
+"bridging_edges_added",1
+"components_final",1
+"edges_final",856
+"degree_min",1
+"degree_q1",4
+"degree_median",5
+"degree_mean",4.962
+"degree_q3",6
+"degree_max",12
