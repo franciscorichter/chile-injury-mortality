@@ -1,0 +1,3 @@
+"term","sd","lower","upper","component"
+"s(comuna)",0.0488716895770629,0.0336786519224349,0.070918576183441,"structured (MRF / ICAR)"
+"s(comuna)",0.158001865315711,0.121598230598944,0.205303887402626,"unstructured (iid)"

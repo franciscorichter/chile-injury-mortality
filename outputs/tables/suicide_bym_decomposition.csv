@@ -1,0 +1,9 @@
+"quantity","value"
+"sd_fitted_structured_CAR",0.18465372079364
+"sd_fitted_unstructured_iid",0.0996903215023903
+"share_structured_of_sd_sum",0.64940246084494
+"moran_I_fitted_structured",0.875193679021731
+"moran_p_fitted_structured",0.001
+"moran_I_fitted_unstructured",-0.0179486556068408
+"moran_p_fitted_unstructured",0.724
+"cor_fitted_structured_vs_M1_TPRS_surface",0.853015710285866

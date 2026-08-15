@@ -1,0 +1,8 @@
+"model","label","smooth","edf","ref_df","p"
+"M1","M1 + TPRS s(lon,lat) [current primary]","s(LON,LAT)",12.0029949212917,16.5147961729254,0
+"M2","M2 + iid s(comuna) [heterogeneity]","s(comuna)",51.2047910475966,341,0.0120669493738278
+"M3","M3 + MRF/ICAR s(comuna) [dependence]","s(comuna)",93.9107348628638,341,0
+"M4","M4 BYM: MRF/ICAR + iid","s(comuna)",91.0216134779727,344,0.999117545146514
+"M4","M4 BYM: MRF/ICAR + iid","s(comuna)",137.56773630183,341,0
+"M5","M5 TPRS + iid","s(LON,LAT)",11.5988615467402,13.0199489344678,0
+"M5","M5 TPRS + iid","s(comuna)",223.178324460936,339,0

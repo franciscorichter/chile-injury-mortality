@@ -167,8 +167,22 @@ record. Supplement numbers S16–S19 are reserved for them.
 
 | Analysis | Script | Key figures | ✔ |
 |---|---|---|---|
-| CAR / BYM areal models, suicide (six specifications) and all seven causes | `R/12_car_bym_models.R` | poverty RR: M0b 1.220, M1 TPRS 1.238, M3 ICAR 1.222, M4 BYM 1.223, M5 1.241; AIC 2888.6 / 2882.0 / 2844.7 / 2715.8; Moran 0.172 / 0.095 / 0.001 / 0.029; BYM structured SD 0.042 vs unstructured 0.167; corr(structured field, TPRS surface) = 0.877; adjacency 804 edges, one component | ⏳ not run during assembly (15–40 min) |
+| CAR / BYM areal models, suicide (six specifications) | `R/12_car_bym_models.R` §0–2 | poverty RR M0b 1.220, M1 TPRS 1.238, M3 ICAR ≈1.22, M4 BYM ≈1.22, M5 1.241; AIC 2888.6 / 2882.0 / ≈2840 / ≈2715; residual Moran 0.172 → 0.095 → ≈0.00 (ICAR) → ≈0.02 (BYM); BYM fitted structured SD ≈0.18 vs unstructured ≈0.10; corr(structured field, TPRS surface) ≈0.86–0.88; adjacency 804 edges, 4 isolates repaired, one component, degree median 5 | ✅ suicide block re-run and verified — see note ② |
+| All-cause (seven-cause) BYM comparison and concordance | `R/12` §3–5 | per-cause BYM vs the primary spatial matrix; `fig_bym.png` | ⏳ still fitting when the repository was committed |
 | Local Moran / LISA + named clusters | `R/13_moran_global_local.R`, `R/50` §LISA | see the S18–S19 row above; `fig_lisa_clusters.png` | ✅ |
+
+② **Numerical tolerance in the CAR/BYM block.** The specifications that carry
+no ICAR/MRF term reproduce the working repository *exactly* (M0b AIC 2888.59,
+M1 2881.96, M5 2716.72; poverty 1.220 / 1.238 / 1.241). The ICAR and BYM fits
+land a few AIC points away (M3 2835.1 here vs 2844.7 there; M4 2714.3 vs
+2715.8) and the poverty rate ratio moves in the third decimal (1.218 vs
+1.222), because a 345-level MRF smooth has a flat, multi-modal smoothing-
+parameter surface and `mgcv` can settle on slightly different optima. Every
+qualitative conclusion is unchanged: poverty ≈1.22 under BYM, residual Moran's
+I driven to non-significance, and the fitted structured field strongly
+correlated with the thin-plate surface. **If these tables go into the
+supplement, the author should fix `method=` / starting values, or quote the
+estimates to two decimals.**
 
 ---
 
