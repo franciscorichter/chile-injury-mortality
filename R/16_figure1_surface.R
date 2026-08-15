@@ -10,7 +10,8 @@
 ##   * data/derived/comuna_stab_rate_bym.csv — the stabilized rate mapped in
 ##       Figure 1 and analysed by R/13 (LISA).
 ##   * Methods, "Small-area rate stabilization": component SDs 0.31 (0.24-0.40)
-##       and 0.21 (0.18-0.23) on the log scale; stabilized rate range 5.1-29.0,
+##       and 0.21 (0.18-0.23) on the log scale -- printed by section (6);
+##       stabilized rate range 5.1-29.0,
 ##       median 12.4, scaled by the national pooled rate 10.5 per 100,000/yr;
 ##       the four Magallanes comunas with no suicide map at 8.8-10.6 rather
 ##       than at zero.
@@ -736,5 +737,97 @@ print(ns %>% mutate(across(where(is.numeric), ~round(.x, 3))), row.names = FALSE
 cat(sprintf("\ncrude comuna rate at Punta Arenas = %.2f /100k/yr ; Magallanes crude regional rate = %.2f\n",
             df$crude_smr[df$com == 12101]*Rref,
             sum(df$deaths[df$region == 12])/sum(df$expected[df$region == 12])*Rref))
+sink()
+
+
+
+## ==========================================================================
+## (6) BYM fit-only: variance components of the Figure 1 surface (Methods: SD 0.31 and 0.21)
+## ==========================================================================
+# r3e / M13 -- BYM variants, fits only (no CV; see 03d_log.txt / PROPOSAL for why
+# leave-one-comuna-out CV cannot validate a comuna-specific random effect).
+suppressPackageStartupMessages({ library(dplyr); library(mgcv) })
+out <- DIR_TAB
+sink(path_log("03e_log.txt"), split = TRUE)
+S <- readRDS(path_model("smoothing_fits.rds")); df <- S$df; Rref <- S$Rref
+NB <- readRDS(path_model("adjacency_nb.rds"))$nb[levels(df$comuna)]
+REGN <- c(`11`="Aysen",`12`="Magallanes")
+
+SPEC <- list(
+  tp_k40  = deaths ~ s(lon, lat, bs = "tp", k = 40) + offset(log(expected)),
+  mrf     = deaths ~ s(comuna, bs = "mrf", xt = list(nb = NB), k = 100) + offset(log(expected)),
+  bym     = deaths ~ s(comuna, bs = "mrf", xt = list(nb = NB), k = 100) +
+                     s(comuna, bs = "re") + offset(log(expected)),
+  tp60_re = deaths ~ s(lon, lat, bs = "tp", k = 60) + s(comuna, bs = "re") + offset(log(expected)),
+  tp40_re = deaths ~ s(lon, lat, bs = "tp", k = 40) + s(comuna, bs = "re") + offset(log(expected)),
+  re_only = deaths ~ s(comuna, bs = "re") + offset(log(expected))
+)
+FIT <- lapply(names(SPEC), function(nm) {
+  cat("fitting", nm, "...\n"); flush.console()
+  gam(SPEC[[nm]], family = nb(), data = df, method = "REML", drop.unused.levels = FALSE) })
+names(FIT) <- names(SPEC)
+for (nm in names(FIT)) df[[paste0("smr_", nm)]] <- predict(FIT[[nm]], type = "response") / df$expected
+
+mag_crude <- sum(df$deaths[df$region == 12]) / sum(df$expected[df$region == 12])
+ays_crude <- sum(df$deaths[df$region == 11]) / sum(df$expected[df$region == 11])
+pa_crude  <- df$crude_smr[df$com == 12101]
+big <- df$deaths >= 100
+CMP <- do.call(rbind, lapply(names(FIT), function(nm) {
+  m <- FIT[[nm]]; s <- summary(m); sm <- df[[paste0("smr_", nm)]]
+  agg <- function(r) sum(sm[df$region == r] * df$expected[df$region == r]) /
+                     sum(df$expected[df$region == r])
+  data.frame(model = nm, edf = sum(s$edf), theta = m$family$getTheta(TRUE),
+             REML = m$gcv.ubre, AIC = AIC(m), dev_expl = s$dev.expl * 100,
+             mag_agg = agg(12), mag_gap = (agg(12)/mag_crude - 1)*100,
+             ays_agg = agg(11), ays_gap = (agg(11)/ays_crude - 1)*100,
+             mag_unweighted_mean = mean(sm[df$region == 12]),
+             punta_arenas = sm[df$com == 12101],
+             pa_gap = (sm[df$com == 12101]/pa_crude - 1)*100,
+             calib_slope = unname(coef(lm(log(sm[big]) ~ log(df$crude_smr[big])))[2]),
+             rate_min = min(sm*Rref), rate_max = max(sm*Rref), rate_med = median(sm*Rref),
+             stringsAsFactors = FALSE) }))
+cat(sprintf("\nreference crude: Magallanes aggregate %.4f, Aysen %.4f, Punta Arenas %.4f\n",
+            mag_crude, ays_crude, pa_crude))
+cat("\n===== BYM VARIANTS (fits only) =====\n")
+print(CMP %>% mutate(across(where(is.numeric), ~round(.x, 3))), row.names = FALSE)
+write.csv(CMP, path_tab("bym_fitonly_comparison.csv"), row.names = FALSE)
+
+## region aggregate accuracy across all 16 regions
+AGG <- df %>% group_by(region) %>%
+  summarise(crude = sum(deaths)/sum(expected),
+            across(starts_with("smr_"), ~ sum(.x*expected)/sum(expected)), .groups = "drop")
+cat("\nmean |relative gap| across the 16 regions (expected-weighted aggregates):\n")
+for (nm in names(FIT))
+  cat(sprintf("  %-8s %.2f%%\n", nm, mean(abs(AGG[[paste0("smr_", nm)]]/AGG$crude - 1))*100))
+write.csv(AGG, path_tab("bym_fitonly_region_aggregate.csv"), row.names = FALSE)
+
+## far-south detail
+cs <- read.csv(path_derived("comuna_suicide.csv"))[, c("com","name")]
+FS <- df %>% filter(region %in% c(11,12)) %>% left_join(cs, by = "com") %>%
+  transmute(name, deaths, crude = round(crude_smr,3),
+            k40 = round(smr_tp_k40,3), mrf = round(smr_mrf,3), bym = round(smr_bym,3),
+            tp40_re = round(smr_tp40_re,3), tp60_re = round(smr_tp60_re,3)) %>%
+  arrange(desc(deaths))
+cat("\n===== FAR-SOUTH COMUNA DETAIL =====\n"); print(as.data.frame(FS), row.names = FALSE)
+write.csv(FS, path_tab("bym_fitonly_farsouth.csv"), row.names = FALSE)
+
+## north/south + variance components
+al <- abs(df$lat)
+NS <- do.call(rbind, lapply(names(FIT), function(nm) {
+  r <- df[[paste0("smr_", nm)]] * Rref
+  data.frame(model = nm, north_le30 = mean(r[al<=30]), south_ge42 = mean(r[al>=42]),
+             ratio = mean(r[al>=42])/mean(r[al<=30]),
+             magallanes_mean_rate = mean(r[df$region==12]),
+             punta_arenas_rate = r[df$com==12101]) }))
+NS <- rbind(NS, data.frame(model = "CRUDE", north_le30 = mean(df$crude_smr[al<=30]*Rref),
+  south_ge42 = mean(df$crude_smr[al>=42]*Rref),
+  ratio = mean(df$crude_smr[al>=42])/mean(df$crude_smr[al<=30]),
+  magallanes_mean_rate = mean(df$crude_smr[df$region==12]*Rref),
+  punta_arenas_rate = pa_crude*Rref))
+cat("\n===== NORTH/SOUTH SMOOTHED RATE (/100k/yr) =====\n")
+print(NS %>% mutate(across(where(is.numeric), ~round(.x,3))), row.names = FALSE)
+write.csv(NS, path_tab("bym_fitonly_northsouth.csv"), row.names = FALSE)
+cat("\n===== VARIANCE COMPONENTS (bym) =====\n"); print(gam.vcomp(FIT$bym, conf.lev = 0.95))
+saveRDS(list(df = df, FIT = FIT, Rref = Rref), path_model("bym_fitonly.rds"))
 sink()
 
