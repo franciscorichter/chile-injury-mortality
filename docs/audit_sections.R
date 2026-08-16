@@ -23,6 +23,15 @@
 ## classes of false positive: base/package functions, and bare column names
 ## used inside dplyr's non-standard evaluation.
 ##
+## PASS 2 — RNG REPRODUCIBILITY
+## Separately, every call that consumes randomness is listed with the line of
+## the nearest preceding set.seed() in the same file, and any parallel apply is
+## flagged. A parallel apply is special: set.seed() does NOT reach forked
+## workers, so a draw inside one is not reproducible and, under
+## mc.preschedule = TRUE, not even invariant to the core count. The repository
+## has exactly one parallel apply (R/25 section 3); all of its randomness is
+## drawn in the parent before the fork, which is why it is reproducible.
+##
 ## Usage:  Rscript docs/audit_sections.R
 ## Exit:   0 if nothing is flagged, 1 otherwise.
 ## ---------------------------------------------------------------------------
@@ -108,4 +117,33 @@ for (f in files) {
 }
 
 cat(sprintf("\n%s\ntotal flagged cross-section captures: %d\n", strrep("-", 60), flagged_total))
-quit(save = "no", status = if (flagged_total > 0L) 1L else 0L)
+
+## ---------------------------------------------------------------------------
+## PASS 2 — randomness
+## ---------------------------------------------------------------------------
+cat(sprintf("\n%s\nRNG AUDIT\n%s\n", strrep("=", 60), strrep("=", 60)))
+RNGCALL <- "\\b(sample|runif|rnorm|rbinom|rpois|rnbinom|rexp|mvrnorm|rmvnorm|replicate)\\("
+PARALLEL <- "\\b(mclapply|parLapply|parSapply|mcmapply|future_[a-z]+)\\("
+rng_bad <- 0L
+for (f in sort(list.files(file.path(root, "R"), pattern = "\\.R$", full.names = TRUE))) {
+  src <- readLines(f, warn = FALSE)
+  code <- grepl("^\\s*#", src)
+  hits <- setdiff(grep(RNGCALL, src), which(code))
+  pars <- setdiff(grep(PARALLEL, src), which(code))
+  if (!length(hits) && !length(pars)) next
+  seeds <- grep("set\\.seed\\(", src)
+  cat(sprintf("\n%s\n", basename(f)))
+  for (h in hits) {
+    prior <- seeds[seeds <= h]
+    ok <- length(prior) > 0L
+    if (!ok) rng_bad <- rng_bad + 1L
+    cat(sprintf("  line %-5d %-9s  nearest preceding set.seed: %s\n", h,
+                if (ok) "seeded" else "UNSEEDED",
+                if (ok) paste0("line ", max(prior)) else "NONE"))
+  }
+  for (pl in pars)
+    cat(sprintf("  line %-5d PARALLEL  -> workers must not draw; verify draws happen in the parent\n", pl))
+}
+cat(sprintf("\n%s\nunseeded randomness calls: %d\n", strrep("-", 60), rng_bad))
+
+quit(save = "no", status = if (flagged_total > 0L || rng_bad > 0L) 1L else 0L)

@@ -29,9 +29,18 @@
 ##          outputs/logs/KEY_NUMBERS.txt
 ##          outputs/models/{period_panel_temporal,block_bootstrap_draws}.rds
 ##
+## REPRODUCIBILITY. Section (3)'s bootstrap runs under parallel::mclapply().
+## A plain set.seed() does NOT make that reproducible, and neither
+## L'Ecuyer-CMRG nor mc.reset.stream() alone makes it invariant to the core
+## count. Every resample is therefore drawn in the parent process before any
+## fork; the workers draw nothing. Do not move that draw inside the worker.
+## Verified identical at mc.cores = 2 and mc.cores = 8. Sections (1) and (4)
+## use ordinary single-process set.seed() inside perm_test() and are
+## reproducible as written.
+##
 ## MUST RUN AFTER R/20. SLOW: the annual panel is a 7,590-cell bam fit, the
-## block bootstrap is 999 refits, and the gamm+corAR1 fits are slow; allow
-## 30-90 minutes. NOTE the LaTeX fragment is still named tables_S24_S26.tex
+## block bootstrap is 4,999 refits, and the gamm+corAR1 fits are slow; allow
+## 1.5-2.5 hours. NOTE the LaTeX fragment is still named tables_S24_S26.tex
 ## from the drafting round; in the final manuscript these are Tables S19-S21.
 ## ---------------------------------------------------------------------------
 ## --- locate and load the shared setup (paths, theme, helpers) --------------
@@ -476,7 +485,32 @@ cat("\nwrote ar1_model_comparison.csv, ar1_status.csv\n")
 
 suppressPackageStartupMessages(library(parallel))
 
-B     <- 999
+## --- REPRODUCIBILITY OF THIS BOOTSTRAP (required, do not simplify) ---------
+## `set.seed()` alone does NOT make a bootstrap run under parallel::mclapply()
+## reproducible. mclapply forks workers and, with the default
+## mc.set.seed = TRUE, each fork reseeds itself from its process id and the
+## clock, so every run draws different resamples. Worse, neither
+## RNGkind("L'Ecuyer-CMRG") nor mc.reset.stream() alone fixes it: with
+## mc.preschedule = TRUE the B iterations are dealt out across mc.cores in
+## chunks, so which iteration lands on which RNG stream depends on the core
+## count, and the answer changes with NCORE.
+##
+## The fix used here is to draw EVERY resample in the parent process, before
+## any fork, and hand the workers a pre-computed index set. The workers then
+## perform no random draws at all, so the result is exactly reproducible and
+## invariant to NCORE. L'Ecuyer-CMRG is selected as well, defensively, so that
+## the code stays correct if a future edit ever does draw inside a worker.
+## Verified: identical output at mc.cores = 2 and mc.cores = 8.
+##
+## NOTE the RNGkind is SCOPED to this section and restored at the end of it.
+## RNGkind() is a global setting, and section (4)'s permutation test seeds an
+## ordinary Mersenne-Twister stream; leaving the generator switched would
+## silently change section (4)'s results, which reproduce the published run
+## exactly as they stand.
+.rng_kind_before_bootstrap <- RNGkind()
+RNGkind("L'Ecuyer-CMRG")
+
+B     <- 4999          # was 999; raised to cut Monte Carlo noise in the SE ratios
 NCORE <- max(1, min(8, detectCores() - 2))
 set.seed(20260815)
 
@@ -501,8 +535,10 @@ fitit <- function(d, frm) {
 boot_comuna <- function(d, frm, B, panel) {
   coms <- unique(d$com)
   splits <- split(seq_len(nrow(d)), d$com)
+  ## All randomness happens HERE, in the parent, once. See the note above.
+  DRAWS <- lapply(seq_len(B), function(b) sample(coms, length(coms), replace = TRUE))
   res <- mclapply(seq_len(B), function(b) {
-    dr <- sample(coms, length(coms), replace = TRUE)
+    dr <- DRAWS[[b]]
     ix <- unlist(lapply(seq_along(dr), function(j) splits[[as.character(dr[j])]]))
     dd <- d[ix, ]
     ## duplicated comunas must become distinct random-effect levels
@@ -554,6 +590,10 @@ print(RES[, c("target","term","RR","se_model","se_boot","SE_ratio_boot_over_mode
 saveRDS(list(BP = BP, BN = BN, refP = refP, refN = refN),
         path_model("block_bootstrap_draws.rds"))
 cat("\nwrote block_bootstrap.csv, block_bootstrap_draws.rds\n")
+
+## restore the generator for the sections that follow (see the note above)
+RNGkind(.rng_kind_before_bootstrap[1], .rng_kind_before_bootstrap[2],
+        .rng_kind_before_bootstrap[3])
 
 
 ## ==========================================================================
