@@ -82,7 +82,7 @@ could not be tied to a script at all.
 | **Table S12** — spatio-temporal panel models (was S13) | `R/20` | `panel_gamm_*.csv` | ✅ AIC 11092.6/11092.2/11066.1/11042.2; poverty 1.218/1.228/1.231 |
 | **Table S13** — all-subsets specification sensitivity (was S14) | `R/31` | `allsubsets_poverty.csv` | ✅ range 1.189–1.239 |
 | **Table S14** — MAUP, per-SD **and fixed-metric** columns (was S15) | `R/30` §1 + §fixed-metric | `maup_scales.csv`, `maup_scale_invariant.csv` | ✅ fixed metric poverty +4.35 pp 1.220/1.124/0.997; latitude +5.88° 1.151/1.104/1.065; SDs 4.35→2.95→2.53 and 5.88→8.46→9.02 |
-| **Table S15** — adjacency graph construction (NEW) | `R/12` §1 | `adjacency_summary.csv`, `adjacency_isolates.csv`, `adjacency_bridges.csv` | ✅ 847 contiguity edges, 4 isolates, +8, 2 components, +1 bridge, **856 edges**, degree median 5 (1–12) |
+| **Table S15** — adjacency graph construction (NEW) | `R/12` §1 | `adjacency_summary.csv`, `adjacency_isolates.csv`, `adjacency_bridges.csv` | ✅ identical to source: 847 contiguity edges, 4 isolates, +8, 2 components, +1 bridge, **856 edges**, degree median 5 (1–12); independently confirmed against `spdep::poly2nb` (§7) |
 | **Table S16** — suicide: heterogeneity vs dependence (NEW) | `R/12` §2 | `suicide_model_fit.csv`, `suicide_model_coefs.csv` | ✅ **exact match, all seven models** (see §5) |
 | **Table S17** — 21-cell matrix under ICAR and BYM (NEW) | `R/12` §3 | `allcause_coefs.csv`, `allcause_rr_wide.csv`, `allcause_concordance.csv` | ✅ produced; the LaTeX rendering `tables_S16_S19.tex` is **byte-identical** to the source |
 | **Table S18** — fit and residual Moran's I, four specifications, incl. the areal-effect-excluded column (NEW) | `R/12` §3 + §4 | `allcause_diagnostics.csv`, `allcause_moran.csv`, `allcause_moran_nore.csv` | ✅ `allcause_moran_nore.csv` **bit-identical** to the source: areal-effect-excluded I = 0.119–0.613 (paper: 0.12–0.61), p = 0.001 in all 14 fits, and in **14 of 14** it exceeds the corresponding non-spatial model's I (0.095–0.452; paper: 0.10–0.45) |
@@ -188,12 +188,14 @@ could not be tied to a script at all.
   `block_bootstrap.csv` — see **NON-DETERMINISM**. The clean run was predicted
   in advance by `docs/audit_sections.R`, which found no cross-section capture
   in any of its seven sections.
-* **`R/12` section (7)** — the optional `spdep` cross-check. Its first half is
-  verified (`spdep::poly2nb(queen=TRUE)` and the script's `sf::st_intersects`
-  both give **847 edges, `identical = TRUE`, 4 isolates**, which is the claim
-  made in the script's own header). The second half — residual Moran's I on the
-  adjacency weights — needed a repo-specific fix (see note ③) and its re-run was
-  still in progress. Sections (0)–(6) are all run and verified.
+* **`R/12_car_bym_models.R` — now RUN in full, exit 0.** All **17** of its CSV
+  outputs are identical to the working repository's, including the section (7)
+  cross-check that had needed the fix in note ③. That cross-check independently
+  validates the paper's Moran machinery two ways: `spdep::poly2nb(queen=TRUE)`
+  and the script's `sf::st_intersects` give the **same 847 edges and the same 4
+  isolates**, and the hand-rolled Moran's I agrees with `spdep::moran.test` to
+  **5 × 10⁻¹⁶** on k = 8 nearest-neighbour weights across all seven suicide
+  specifications.
 
 > ③ **A composition artefact worth knowing about.** In the working repository
 > each `r3b/0*.R` file was a separate process that re-sourced `00_common.R`.
