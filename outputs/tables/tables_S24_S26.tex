@@ -73,20 +73,20 @@ Family & AR($1$) $\rho$ or $\Phi$ & Covariate & $\hat\beta$ & SE & SE ratio \\
 
 \begin{table}[htbp]
 \centering\footnotesize
-\caption{\textbf{Table S26.} Comuna-block bootstrap standard errors ($999$ resamples of the $345$ comunas with replacement; each comuna enters as one block, with all of its periods). The block bootstrap makes no assumption about the form of within-comuna dependence, so the ratio (bootstrap SE)$/$(model SE) is the design effect that residual clustering of \emph{any} kind---serial correlation, unmodelled heterogeneity, extra-negative-binomial overdispersion---costs the reported intervals. The pooled cross-section has a single time point per comuna and therefore no scope for serial correlation: it is included as the reference against which the panel's ratio should be read. Fitting engine for both the reference fit and every replicate: \texttt{bam(family = nb(), method = ``fREML'', discrete = TRUE)}.}
+\caption{\textbf{Table S26.} Comuna-block bootstrap standard errors ($4999$ resamples of the $345$ comunas with replacement; each comuna enters as one block, with all of its periods). The block bootstrap makes no assumption about the form of within-comuna dependence, so the ratio (bootstrap SE)$/$(model SE) is the design effect that residual clustering of \emph{any} kind---serial correlation, unmodelled heterogeneity, extra-negative-binomial overdispersion---costs the reported intervals. The pooled cross-section has a single time point per comuna and therefore no scope for serial correlation: it is included as the reference against which the panel's ratio should be read. Fitting engine for both the reference fit and every replicate: \texttt{bam(family = nb(), method = ``fREML'', discrete = TRUE)}.}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Covariate & RR & model SE & bootstrap SE & SE ratio & model $95\%$ CI & bootstrap $95\%$ CI \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Pooled 2002--2023 cross-section ($345$ comunas, one row each)}}\\[1pt]
-\quad Poverty & $1.239$ & $0.0252$ & $0.0296$ & $1.17$ & $1.18$--$1.30$ & $1.17$--$1.31$ \\
-\quad Rurality & $0.987$ & $0.0227$ & $0.0273$ & $1.20$ & $0.94$--$1.03$ & $0.90$--$1.00$ \\
-\quad Indigeneity & $1.005$ & $0.0257$ & $0.0421$ & $1.64$ & $0.96$--$1.06$ & $0.96$--$1.14$ \\
+\quad Poverty & $1.239$ & $0.0252$ & $0.0317$ & $1.26$ & $1.18$--$1.30$ & $1.16$--$1.32$ \\
+\quad Rurality & $0.987$ & $0.0227$ & $0.0267$ & $1.18$ & $0.94$--$1.03$ & $0.90$--$1.00$ \\
+\quad Indigeneity & $1.005$ & $0.0257$ & $0.0436$ & $1.70$ & $0.96$--$1.06$ & $0.96$--$1.14$ \\
 \addlinespace
 \multicolumn{7}{@{}l}{\emph{Comuna $\times$ period panel ($345\times6$ cells)}}\\[1pt]
-\quad Poverty & $1.237$ & $0.0253$ & $0.0304$ & $1.20$ & $1.18$--$1.30$ & $1.17$--$1.31$ \\
-\quad Rurality & $0.993$ & $0.0230$ & $0.0268$ & $1.17$ & $0.95$--$1.04$ & $0.91$--$1.01$ \\
-\quad Indigeneity & $1.002$ & $0.0257$ & $0.0406$ & $1.58$ & $0.95$--$1.05$ & $0.95$--$1.11$ \\
+\quad Poverty & $1.237$ & $0.0253$ & $0.0298$ & $1.18$ & $1.18$--$1.30$ & $1.16$--$1.31$ \\
+\quad Rurality & $0.993$ & $0.0230$ & $0.0273$ & $1.19$ & $0.95$--$1.04$ & $0.91$--$1.01$ \\
+\quad Indigeneity & $1.002$ & $0.0257$ & $0.0416$ & $1.62$ & $0.95$--$1.05$ & $0.95$--$1.11$ \\
 \bottomrule
 \end{tabular}
 \end{table}
