@@ -1,0 +1,6 @@
+"step","family","rho_applied","evidence"
+"bam rho","negative binomial",FALSE,"max|coef diff|=8.931e-08; max|SE diff|=1.186e-08; warnings: AR1 parameter rho unused with generalized model"
+"bam rho","Poisson",FALSE,"max|coef diff|=0.000e+00; max|SE diff|=0.000e+00; warnings: AR1 parameter rho unused with generalized model"
+"bam rho","quasi-Poisson",FALSE,"max|coef diff|=0.000e+00; max|SE diff|=0.000e+00; warnings: AR1 parameter rho unused with generalized model"
+"bam rho","gaussian (log SMR)",TRUE,"max|coef diff| vs rho=0 = 5.992e-02"
+"gamm corAR1","quasi-Poisson (PQL)",TRUE,"estimated Phi = +0.0867; both fits converged"

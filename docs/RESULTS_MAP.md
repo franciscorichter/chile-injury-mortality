@@ -86,8 +86,8 @@ could not be tied to a script at all.
 | **Table S16** — suicide: heterogeneity vs dependence (NEW) | `R/12` §2 | `suicide_model_fit.csv`, `suicide_model_coefs.csv` | ✅ **exact match, all seven models** (see §5) |
 | **Table S17** — 21-cell matrix under ICAR and BYM (NEW) | `R/12` §3 | `allcause_coefs.csv`, `allcause_rr_wide.csv`, `allcause_concordance.csv` | ✅ produced; the LaTeX rendering `tables_S16_S19.tex` is **byte-identical** to the source |
 | **Table S18** — fit and residual Moran's I, four specifications, incl. the areal-effect-excluded column (NEW) | `R/12` §3 + §4 | `allcause_diagnostics.csv`, `allcause_moran.csv`, `allcause_moran_nore.csv` | ✅ `allcause_moran_nore.csv` **bit-identical** to the source: areal-effect-excluded I = 0.119–0.613 (paper: 0.12–0.61), p = 0.001 in all 14 fits, and in **14 of 14** it exceeds the corresponding non-spatial model's I (0.095–0.452; paper: 0.10–0.45) |
-| **Table S19** — residual **temporal** dependence (NEW) | `R/25` §1, §4, §6 | `temporal_ac_period_panel.csv`, `temporal_ac_annual_panel.csv` | ⏳ not run here |
-| **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv` | ⏳ |
+| **Table S19** — residual **temporal** dependence (NEW) | `R/25` §1, §4, §6 | `temporal_ac_period_panel.csv`, `temporal_ac_annual_panel.csv` | ✅ **period panel bit-identical** to source: lag-1 excess +0.0499 over the permutation null with z = 3.12 (model A) and +0.0499 / z = 3.12 (model B, primary), p = 0.0005; lag-2 excess +0.003, z = 0.19, p = 0.42 — the paper's "about +0.050, z ~ +3.1, p < 0.001" and "no lag-2 signal". Annual panel ⏳ |
+| **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 (six-period panel), §4 (annual) | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv`, `ar1_gamm_annual.csv` | ✅ all three §2 files **bit-identical** to source. gamm corAR1 Φ = **0.08665** on the six-period panel → the paper's 0.087; SE rises 1.5 % (ratio 1.0146); poverty coefficient shifts 0.008 SE. ⚠ one rate ratio disagrees — see **DISCREPANCIES** |
 | **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ⏳ |
 | **Table S22** — seasonal amplitude, **profile-likelihood** vs percentile intervals (NEW) | `R/22` §amplitude | `region_amplitude_ci_corrected.csv`, `table_S27_amplitude.tex` | ✅ Arica [1.000,1.212] p=0.711; Tarapacá [1.143,1.443]; R.M. [1.104,1.174]; Aysén [1.161,1.579]; Magallanes [1.116,1.454] p=0.002 |
 | **Table S23** — LISA cluster counts (v3) | `R/13` | `lisa_summary_v3.csv` | ✅ **bit-identical** to the source: crude SMR I = 0.372 (16/35/4/1); BYM surface I = **0.572** (22/61/3/2); screen residuals I = 0.172 (7 significant); adjusted residuals I = 0.095 (0 significant) |
@@ -137,6 +137,9 @@ could not be tied to a script at all.
 | **Figure 1 BYM surface** | rate range 5.1–29.0, median 12.4; national rate 10.5 | `R/16` §5 | `data/derived/comuna_stab_rate_bym.csv`, `fig1_caption_numbers.csv` | ✅ 5.078–29.021, median 12.36; surface identical to the published CSV |
 | Figure 1 BYM **component SDs** | 0.31 [0.24, 0.40] and 0.21 [0.18, 0.23] on the log scale | `R/16` §6 (ported after the first pass — otherwise untraced) | `outputs/logs/03e_log.txt` | ✅ 0.3073 [0.2377, 0.3972] and 0.2055 [0.1814, 0.2327] |
 | **Superseded surface, the case against it** | calibration slope 0.44 against 0.96 over the 108 comunas with ≥100 suicides; regional MAE 8.7 % against 0.3 %; k = 150 does not remove it | `R/16` §1–2, §4 | `largecount_calibration.csv`, `bym_comparison.csv`, `bym_region_aggregate.csv` | ✅ 0.4357 against 0.9610; MAE 8.66 % against 0.31 %; k = 150 gives 0.5302 |
+| **AR(1) parameter, six-period panel** — *gamm `corAR1` profile estimate* | Φ = 0.087 | `R/25` §2 | `ar1_gamm_phi.csv` | ✅ 0.08665 |
+| **AR(1) parameter, six-period panel** — *plug-in bias-corrected lag-1*, a **different estimator** on the **same** panel; do not conflate with the line above | (not quoted in the paper) | `R/25` §1 | `temporal_ac_rho_plugin.csv` | ✅ 0.0689 |
+| **AR(1) parameter, annual panel** — *gamm `corAR1`* | Φ = 0.062 | `R/25` §4 | `ar1_gamm_annual.csv` | ⏳ |
 | Adjacency graph | 856 edges, one component | `R/12` §1 | `adjacency_summary.csv` | ✅ exact |
 | Regional gradient 0.18/degree, r = 0.77, R² = 0.59, p = 5.4e-4 | — | `R/41` §1 | `regional_asr_2002_2023.csv` | ✅ 0.183, r = 0.766 |
 | Latitude × period LRT p = 0.58; poverty × period p = 0.010, ΔAIC 5.2 | — | `R/24` §1 | `period_interaction_LRT.csv` | ✅ 0.5774 / 0.0096 / 5.18 |
@@ -218,6 +221,37 @@ Everything else above carries a ✅ or an explicit raw-data gate.
 >   encoding, not content — `R/50` emits a `geom_pointrange(fatten=)`
 >   deprecation under ggplot2 4.0.0, which the published render predates. Every
 >   plotted number is identical. ② 
+
+---
+
+## DISCREPANCIES — repo output vs manuscript text
+
+Reported, not silently reconciled. In each case the repository's output is
+**bit-identical to the working repository's own output**, so the difference is
+between what the analysis produced and what the prose says, not a porting
+error here.
+
+1. **Main text, "What that dependence costs the estimates":** the paper reads
+   *"the poverty estimate is unmoved (**1.212** to 1.211 per SD on the
+   six-period panel, a shift of 0.008 standard errors, with the standard error
+   rising by 1.5 %)"*.
+   Everything in that sentence reproduces except the first rate ratio. From
+   `ar1_model_comparison.csv` (`identical()` to the source):
+
+   | quantity | value | paper |
+   |---|---|---|
+   | gamm independence, poverty β | 0.1918282 → RR **1.211462** | 1.212 |
+   | gamm corAR1, poverty β | 0.1916687 → RR **1.211269** | 1.211 |
+   | shift in SE units | −0.0078 | 0.008 ✓ |
+   | SE ratio | 1.0146 | +1.5 % ✓ |
+   | Φ | 0.08665 | 0.087 ✓ |
+
+   The independence RR would need β ≥ 0.1918593 to round to 1.212; the actual β
+   falls 3.1 × 10⁻⁵ short. **Both figures round to 1.211**, so the sentence
+   should read "1.211 to 1.211" — or, to show the movement it is describing,
+   "1.2115 to 1.2113". This *strengthens* the claim being made ("unmoved"); it
+   is a presentational rounding slip, not a substantive error. Flagged for the
+   author to correct in the paper.
 
 ---
 
