@@ -329,11 +329,15 @@ listed rather than guessed.
    External literature values, not computed here.
 
 3. **Table 2, "focal model (+region+smooth) Moran's I ≈ 0.01".**
-   No script in this repository prints that exact quantity. `R/15` §5 computes
-   Moran's I on the *matrix* model (no region RE, no smooth); `R/12` reports
-   −0.013 for ICAR and 0.016 for BYM. The published value most likely came from
-   an interactive fit of the focal model carrying both the region random effect
-   and `s(lon,lat)`. **Either add that one line to `R/15` or soften the claim.**
+   Re-checked after running everything: still untraced. No script computes
+   Moran's I on the focal model carrying **both** the region random effect and
+   `s(lon,lat)`. The nearest quantities any script does produce are 0.103
+   (`R/09`, focal model with the region effect but no smooth), 0.172/0.211/0.122
+   (`R/15`, the non-spatial matrix model under three weight schemes), and
+   −0.013 / 0.016 (`R/12`, ICAR and BYM). The published value most likely came
+   from an interactive fit. **Either add that one line to `R/15` or soften the
+   claim to "negligible".** This is the only *manuscript number* on this list
+   that a one-line script change would fix.
 
 4. **`data/derived/pop_long.csv` has no build script.** The step from the INE
    base-2017 projection workbook to the comuna × year × age × sex person-years
@@ -356,8 +360,10 @@ listed rather than guessed.
 7. **Results, "the fitted national peak falls in late November."** The calendar
    reading of peak month 11.60 — arithmetic on a reproduced number.
 
-8. **Figure 5 / Results narrative groupings** — which specific comunas make up
-   the High–High belt on each surface, and the per-region tallies quoted in the
-   text ("La Araucanía 10, Biobío 9") — are read off `lisa_clusters_named_v3.csv`
-   and `lisa_clusters_by_region_v3.csv`, which `R/13` produces; the prose
-   grouping itself is manual tabulation from those files, not a scripted output.
+8. ~~Figure 5 / Results narrative groupings.~~ **RESOLVED.** `R/13` was run and
+   `lisa_clusters_by_region_v3.csv` contains the per-region tallies verbatim —
+   High–High: La Araucanía 10, Biobío 9, Ñuble 2, Los Lagos 1; Low–Low:
+   Metropolitana 30, Valparaíso 9, Tarapacá 7, Antofagasta 6, Biobío 5, Arica 4.
+   The only manual step left is summing the three northern regions into the
+   text's "far-northern cold spot to 17" (7 + 6 + 4), which is arithmetic on
+   scripted output, in the same class as item 7.
