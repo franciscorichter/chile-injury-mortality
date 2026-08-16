@@ -1,0 +1,5 @@
+"surface","label","global_I","global_p","HH","LL","HL","LH","NS","n_sig","n_sig_uncorrected","expected_by_chance","min_p","min_q"
+"raw_smr","Crude comuna SMR (observed/expected)",0.371641508172222,0.001,16,35,4,1,289,56,99,17.25,2e-04,0.00766666666666667
+"stab_rate","Stabilized age-standardized rate (Figure 1 surface)",0.57200163600693,0.001,22,61,3,2,257,88,147,17.25,2e-04,0.00383333333333333
+"resid_ns","Deviance residuals, non-spatial screen (BEFORE)",0.172211992362846,0.001,1,4,2,0,338,7,62,17.25,2e-04,0.0276
+"resid_sp","Deviance residuals, primary spatial model (AFTER)",0.0947921118653998,0.002,0,0,0,0,345,0,40,17.25,0.001,0.276

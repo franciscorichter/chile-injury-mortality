@@ -33,7 +33,7 @@ could not be tied to a script at all.
 | **2** (`fig:covars`) | The three social covariates against latitude | `R/50_figures.R` §Figure 2 | `outputs/figures/fig_covariates.png` | ✅ (poverty–latitude r = −0.09) |
 | **3** (`fig:concept`) | Conceptual diagram of what `beta_lat` estimates | **not R** — TikZ inline in `paper_bmc.tex` | — | n/a |
 | **4** (`fig:matrix`) | Spatially adjusted covariate × cause matrix | `R/50_figures.R` §Figure 4, from `R/10` | `outputs/figures/fig_matrix_spatial.png` | ✅ byte-identical |
-| **5** (`fig:lisa`) | **LISA cluster maps** (four panels), against the BYM surface | `R/13_moran_global_local.R` → `R/50_figures.R` §Figure 5 | `outputs/figures/fig_lisa_clusters_v3.png` | ⏳ blocked on `R/16` |
+| **5** (`fig:lisa`) | **LISA cluster maps** (four panels), against the BYM surface | `R/13_moran_global_local.R` → `R/50_figures.R` §Figure 5 | `outputs/figures/fig_lisa_clusters_v3.png` | ✅ data bit-identical; the PNG differs from the published render by 459 bytes of encoding — see note ② |
 | **6** (`fig:partial`) | Partial effect of every covariate on suicide | `R/14_focal_suicide_model.R` | `outputs/figures/fig_glmm_effects.png` | ✅ byte-identical |
 | **7** (`fig:season`) | Harmonic seasonal model, **profile-likelihood intervals** | `R/22_seasonality_harmonic.R` §figure v2 | `outputs/figures/fig_seasonality_model_v2.png` | ✅ |
 
@@ -90,8 +90,8 @@ could not be tied to a script at all.
 | **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv` | ⏳ |
 | **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ⏳ |
 | **Table S22** — seasonal amplitude, **profile-likelihood** vs percentile intervals (NEW) | `R/22` §amplitude | `region_amplitude_ci_corrected.csv`, `table_S27_amplitude.tex` | ✅ Arica [1.000,1.212] p=0.711; Tarapacá [1.143,1.443]; R.M. [1.104,1.174]; Aysén [1.161,1.579]; Magallanes [1.116,1.454] p=0.002 |
-| **Table S23** — LISA cluster counts (v3) | `R/13` | `lisa_summary_v3.csv` | ⏳ blocked on `R/16` |
-| **Table S24** — comunas in each significant local cluster (v3) | `R/13` | `lisa_clusters_named_v3.csv` | ⏳ blocked on `R/16` |
+| **Table S23** — LISA cluster counts (v3) | `R/13` | `lisa_summary_v3.csv` | ✅ **bit-identical** to the source: crude SMR I = 0.372 (16/35/4/1); BYM surface I = **0.572** (22/61/3/2); screen residuals I = 0.172 (7 significant); adjusted residuals I = 0.095 (0 significant) |
+| **Table S24** — comunas in each significant local cluster (v3) | `R/13` | `lisa_clusters_named_v3.csv` | ✅ bit-identical (151 rows) |
 
 ### Supplement figures
 
@@ -131,9 +131,9 @@ could not be tied to a script at all.
 | **E-values 1.78 / 1.57** | poverty 1.78 (1.63); latitude 1.57 (1.46) | `R/31` | `evalues.csv` | ✅ 1.778 (1.633) / 1.568 (1.459) |
 | **All-subsets range 1.19–1.24** | — | `R/31` | `allsubsets_poverty.csv` | ✅ 1.189–1.239 |
 | **Global Moran before / after** | 0.17 → 0.09 (suicide); baseline 0.45 | `R/04`, `R/10`, `R/13` | `spatial_diagnostics.csv` | ✅ 0.1722 → 0.0948 |
-| **LISA, crude SMR** | I = 0.37; 56 significant; HH 16 (9 Biobío, 5 Araucanía, 2 Ñuble), SMR 1.23–3.35; LL 35 (11 RM, 16 far north, 8 Magallanes); 4 HL + 1 LH; mean of the mapped SMR 1.21; 5 LL comunas with zero suicides | `R/13` | `lisa_summary_v3.csv`, `lisa_clusters_named_v3.csv` | ⏳ (this panel is unchanged by the surface swap and reproduced exactly in the pre-r3 run: I = 0.372, 16/35/4/1) |
-| **LISA, stabilized BYM surface** | I = **0.57**; HH **22** (10 Araucanía, 9 Biobío); LL **61** (30 RM, 17 far north, 9 Valparaíso, 5 Biobío); Magallanes leaves the Low–Low class | `R/13` | same | ⏳ blocked on `R/16` |
-| **LISA, residuals** | non-spatial screen 7 comunas (1 HH Antuco, 4 LL Magallanes, 2 HL Timaukel/Iquique); primary spatial model **0** comunas, minimum q = 0.28 | `R/13` | same | ⏳ (7 → 0 and min q = 0.28 reproduced in the pre-r3 run) |
+| **LISA, crude SMR** | I = 0.37; 56 significant; HH 16 (9 Biobío, 5 Araucanía, 2 Ñuble); LL 35 (11 RM, 16 far north, 8 Magallanes); 4 HL + 1 LH | `R/13` | `lisa_summary_v3.csv`, `lisa_clusters_named_v3.csv` | ✅ 0.372; 16/35/4/1 |
+| **LISA, stabilized BYM surface** | I = **0.57**; HH **22** (10 Araucanía, 9 Biobío); LL **61** (30 RM, 17 far north, 9 Valparaíso, 5 Biobío); Magallanes leaves the Low–Low class | `R/13` | same | ✅ I = 0.572; HH 22 = Araucanía 10 + Biobío 9 + Ñuble 2 + Los Lagos 1; LL 61 = RM 30 + Valparaíso 9 + Tarapacá 7 + Antofagasta 6 + Biobío 5 + Arica 4 (far north = 7+6+4 = 17); no Magallanes comuna in LL |
+| **LISA, residuals** | non-spatial screen 7 comunas (1 HH Antuco, 4 LL Magallanes, 2 HL Timaukel/Iquique); primary spatial model **0** comunas, minimum q = 0.28 | `R/13` | same | ✅ 1 HH Biobío + 4 LL Magallanes + 2 HL (Magallanes, Tarapacá) = 7; adjusted residuals none |
 | **Figure 1 BYM surface** | rate range 5.1–29.0, median 12.4; national rate 10.5 | `R/16` §5 | `data/derived/comuna_stab_rate_bym.csv`, `fig1_caption_numbers.csv` | ✅ 5.078–29.021, median 12.36; surface identical to the published CSV |
 | Figure 1 BYM **component SDs** | 0.31 [0.24, 0.40] and 0.21 [0.18, 0.23] on the log scale | `R/16` §6 (ported after the first pass — otherwise untraced) | `outputs/logs/03e_log.txt` | ✅ 0.3073 [0.2377, 0.3972] and 0.2055 [0.1814, 0.2327] |
 | **Superseded surface, the case against it** | calibration slope 0.44 against 0.96 over the 108 comunas with ≥100 suicides; regional MAE 8.7 % against 0.3 %; k = 150 does not remove it | `R/16` §1–2, §4 | `largecount_calibration.csv`, `bym_comparison.csv`, `bym_region_aggregate.csv` | ✅ 0.4357 against 0.9610; MAE 8.66 % against 0.31 %; k = 150 gives 0.5302 |
@@ -177,29 +177,37 @@ could not be tied to a script at all.
   **superseded**: `R/41` still writes it, and `R/16` needs it as the comparator
   that produces the 0.44-against-0.96 calibration argument.
 
-## 6. Not executed during this update — and one provenance caveat
+## 6. Not executed during this update
 
-`R/16_figure1_surface.R` (the BYM Figure-1 surface; several 345-level MRF/BYM
-fits) was still running when this section was written, so the results that
-depend on it have not been re-verified here: Figure 1 itself, the LISA v3
-outputs of `R/13` (Tables S23–S24, Figure 5), and the surface-selection numbers
-quoted in Methods. `R/25_temporal_dependence.R` (Tables S19–S21, Figure S14;
-30–90 minutes) was not run at all. Everything else above carries a ✅ or an
-explicit raw-data gate.
+Only two things in this repository have not been run against the final
+manuscript:
 
-> ⚠ **Provenance note on two tracked figures — half resolved.**
+* **`R/25_temporal_dependence.R`** — Tables S19–S21 and Figure S14. It needs
+  30–90 minutes (a 7,590-cell `bam` fit, 999 bootstrap refits, and `gamm` +
+  `corAR1`). Not attempted.
+* **`R/12` sections (4)–(5) and (7)** — the areal-effect-excluded Moran column
+  of Table S18, the refreshed `tables_S16_S19.tex`, and the `spdep`
+  cross-check. `R/12` sections (0)–(3) and (6) *were* run and verified exactly;
+  the script was then rebuilt from the current r3b with three new sections, and
+  the re-run was still in progress. Table S18's other columns are verified.
+
+Everything else above carries a ✅ or an explicit raw-data gate.
+
+> ✅ **Provenance note on two tracked figures — resolved.**
 > `fig_horizontal_chile_v3.png` (Figure 1) and `fig_lisa_clusters_v3.png`
-> (Figure 5) were added in commit `2fdb799` as **copies of the published
-> renders from the manuscript tree**, not as products of a `run_all.R`
-> execution here.
-> * **Figure 1 is now resolved.** `R/16` has since been run in this repository:
->   it regenerated `data/derived/comuna_stab_rate_bym.csv` identical to the
->   published surface (max \|diff\| = 0 over 345 comunas) and overwrote the PNG
->   with a byte-identical render. Figure 1 is reproduced, not merely shipped.
-> * **Figure 5 is still shipped, not reproduced.** `R/13` has not yet run in
->   this repository, so `lisa_summary_v3.csv` and `lisa_clusters_named_v3.csv`
->   are absent from `outputs/tables/` — that absence is the tell. Running
->   `Rscript run_all.R 13 50` regenerates them and should overwrite the PNG.
+> (Figure 5) entered the repository in commit `2fdb799` as **copies of the
+> published renders**, not as products of a run here. Both have since been
+> regenerated by this pipeline and the copies overwritten:
+> * **Figure 1** — `R/16` reproduced `comuna_stab_rate_bym.csv` bit-for-bit
+>   (max \|diff\| = 0 over 345 comunas) and the PNG is **byte-identical** to the
+>   published render.
+> * **Figure 5** — `R/13` reproduced all five `lisa_*_v3.csv` tables
+>   **bit-identically** (`identical()` TRUE on every one, including the 345-row
+>   per-comuna file and the 151-row cluster listing). The PNG itself differs
+>   from the published render by 459 bytes in an 825 KB file: that is PNG
+>   encoding, not content — `R/50` emits a `geom_pointrange(fatten=)`
+>   deprecation under ggplot2 4.0.0, which the published render predates. Every
+>   plotted number is identical. ② 
 
 ---
 

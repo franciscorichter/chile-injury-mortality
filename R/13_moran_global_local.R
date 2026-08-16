@@ -79,7 +79,7 @@ source(file.path(if (length(.f)) dirname(.f) else "R", "00_setup.R"))
 suppressPackageStartupMessages({
   library(dplyr); library(mgcv); library(sf); library(chilemapas)
 })
-OUT <- DIR_TAB
+OUT <- DIR_TAB; SUF <- "_v3"   # outputs are the v3 (BYM-surface) LISA run
 y0 <- 2002; y1 <- 2023
 
 ## ---------------------------------------------------------------- 1. data
