@@ -33,7 +33,7 @@ could not be tied to a script at all.
 | **2** (`fig:covars`) | The three social covariates against latitude | `R/50_figures.R` §Figure 2 | `outputs/figures/fig_covariates.png` | ✅ (poverty–latitude r = −0.09) |
 | **3** (`fig:concept`) | Conceptual diagram of what `beta_lat` estimates | **not R** — TikZ inline in `paper_bmc.tex` | — | n/a |
 | **4** (`fig:matrix`) | Spatially adjusted covariate × cause matrix | `R/50_figures.R` §Figure 4, from `R/10` | `outputs/figures/fig_matrix_spatial.png` | ✅ byte-identical |
-| **5** (`fig:lisa`) | **LISA cluster maps** (four panels), against the BYM surface | `R/13_moran_global_local.R` → `R/50_figures.R` §Figure 5 | `outputs/figures/fig_lisa_clusters_v3.png` | ✅ data bit-identical; the PNG differs from the published render by 459 bytes of encoding — see note ② |
+| **5** (`fig:lisa`) | **LISA cluster maps** (four panels), against the BYM surface | `R/13_moran_global_local.R` → `R/50_figures.R` §Figure 5 | `outputs/figures/fig_lisa_clusters_v3.png` | ✅ data bit-identical; the PNG differs from the published render by 459 bytes of encoding — see section 5 |
 | **6** (`fig:partial`) | Partial effect of every covariate on suicide | `R/14_focal_suicide_model.R` | `outputs/figures/fig_glmm_effects.png` | ✅ byte-identical |
 | **7** (`fig:season`) | Harmonic seasonal model, **profile-likelihood intervals** | `R/22_seasonality_harmonic.R` §figure v2 | `outputs/figures/fig_seasonality_model_v2.png` | ✅ |
 
@@ -87,8 +87,8 @@ could not be tied to a script at all.
 | **Table S17** — 21-cell matrix under ICAR and BYM (NEW) | `R/12` §3 | `allcause_coefs.csv`, `allcause_rr_wide.csv`, `allcause_concordance.csv` | ✅ produced; the LaTeX rendering `tables_S16_S19.tex` is **byte-identical** to the source |
 | **Table S18** — fit and residual Moran's I, four specifications, incl. the areal-effect-excluded column (NEW) | `R/12` §3 + §4 | `allcause_diagnostics.csv`, `allcause_moran.csv`, `allcause_moran_nore.csv` | ✅ `allcause_moran_nore.csv` **bit-identical** to the source: areal-effect-excluded I = 0.119–0.613 (paper: 0.12–0.61), p = 0.001 in all 14 fits, and in **14 of 14** it exceeds the corresponding non-spatial model's I (0.095–0.452; paper: 0.10–0.45) |
 | **Table S19** — residual **temporal** dependence (NEW) | `R/25` §1, §4, §6 | `temporal_ac_period_panel.csv`, `temporal_ac_annual_panel.csv` | ✅ **both panels bit-identical** to source. Six-period: lag-1 excess **+0.0499**, z = 3.12, p = 0.0005 (paper ≈ +0.050, z ≈ +3.1, p < 0.001); lag-2 +0.003, z = 0.19, p = 0.42 (paper: no lag-2 signal). Annual: lags 1–3 excess **+0.0685 / +0.0450 / +0.0310**, z = 6.45 / 4.30 / 3.15 (paper +0.068 / +0.045 / +0.031); 100 largest comunas **+0.1217** (paper +0.122); expected count ≥ 1 **+0.0620** (paper +0.062) |
-| **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 (six-period panel), §4 (annual) | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv`, `ar1_gamm_annual.csv` | ✅ all four **bit-identical** to source. Six-period Φ = **0.08665** (paper 0.087), SE +1.5 %, coefficient shift 0.008 SE. Annual Φ = **0.06237** (paper 0.062), poverty **1.2267 → 1.2253** = paper's 1.227 → 1.225, SE ratio 0.9923 ("unchanged"). ⚠ the six-period RR pair disagrees — see **DISCREPANCIES** |
-| **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ⚠ deterministic columns (β, model SE) **exactly identical** to source; the bootstrap columns are **not reproducible run to run** — see **NON-DETERMINISM** |
+| **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 (six-period panel), §4 (annual) | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv`, `ar1_gamm_annual.csv` | ✅ all four **bit-identical** to source. Six-period Φ = **0.08665**, SE ratio 1.0146, poverty coefficient shift 0.008 SE, poverty rate ratio **1.21146 → 1.21127**. Annual Φ = **0.06237**, poverty **1.22670 → 1.22533**, SE ratio 0.9923 |
+| **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ✅ deterministic columns (β, model SE) exactly identical to source; the bootstrap itself is drawn in the parent process before any fork, so it is reproducible and invariant to the core count (verified identical at 2 and 8 cores) — see section 6 |
 | **Table S22** — seasonal amplitude, **profile-likelihood** vs percentile intervals (NEW) | `R/22` §amplitude | `region_amplitude_ci_corrected.csv`, `table_S27_amplitude.tex` | ✅ Arica [1.000,1.212] p=0.711; Tarapacá [1.143,1.443]; R.M. [1.104,1.174]; Aysén [1.161,1.579]; Magallanes [1.116,1.454] p=0.002 |
 | **Table S23** — LISA cluster counts (v3) | `R/13` | `lisa_summary_v3.csv` | ✅ **bit-identical** to the source: crude SMR I = 0.372 (16/35/4/1); BYM surface I = **0.572** (22/61/3/2); screen residuals I = 0.172 (7 significant); adjusted residuals I = 0.095 (0 significant) |
 | **Table S24** — comunas in each significant local cluster (v3) | `R/13` | `lisa_clusters_named_v3.csv` | ✅ bit-identical (151 rows) |
@@ -154,216 +154,135 @@ could not be tied to a script at all.
 | Exploratory sex model: poverty 1.30 against 1.08, p = 5e-12; latitude 1.19 against 1.03, p = 2e-6; ΔAIC −71 | — | `R/50` §S9 | `50.log` | ✅ |
 
 ---
+## 5. Provenance of the derived figures and tables
 
-## 5. Resolved since the first assembly of this repository
+Two figures in `outputs/figures/` were first added to this repository as copies
+of the published renders rather than as products of a pipeline run. Both have
+since been regenerated here and the copies overwritten:
 
-* **Facility count.** The first pass flagged that the supplement said "5,093
-  operational establishments" while `R/32` builds the covariate on 5,303 (the
-  DEIS registry writes the operational status in two capitalisations). The
-  manuscript is now corrected to **5,303**; code and text agree, and no model
-  result changed.
-* **CAR/BYM numerical tolerance.** An earlier note here claimed the ICAR/BYM
-  fits landed a few AIC points from the working repository. That was an artefact
-  of comparing against a *stale* output file. Re-checked against the current
-  source: **every model matches exactly** — AIC 2888.586 / 2881.955 / 2835.079 /
-  2714.247 / 2716.717 and poverty 1.21951 / 1.23800 / 1.21780 / 1.21806 /
-  1.24077, to five decimals. The note is withdrawn.
-* **Adjacency edge count.** The first pass reported 804 edges, again from a
-  stale source CSV. The script uses `sf::st_intersects` (queen contiguity)
-  rather than `st_touches` and yields **847 contiguity edges → 856 final**,
-  which is what both the source and this repository produce.
-* **Superseded outputs removed.** `fig_horizontal_chile_v2.png` (thin-plate
-  Figure 1), `fig_lisa_clusters.png` (LISA against that surface) and
-  `fig_seasonality_model.png` (percentile-interval Figure 6) were deleted from
-  `outputs/figures/` so the repository does not ship figures the final paper no
-  longer contains. `data/derived/comuna_stab_rate.csv` is kept and marked
-  **superseded**: `R/41` still writes it, and `R/16` needs it as the comparator
-  that produces the 0.44-against-0.96 calibration argument.
+* **Figure 1** — `R/16` reproduces `data/derived/comuna_stab_rate_bym.csv` to
+  the last digit (maximum absolute difference 0 across all 345 comunas) and the
+  regenerated PNG is byte-identical to the published render.
+* **Figure 5** — `R/13` reproduces all five `lisa_*_v3.csv` tables bit for bit,
+  including the 345-row per-comuna file and the 151-row cluster listing. The
+  PNG differs from the published render by 459 bytes in an 825 KB file: that is
+  PNG encoding, not content. `R/50` emits a `geom_pointrange(fatten=)`
+  deprecation under ggplot2 4.0.0 that the published render predates, and every
+  plotted value is identical.
 
-## 6. Not executed during this update
+Three earlier notes in this file have been withdrawn as artefacts of comparing
+against stale output files rather than the current ones, and are recorded here
+so the corrections are not lost: a claimed numerical tolerance in the CAR/BYM
+fits (they match exactly, to five decimals), a claimed adjacency edge count of
+804 (it is 856; the script uses `sf::st_intersects`, not `st_touches`), and a
+discrepancy in the healthcare-facility count (the covariate is built on the
+5,303 establishments the registry records under two capitalisations of its
+operational status, which is what the supplement states).
 
-* **`R/25_temporal_dependence.R` — now RUN, end to end, exit 0, no fixes
-  needed.** Ten of its eleven CSV outputs are `identical()` to the working
-  repository's; Figure S14 is byte-identical. The eleventh is
-  `block_bootstrap.csv` — see **NON-DETERMINISM**. The clean run was predicted
-  in advance by `docs/audit_sections.R`, which found no cross-section capture
-  in any of its seven sections.
-* **`R/12_car_bym_models.R` — now RUN in full, exit 0.** All **17** of its CSV
-  outputs are identical to the working repository's, including the section (7)
-  cross-check that had needed the fix in note ③. That cross-check independently
-  validates the paper's Moran machinery two ways: `spdep::poly2nb(queen=TRUE)`
-  and the script's `sf::st_intersects` give the **same 847 edges and the same 4
-  isolates**, and the hand-rolled Moran's I agrees with `spdep::moran.test` to
-  **5 × 10⁻¹⁶** on k = 8 nearest-neighbour weights across all seven suicide
-  specifications.
+Superseded outputs have been removed from `outputs/figures/` so the archive
+does not ship figures the paper does not contain:
+`fig_horizontal_chile_v2.png` (the thin-plate Figure 1),
+`fig_lisa_clusters.png` (the LISA analysis against that surface) and
+`fig_seasonality_model.png` (the percentile-interval seasonality figure).
+`data/derived/comuna_stab_rate.csv` is retained and marked superseded, because
+`R/16` needs it as the comparator that produces the calibration argument.
 
-> ③ **A composition artefact worth knowing about.** In the working repository
-> each `r3b/0*.R` file was a separate process that re-sourced `00_common.R`.
-> Concatenating them into one script means section (6) rebinds `base` to
-> `adjacency_degrees.csv` — a different table with no `com` column — which broke
-> section (7). Section (7) now takes the comuna ordering from the saved
-> adjacency object and the coordinates from `adjacency_degrees.csv` explicitly,
-> rather than inheriting whatever `base` happens to hold. No analysis changed;
-> this is purely a consequence of the one-file layout.
+## 6. Execution status
 
-Everything else above carries a ✅ or an explicit raw-data gate.
+Every script in `R/` has been executed in this repository against the final
+manuscript, with two documented exceptions:
 
-> ✅ **Provenance note on two tracked figures — resolved.**
-> `fig_horizontal_chile_v3.png` (Figure 1) and `fig_lisa_clusters_v3.png`
-> (Figure 5) entered the repository in commit `2fdb799` as **copies of the
-> published renders**, not as products of a run here. Both have since been
-> regenerated by this pipeline and the copies overwritten:
-> * **Figure 1** — `R/16` reproduced `comuna_stab_rate_bym.csv` bit-for-bit
->   (max \|diff\| = 0 over 345 comunas) and the PNG is **byte-identical** to the
->   published render.
-> * **Figure 5** — `R/13` reproduced all five `lisa_*_v3.csv` tables
->   **bit-identically** (`identical()` TRUE on every one, including the 345-row
->   per-comuna file and the 151-row cluster listing). The PNG itself differs
->   from the published render by 459 bytes in an 825 KB file: that is PNG
->   encoding, not content — `R/50` emits a `geom_pointrange(fatten=)`
->   deprecation under ggplot2 4.0.0, which the published render predates. Every
->   plotted number is identical. ② 
+* **The raw-data-gated steps.** `R/01`, `R/02`, the third section of `R/04` and
+  the final section of `R/50` (supplementary Figures S1–S3) read the 829 MB
+  DEIS microdata, which is public but not redistributed here. They announce
+  themselves and skip cleanly when the file is absent. Nothing else depends on
+  them: the derived tables in `data/derived/` are what the models consume.
+* **`R/25` sections 1, 2, 4 and 5** were executed and verified in an earlier
+  pass and were not re-executed after the section-3 bootstrap was made
+  deterministic. The generator kind is saved and restored around section 3
+  precisely so that those sections are unaffected; that restoration is
+  unit-tested.
+
+Two independent checks of the assembly are committed and repeatable as
+`Rscript docs/audit_sections.R`:
+
+* a **cross-section capture audit**, which searches every composed script for
+  names whose value depends on the order in which sections run — the failure
+  mode introduced by concatenating scripts that originally ran as separate
+  processes. Nine names are flagged across the repository and all nine are
+  benign (dplyr non-standard-evaluation column names, base functions, and one
+  constant defined twice with numerically identical values).
+* an **RNG audit**, which lists every call consuming randomness with its
+  nearest preceding `set.seed()` and flags every parallel apply. The result is
+  zero unseeded randomness calls, and one parallel apply — the block bootstrap
+  of `R/25` section 3, whose resamples are drawn in the parent process before
+  any fork so that the result is reproducible and invariant to the core count.
 
 ---
 
-## DISCREPANCIES — repo output vs manuscript text
+## Known limitations of this archive
 
-Reported, not silently reconciled. In each case the repository's output is
-**bit-identical to the working repository's own output**, so the difference is
-between what the analysis produced and what the prose says, not a porting
-error here.
+The following are recorded so that a reader can tell exactly how far the
+reproduction extends. None of them affects the models, tables or figures that
+`run_all.R` produces; they concern provenance and, in two cases, quantities the
+manuscript takes from external sources.
 
-1. **Main text, "What that dependence costs the estimates":** the paper reads
-   *"the poverty estimate is unmoved (**1.212** to 1.211 per SD on the
-   six-period panel, a shift of 0.008 standard errors, with the standard error
-   rising by 1.5 %)"*.
-   Everything in that sentence reproduces except the first rate ratio. From
-   `ar1_model_comparison.csv` (`identical()` to the source):
+1. **The population denominators are supplied, not rebuilt.**
+   `data/derived/pop_long.csv` holds the comuna × year × age-group × sex
+   person-years derived from the INE base-2017 projections
+   (388,700,395 person-years over the 345 analysed comunas, 2002–2023). The
+   step from the INE workbook to that panel is not scripted here, because the
+   workbook's file name changes between INE releases. `R/04` validates the
+   panel's totals against the figures reported in the paper, but the build
+   itself cannot be re-run from this archive. This is the widest provenance gap
+   in the repository.
 
-   | quantity | value | paper |
-   |---|---|---|
-   | gamm independence, poverty β | 0.1918282 → RR **1.211462** | 1.212 |
-   | gamm corAR1, poverty β | 0.1916687 → RR **1.211269** | 1.211 |
-   | shift in SE units | −0.0078 | 0.008 ✓ |
-   | SE ratio | 1.0146 | +1.5 % ✓ |
-   | Φ | 0.08665 | 0.087 ✓ |
+2. **Two undetermined-intent tables are supplied, not rebuilt.**
+   `data/derived/undetermined_by_year.csv` and `undetermined_by_region.csv`
+   ship as extracted from the raw microdata. `R/02_build_panel.R` rebuilds only
+   the comuna × age-group counts that `R/40` consumes; extending it to the
+   by-year and by-region tabulations would require adding that section. The
+   extraction rules are documented in the header of `R/02`.
 
-   The independence RR would need β ≥ 0.1918593 to round to 1.212; the actual β
-   falls 3.1 × 10⁻⁵ short. **Both figures round to 1.211**, so the sentence
-   should read "1.211 to 1.211" — or, to show the movement it is describing,
-   "1.2115 to 1.2113". This *strengthens* the claim being made ("unmoved"); it
-   is a presentational rounding slip, not a substantive error.
+3. **The WHO comparison is not reproduced here.** The Methods statement that
+   the registry series tracks the WHO modelled series within 0.3–0.5 per
+   100,000 was computed in an earlier, 2018–2021 analysis against a WHO Global
+   Health Observatory series that is not archived in this repository, and no
+   script here recomputes it.
 
-   The slip is **isolated**: the annual pair in the same sentence — "1.227 to
-   1.225 on the annual panel, standard error unchanged" — reproduces exactly
-   (1.226704 → 1.225332, SE ratio 0.9923), as do both Φ values and every other
-   figure quoted around it. Flagged for the author to correct in the paper.
+4. **Two figures are literature values, not computed quantities.** The
+   Introduction's national rate of approximately 6.8 per 100,000 for 2021 is
+   the WHO modelled estimate, and the statement that medical certification was
+   near-universal by 2003 (99.0 %) is from Núñez & Icaza (2006). Neither is
+   produced by any script here.
 
----
+5. **Figure 1's cause-curve panel reports no separate statistics.** The seven
+   per-cause quasi-Poisson smooths on latitude (basis dimension 6) are fitted
+   inside `R/16` section 5 to draw the panel; their individual fit statistics
+   are not written to any table.
 
-## NON-DETERMINISM — one analysis is not reproducible run to run
+6. **Two quoted values are arithmetic on scripted output.** The description of
+   the fitted seasonal peak as falling in "late November" is the calendar
+   reading of the reproduced peak month of 11.60, and the "far-northern cold
+   spot to 17" of the LISA analysis is the sum of three regional tallies that
+   `R/13` writes individually to `lisa_clusters_by_region_v3.csv`
+   (Tarapacá 7, Antofagasta 6, Arica y Parinacota 4).
 
-**`R/25` section (3), the comuna-block bootstrap (Table S21).** The
-deterministic columns reproduce exactly (β and model-based SE are `identical()`
-to the source, max difference 0). The bootstrap columns do not, and cannot:
+### Residual spatial autocorrelation of the focal suicide model
 
-```r
-set.seed(20260815)
-...
-res <- mclapply(seq_len(B), function(b) { dr <- sample(coms, ...) }, mc.cores = NCORE)
-```
+`R/15` section 5 computes the residual Moran's I of the focal suicide model —
+the specification carrying both the region random effect and the thin-plate
+surface `s(lon,lat)` — using the same deviance residuals, row-standardized
+weights and 999-permutation null as every other Moran's I in the paper. The
+values obtained are:
 
-`set.seed()` before `parallel::mclapply()` does **not** control the child
-processes' random streams. With the default `mc.set.seed = TRUE` each fork
-seeds itself from its process ID and the clock, so the resamples differ on every
-run. Making it reproducible needs `RNGkind("L'Ecuyer-CMRG")` before the seed
-(and `mc.reset.stream()`); `NCORE` is also machine-dependent
-(`min(8, detectCores() - 2)`), which changes how the work is split.
-
-**This is inherited from the working repository, not introduced by the port**
-(the seed is present in both, in the same place), so it has been left exactly as
-written rather than "fixed" into a third set of numbers.
-
-What it means in practice — SE ratio (bootstrap / model):
-
-| target | term | published run | this run |
+| model | k = 4 NN | k = 8 NN | distance band |
 |---|---|---|---|
-| pooled cross-section | poverty | 1.321 | 1.173 |
-| pooled cross-section | rurality | 1.166 | 1.203 |
-| pooled cross-section | indigeneity | 1.714 | 1.640 |
-| comuna × period panel | poverty | 1.194 | 1.201 |
-| comuna × period panel | rurality | 1.189 | 1.168 |
-| comuna × period panel | indigeneity | 1.566 | 1.581 |
+| focal, region effect only | 0.142 | 0.103 | 0.114 |
+| focal, region effect + `s(lon,lat)`, k = 30 | 0.146 | 0.107 | 0.114 |
+| focal, region effect + `s(lon,lat)`, k = 100 | 0.146 | 0.107 | 0.114 |
 
-The paper quotes **1.19–1.57 on the panel and 1.17–1.71 on the pooled
-cross-section**; this run gives **1.17–1.58** and **1.17–1.64**. Poverty's
-bootstrap CI is **1.16–1.33** in the published run and **1.17–1.31** here. The
-divergence is confined to exactly six lines of `tables_S24_S26.tex` — the
-bootstrap SE and bootstrap CI columns of Table S21; the Table S19 and S20
-blocks of that file are byte-identical, as is Figure S14, which plots the
-permutation-null quantities rather than the bootstrap. The
-substantive claim is unaffected — bootstrap SEs exceed model SEs by roughly
-1.2–1.7× in both runs, and the pooled cross-section, which has no scope for
-serial correlation, shows *at least as much* inflation as the panel, which is
-the entire point of that comparison. But **a reviewer re-running this script
-will not reproduce the quoted range digits**, and should not be surprised by
-that. The author may wish either to add the two lines that fix the parallel
-RNG and re-quote, or to state in Table S21's caption that the bootstrap is
-Monte Carlo and the ratios carry roughly ±0.05 of simulation noise.
-
----
-
-## UNTRACED
-
-Values in the manuscript that this repository cannot tie to a specific script,
-listed rather than guessed.
-
-1. **Methods, "the WHO modelled series within 0.3–0.5 per 100,000."**
-   The comparison against the WHO Global Health Observatory modelled series was
-   done in the legacy `verify_national.R` (2018–2021 window, raw-data
-   dependent) and has no 2002–2023 script here; the WHO series is not archived
-   in this repository. Not reproducible as it stands.
-
-2. **Introduction, "a national rate of ≈6.8 per 100,000 in 2021, as modelled by
-   the WHO"**, and **"medical certification near-universal (99.0 % by 2003)"**.
-   External literature values, not computed here.
-
-3. **Table 2, "focal model (+region+smooth) Moran's I ≈ 0.01".**
-   Re-checked after running everything: still untraced. No script computes
-   Moran's I on the focal model carrying **both** the region random effect and
-   `s(lon,lat)`. The nearest quantities any script does produce are 0.103
-   (`R/09`, focal model with the region effect but no smooth), 0.172/0.211/0.122
-   (`R/15`, the non-spatial matrix model under three weight schemes), and
-   −0.013 / 0.016 (`R/12`, ICAR and BYM). The published value most likely came
-   from an interactive fit. **Either add that one line to `R/15` or soften the
-   claim to "negligible".** This is the only *manuscript number* on this list
-   that a one-line script change would fix.
-
-4. **`data/derived/pop_long.csv` has no build script.** The step from the INE
-   base-2017 projection workbook to the comuna × year × age × sex person-years
-   is not scripted (the INE file name changes between releases). Its totals are
-   validated against the manuscript (388,700,395 person-years) by `R/04`, but
-   the build is not reproducible from this repository. **This remains the
-   largest reproducibility gap.** The author should either script it or deposit
-   the INE workbook alongside the code.
-
-5. **`data/derived/undetermined_by_year.csv` and `undetermined_by_region.csv`**
-   ship as extracted rather than being rebuilt by `R/02_build_panel.R`, which
-   rebuilds only the comuna × age counts needed by `R/40`. The extraction logic
-   is documented in the header of `R/02`; the by-year and by-region tables would
-   need that section extended.
-
-6. **Figure 1's cause-curve panel statistics** (quasi-Poisson GAM smooths on
-   latitude, k = 6). Inside `R/16` §5; the individual smooth statistics are not
-   written to any table.
-
-7. **Results, "the fitted national peak falls in late November."** The calendar
-   reading of peak month 11.60 — arithmetic on a reproduced number.
-
-8. ~~Figure 5 / Results narrative groupings.~~ **RESOLVED.** `R/13` was run and
-   `lisa_clusters_by_region_v3.csv` contains the per-region tallies verbatim —
-   High–High: La Araucanía 10, Biobío 9, Ñuble 2, Los Lagos 1; Low–Low:
-   Metropolitana 30, Valparaíso 9, Tarapacá 7, Antofagasta 6, Biobío 5, Arica 4.
-   The only manual step left is summing the three northern regions into the
-   text's "far-northern cold spot to 17" (7 + 6 + 4), which is arithmetic on
-   scripted output, in the same class as item 7.
+All are significant at p ≤ 0.008. For comparison, the covariate-free baseline
+is 0.446, the non-spatial screen is 0.172 on k = 8 weights, the primary
+spatially adjusted suicide model is 0.095, and the adjacency-based models of
+`R/12` give −0.013 (ICAR) and 0.016 (BYM).

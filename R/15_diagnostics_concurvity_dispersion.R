@@ -13,6 +13,9 @@
 ##     throughout).
 ##   * The corrected Moran's I on the non-spatial matrix model with the three
 ##     weight definitions, and the covariate-free baseline I = 0.45.
+##   * Table 2's "focal model (+region+smooth)" residual Moran's I — computed
+##     on the focal suicide model carrying BOTH the region random effect and
+##     s(lon,lat), on the paper's k=8 weights with a 999-permutation null.
 ##   * The simplified Spatial+ variant and the MAUP three-scale point estimates
 ##     (superseded, with confidence intervals, by R/11 and R/30 respectively;
 ##     retained here because this is the script the published Table 2 was read
@@ -147,6 +150,16 @@ tryCatch({
   m_raw<-gam(deaths~1+offset(log(expected)),family=nb(),data=sd); rr<-residuals(m_raw,type="deviance")
   nb<-knn2nb(knearneigh(xy,k=8)); lw<-nb2listw(nb,style="W"); mt<-moran.mc(rr,lw,nsim=999)
   say("  baseline SMR (no covariates) k=8: Moran I=%.3f perm p=%.3f  [shows raw autocorrelation]\n",mt$statistic,mt$p.value)
+
+  ## FOCAL suicide model, the row Table 2 reports as "focal model
+  ## (+region+smooth)". m0 carries the region random effect only; mS adds the
+  ## thin-plate surface. Same k=8 row-standardized weights and 999-permutation
+  ## null as every other Moran's I in the paper.
+  lw8 <- nb2listw(knn2nb(knearneigh(xy,k=8)), style="W")
+  mt0 <- moran.mc(residuals(m0,type="deviance"), lw8, nsim=999)
+  mtS <- moran.mc(residuals(mS,type="deviance"), lw8, nsim=999)
+  say("  focal model (+region RE, no smooth)   k=8: Moran I=%.3f perm p=%.3f\n", mt0$statistic, mt0$p.value)
+  say("  focal model (+region RE +s(lon,lat))  k=8: Moran I=%.3f perm p=%.3f   <- Table 2 row\n", mtS$statistic, mtS$p.value)
 },error=function(e)say("moran error: %s\n",conditionMessage(e)))
 
 ## (6) MAUP multi-scale (comuna / province / region) -----------------------
