@@ -86,9 +86,9 @@ could not be tied to a script at all.
 | **Table S16** — suicide: heterogeneity vs dependence (NEW) | `R/12` §2 | `suicide_model_fit.csv`, `suicide_model_coefs.csv` | ✅ **exact match, all seven models** (see §5) |
 | **Table S17** — 21-cell matrix under ICAR and BYM (NEW) | `R/12` §3 | `allcause_coefs.csv`, `allcause_rr_wide.csv`, `allcause_concordance.csv` | ✅ produced; the LaTeX rendering `tables_S16_S19.tex` is **byte-identical** to the source |
 | **Table S18** — fit and residual Moran's I, four specifications, incl. the areal-effect-excluded column (NEW) | `R/12` §3 + §4 | `allcause_diagnostics.csv`, `allcause_moran.csv`, `allcause_moran_nore.csv` | ✅ `allcause_moran_nore.csv` **bit-identical** to the source: areal-effect-excluded I = 0.119–0.613 (paper: 0.12–0.61), p = 0.001 in all 14 fits, and in **14 of 14** it exceeds the corresponding non-spatial model's I (0.095–0.452; paper: 0.10–0.45) |
-| **Table S19** — residual **temporal** dependence (NEW) | `R/25` §1, §4, §6 | `temporal_ac_period_panel.csv`, `temporal_ac_annual_panel.csv` | ✅ **period panel bit-identical** to source: lag-1 excess +0.0499 over the permutation null with z = 3.12 (model A) and +0.0499 / z = 3.12 (model B, primary), p = 0.0005; lag-2 excess +0.003, z = 0.19, p = 0.42 — the paper's "about +0.050, z ~ +3.1, p < 0.001" and "no lag-2 signal". Annual panel ⏳ |
-| **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 (six-period panel), §4 (annual) | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv`, `ar1_gamm_annual.csv` | ✅ all three §2 files **bit-identical** to source. gamm corAR1 Φ = **0.08665** on the six-period panel → the paper's 0.087; SE rises 1.5 % (ratio 1.0146); poverty coefficient shifts 0.008 SE. ⚠ one rate ratio disagrees — see **DISCREPANCIES** |
-| **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ⏳ |
+| **Table S19** — residual **temporal** dependence (NEW) | `R/25` §1, §4, §6 | `temporal_ac_period_panel.csv`, `temporal_ac_annual_panel.csv` | ✅ **both panels bit-identical** to source. Six-period: lag-1 excess **+0.0499**, z = 3.12, p = 0.0005 (paper ≈ +0.050, z ≈ +3.1, p < 0.001); lag-2 +0.003, z = 0.19, p = 0.42 (paper: no lag-2 signal). Annual: lags 1–3 excess **+0.0685 / +0.0450 / +0.0310**, z = 6.45 / 4.30 / 3.15 (paper +0.068 / +0.045 / +0.031); 100 largest comunas **+0.1217** (paper +0.122); expected count ≥ 1 **+0.0620** (paper +0.062) |
+| **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 (six-period panel), §4 (annual) | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv`, `ar1_gamm_annual.csv` | ✅ all four **bit-identical** to source. Six-period Φ = **0.08665** (paper 0.087), SE +1.5 %, coefficient shift 0.008 SE. Annual Φ = **0.06237** (paper 0.062), poverty **1.2267 → 1.2253** = paper's 1.227 → 1.225, SE ratio 0.9923 ("unchanged"). ⚠ the six-period RR pair disagrees — see **DISCREPANCIES** |
+| **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ⚠ deterministic columns (β, model SE) **exactly identical** to source; the bootstrap columns are **not reproducible run to run** — see **NON-DETERMINISM** |
 | **Table S22** — seasonal amplitude, **profile-likelihood** vs percentile intervals (NEW) | `R/22` §amplitude | `region_amplitude_ci_corrected.csv`, `table_S27_amplitude.tex` | ✅ Arica [1.000,1.212] p=0.711; Tarapacá [1.143,1.443]; R.M. [1.104,1.174]; Aysén [1.161,1.579]; Magallanes [1.116,1.454] p=0.002 |
 | **Table S23** — LISA cluster counts (v3) | `R/13` | `lisa_summary_v3.csv` | ✅ **bit-identical** to the source: crude SMR I = 0.372 (16/35/4/1); BYM surface I = **0.572** (22/61/3/2); screen residuals I = 0.172 (7 significant); adjusted residuals I = 0.095 (0 significant) |
 | **Table S24** — comunas in each significant local cluster (v3) | `R/13` | `lisa_clusters_named_v3.csv` | ✅ bit-identical (151 rows) |
@@ -104,7 +104,7 @@ could not be tied to a script at all.
 | **S11** | `R/50` §S11 | `fig_covariate_matrix.png` | ✅ |
 | **S12** | `R/50` §S12 | `fig_undetermined.png` | ✅ byte-identical |
 | **S13** (NEW) | `R/12` §6 | `fig_bym.png` | ✅ produced |
-| **S14** (NEW) | `R/25` §5 | `fig_temporal_dependence.png` | ⏳ |
+| **S14** (NEW) | `R/25` §5 | `fig_temporal_dependence.png` | ✅ **byte-identical** to the published render |
 
 ## 4. Load-bearing in-text numbers
 
@@ -139,7 +139,7 @@ could not be tied to a script at all.
 | **Superseded surface, the case against it** | calibration slope 0.44 against 0.96 over the 108 comunas with ≥100 suicides; regional MAE 8.7 % against 0.3 %; k = 150 does not remove it | `R/16` §1–2, §4 | `largecount_calibration.csv`, `bym_comparison.csv`, `bym_region_aggregate.csv` | ✅ 0.4357 against 0.9610; MAE 8.66 % against 0.31 %; k = 150 gives 0.5302 |
 | **AR(1) parameter, six-period panel** — *gamm `corAR1` profile estimate* | Φ = 0.087 | `R/25` §2 | `ar1_gamm_phi.csv` | ✅ 0.08665 |
 | **AR(1) parameter, six-period panel** — *plug-in bias-corrected lag-1*, a **different estimator** on the **same** panel; do not conflate with the line above | (not quoted in the paper) | `R/25` §1 | `temporal_ac_rho_plugin.csv` | ✅ 0.0689 |
-| **AR(1) parameter, annual panel** — *gamm `corAR1`* | Φ = 0.062 | `R/25` §4 | `ar1_gamm_annual.csv` | ⏳ |
+| **AR(1) parameter, annual panel** — *gamm `corAR1`* | Φ = 0.062 | `R/25` §4 | `ar1_gamm_annual.csv` | ✅ 0.06237 |
 | Adjacency graph | 856 edges, one component | `R/12` §1 | `adjacency_summary.csv` | ✅ exact |
 | Regional gradient 0.18/degree, r = 0.77, R² = 0.59, p = 5.4e-4 | — | `R/41` §1 | `regional_asr_2002_2023.csv` | ✅ 0.183, r = 0.766 |
 | Latitude × period LRT p = 0.58; poverty × period p = 0.010, ΔAIC 5.2 | — | `R/24` §1 | `period_interaction_LRT.csv` | ✅ 0.5774 / 0.0096 / 5.18 |
@@ -182,12 +182,12 @@ could not be tied to a script at all.
 
 ## 6. Not executed during this update
 
-Only two things in this repository have not been run against the final
-manuscript:
-
-* **`R/25_temporal_dependence.R`** — Tables S19–S21 and Figure S14. It needs
-  30–90 minutes (a 7,590-cell `bam` fit, 999 bootstrap refits, and `gamm` +
-  `corAR1`). Not attempted.
+* **`R/25_temporal_dependence.R` — now RUN, end to end, exit 0, no fixes
+  needed.** Ten of its eleven CSV outputs are `identical()` to the working
+  repository's; Figure S14 is byte-identical. The eleventh is
+  `block_bootstrap.csv` — see **NON-DETERMINISM**. The clean run was predicted
+  in advance by `docs/audit_sections.R`, which found no cross-section capture
+  in any of its seven sections.
 * **`R/12` section (7)** — the optional `spdep` cross-check. Its first half is
   verified (`spdep::poly2nb(queen=TRUE)` and the script's `sf::st_intersects`
   both give **847 edges, `identical = TRUE`, 4 isolates**, which is the claim
@@ -250,8 +250,64 @@ error here.
    falls 3.1 × 10⁻⁵ short. **Both figures round to 1.211**, so the sentence
    should read "1.211 to 1.211" — or, to show the movement it is describing,
    "1.2115 to 1.2113". This *strengthens* the claim being made ("unmoved"); it
-   is a presentational rounding slip, not a substantive error. Flagged for the
-   author to correct in the paper.
+   is a presentational rounding slip, not a substantive error.
+
+   The slip is **isolated**: the annual pair in the same sentence — "1.227 to
+   1.225 on the annual panel, standard error unchanged" — reproduces exactly
+   (1.226704 → 1.225332, SE ratio 0.9923), as do both Φ values and every other
+   figure quoted around it. Flagged for the author to correct in the paper.
+
+---
+
+## NON-DETERMINISM — one analysis is not reproducible run to run
+
+**`R/25` section (3), the comuna-block bootstrap (Table S21).** The
+deterministic columns reproduce exactly (β and model-based SE are `identical()`
+to the source, max difference 0). The bootstrap columns do not, and cannot:
+
+```r
+set.seed(20260815)
+...
+res <- mclapply(seq_len(B), function(b) { dr <- sample(coms, ...) }, mc.cores = NCORE)
+```
+
+`set.seed()` before `parallel::mclapply()` does **not** control the child
+processes' random streams. With the default `mc.set.seed = TRUE` each fork
+seeds itself from its process ID and the clock, so the resamples differ on every
+run. Making it reproducible needs `RNGkind("L'Ecuyer-CMRG")` before the seed
+(and `mc.reset.stream()`); `NCORE` is also machine-dependent
+(`min(8, detectCores() - 2)`), which changes how the work is split.
+
+**This is inherited from the working repository, not introduced by the port**
+(the seed is present in both, in the same place), so it has been left exactly as
+written rather than "fixed" into a third set of numbers.
+
+What it means in practice — SE ratio (bootstrap / model):
+
+| target | term | published run | this run |
+|---|---|---|---|
+| pooled cross-section | poverty | 1.321 | 1.173 |
+| pooled cross-section | rurality | 1.166 | 1.203 |
+| pooled cross-section | indigeneity | 1.714 | 1.640 |
+| comuna × period panel | poverty | 1.194 | 1.201 |
+| comuna × period panel | rurality | 1.189 | 1.168 |
+| comuna × period panel | indigeneity | 1.566 | 1.581 |
+
+The paper quotes **1.19–1.57 on the panel and 1.17–1.71 on the pooled
+cross-section**; this run gives **1.17–1.58** and **1.17–1.64**. Poverty's
+bootstrap CI is **1.16–1.33** in the published run and **1.17–1.31** here. The
+divergence is confined to exactly six lines of `tables_S24_S26.tex` — the
+bootstrap SE and bootstrap CI columns of Table S21; the Table S19 and S20
+blocks of that file are byte-identical, as is Figure S14, which plots the
+permutation-null quantities rather than the bootstrap. The
+substantive claim is unaffected — bootstrap SEs exceed model SEs by roughly
+1.2–1.7× in both runs, and the pooled cross-section, which has no scope for
+serial correlation, shows *at least as much* inflation as the panel, which is
+the entire point of that comparison. But **a reviewer re-running this script
+will not reproduce the quoted range digits**, and should not be surprised by
+that. The author may wish either to add the two lines that fix the parallel
+RNG and re-quote, or to state in Table S21's caption that the bootstrap is
+Monte Carlo and the ratios carry roughly ±0.05 of simulation noise.
 
 ---
 
