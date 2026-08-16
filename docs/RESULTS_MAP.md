@@ -84,8 +84,8 @@ could not be tied to a script at all.
 | **Table S14** — MAUP, per-SD **and fixed-metric** columns (was S15) | `R/30` §1 + §fixed-metric | `maup_scales.csv`, `maup_scale_invariant.csv` | ✅ fixed metric poverty +4.35 pp 1.220/1.124/0.997; latitude +5.88° 1.151/1.104/1.065; SDs 4.35→2.95→2.53 and 5.88→8.46→9.02 |
 | **Table S15** — adjacency graph construction (NEW) | `R/12` §1 | `adjacency_summary.csv`, `adjacency_isolates.csv`, `adjacency_bridges.csv` | ✅ 847 contiguity edges, 4 isolates, +8, 2 components, +1 bridge, **856 edges**, degree median 5 (1–12) |
 | **Table S16** — suicide: heterogeneity vs dependence (NEW) | `R/12` §2 | `suicide_model_fit.csv`, `suicide_model_coefs.csv` | ✅ **exact match, all seven models** (see §5) |
-| **Table S17** — 21-cell matrix under ICAR and BYM (NEW) | `R/12` §3 | `allcause_coefs.csv`, `allcause_rr_wide.csv`, `allcause_concordance.csv` | ✅ produced |
-| **Table S18** — fit and residual Moran's I, four specifications, incl. the areal-effect-excluded column (NEW) | `R/12` §3 + §4 | `allcause_diagnostics.csv`, `allcause_moran.csv`, `allcause_moran_nore.csv` | ✅ produced |
+| **Table S17** — 21-cell matrix under ICAR and BYM (NEW) | `R/12` §3 | `allcause_coefs.csv`, `allcause_rr_wide.csv`, `allcause_concordance.csv` | ✅ produced; the LaTeX rendering `tables_S16_S19.tex` is **byte-identical** to the source |
+| **Table S18** — fit and residual Moran's I, four specifications, incl. the areal-effect-excluded column (NEW) | `R/12` §3 + §4 | `allcause_diagnostics.csv`, `allcause_moran.csv`, `allcause_moran_nore.csv` | ✅ `allcause_moran_nore.csv` **bit-identical** to the source: areal-effect-excluded I = 0.119–0.613 (paper: 0.12–0.61), p = 0.001 in all 14 fits, and in **14 of 14** it exceeds the corresponding non-spatial model's I (0.095–0.452; paper: 0.10–0.45) |
 | **Table S19** — residual **temporal** dependence (NEW) | `R/25` §1, §4, §6 | `temporal_ac_period_panel.csv`, `temporal_ac_annual_panel.csv` | ⏳ not run here |
 | **Table S20** — model-based AR(1) checks (NEW) | `R/25` §2 | `ar1_model_comparison.csv`, `ar1_status.csv`, `ar1_gamm_phi.csv` | ⏳ |
 | **Table S21** — comuna-block bootstrap SEs (NEW) | `R/25` §3 | `block_bootstrap.csv` | ⏳ |
@@ -185,11 +185,21 @@ manuscript:
 * **`R/25_temporal_dependence.R`** — Tables S19–S21 and Figure S14. It needs
   30–90 minutes (a 7,590-cell `bam` fit, 999 bootstrap refits, and `gamm` +
   `corAR1`). Not attempted.
-* **`R/12` sections (4)–(5) and (7)** — the areal-effect-excluded Moran column
-  of Table S18, the refreshed `tables_S16_S19.tex`, and the `spdep`
-  cross-check. `R/12` sections (0)–(3) and (6) *were* run and verified exactly;
-  the script was then rebuilt from the current r3b with three new sections, and
-  the re-run was still in progress. Table S18's other columns are verified.
+* **`R/12` section (7)** — the optional `spdep` cross-check. Its first half is
+  verified (`spdep::poly2nb(queen=TRUE)` and the script's `sf::st_intersects`
+  both give **847 edges, `identical = TRUE`, 4 isolates**, which is the claim
+  made in the script's own header). The second half — residual Moran's I on the
+  adjacency weights — needed a repo-specific fix (see note ③) and its re-run was
+  still in progress. Sections (0)–(6) are all run and verified.
+
+> ③ **A composition artefact worth knowing about.** In the working repository
+> each `r3b/0*.R` file was a separate process that re-sourced `00_common.R`.
+> Concatenating them into one script means section (6) rebinds `base` to
+> `adjacency_degrees.csv` — a different table with no `com` column — which broke
+> section (7). Section (7) now takes the comuna ordering from the saved
+> adjacency object and the coordinates from `adjacency_degrees.csv` explicitly,
+> rather than inheriting whatever `base` happens to hold. No analysis changed;
+> this is purely a consequence of the one-file layout.
 
 Everything else above carries a ✅ or an explicit raw-data gate.
 

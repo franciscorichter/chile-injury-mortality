@@ -49,59 +49,87 @@ TPRS $+$ iid & $1.24$ ($1.18$--$1.30$) & $238.8$ & $2716.7$ & $97.3$ & $0.083$ (
 
 \begin{table}[htbp]
 \centering\small
-\caption{\textbf{Table S18.} All seven injury causes under the BYM specification (structured ICAR $+$ unstructured iid comuna effects on the adjacency graph of Table~S16), beside the thin-plate-surface primary models of Table~3. Rate ratio per $+1$ SD with $95\%$ CI; $q$ is the Benjamini--Hochberg value across the $21$ cause$\times$covariate tests within the BYM specification. $345$ comunas, 2002--2023; negative-binomial family, offset $=$ log expected count.}
-\begin{tabular}{@{}llcccc@{}}
+\caption{\textbf{Table S18.} The full cause$\times$covariate matrix under the two adjacency-based areal specifications---an intrinsic conditional autoregressive (ICAR) comuna effect, and the BYM combination of that effect with an unstructured comuna effect, both on the graph of Table~S16---beside the thin-plate-surface primary models of Table~\ref{tab:spatmatrix}. Rate ratio per $+1$ SD with $95\%$ CI; $q$ is the Benjamini--Hochberg value across the $21$ cause$\times$covariate tests \emph{within} each specification. $345$ comunas, 2002--2023; negative-binomial family, offset $=$ log expected count. All $21$ cells agree in direction across the three specifications and $20$ of $21$ agree in FDR significance, the exception being rurality and accidental poisoning; the largest shift in any rate ratio between the surface and the BYM model is $0.062$.}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
- & & \multicolumn{2}{c}{BYM (ICAR $+$ iid)} & \multicolumn{2}{c}{TPRS surface (primary)} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Cause & Covariate & RR ($95\%$ CI) & $q$ & RR ($95\%$ CI) & $q$ \\
+ & & \multicolumn{2}{c}{TPRS surface (primary)} & \multicolumn{2}{c}{ICAR} & \multicolumn{2}{c}{BYM (ICAR $+$ iid)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Cause & Covariate & RR ($95\%$ CI) & $q$ & RR ($95\%$ CI) & $q$ & RR ($95\%$ CI) & $q$ \\
 \midrule
-Suicide & Poverty & $1.22$ ($1.16$--$1.28$) & $<.001$ & $1.24$ ($1.18$--$1.30$) & $<.001$ \\
- & Rurality & $0.96$ ($0.92$--$1.01$) & $0.155$ & $0.99$ ($0.94$--$1.03$) & $0.727$ \\
- & Indigeneity & $1.03$ ($0.97$--$1.09$) & $0.313$ & $1.00$ ($0.95$--$1.06$) & $0.903$ \\
+Suicide & Poverty & $1.24$ ($1.18$--$1.30$) & $<.001$ & $1.22$ ($1.16$--$1.28$) & $<.001$ & $1.22$ ($1.16$--$1.28$) & $<.001$ \\
+ & Rurality & $0.99$ ($0.94$--$1.03$) & $0.727$ & $0.96$ ($0.92$--$1.01$) & $0.131$ & $0.96$ ($0.92$--$1.01$) & $0.155$ \\
+ & Indigeneity & $1.00$ ($0.95$--$1.06$) & $0.903$ & $1.03$ ($0.97$--$1.09$) & $0.293$ & $1.03$ ($0.97$--$1.09$) & $0.313$ \\
 \addlinespace
-Transport & Poverty & $1.06$ ($1.01$--$1.12$) & $0.033$ & $1.09$ ($1.03$--$1.14$) & $0.005$ \\
- & Rurality & $1.09$ ($1.05$--$1.14$) & $<.001$ & $1.10$ ($1.05$--$1.15$) & $<.001$ \\
- & Indigeneity & $1.03$ ($0.98$--$1.10$) & $0.282$ & $1.00$ ($0.94$--$1.07$) & $0.963$ \\
+Transport & Poverty & $1.09$ ($1.03$--$1.14$) & $0.005$ & $1.06$ ($1.01$--$1.12$) & $0.033$ & $1.06$ ($1.01$--$1.12$) & $0.033$ \\
+ & Rurality & $1.10$ ($1.05$--$1.15$) & $<.001$ & $1.09$ ($1.05$--$1.14$) & $<.001$ & $1.09$ ($1.05$--$1.14$) & $<.001$ \\
+ & Indigeneity & $1.00$ ($0.94$--$1.07$) & $0.963$ & $1.03$ ($0.98$--$1.10$) & $0.282$ & $1.03$ ($0.98$--$1.10$) & $0.282$ \\
 \addlinespace
-Falls & Poverty & $1.11$ ($1.06$--$1.16$) & $<.001$ & $1.11$ ($1.06$--$1.17$) & $<.001$ \\
- & Rurality & $0.91$ ($0.87$--$0.95$) & $<.001$ & $0.90$ ($0.86$--$0.94$) & $<.001$ \\
- & Indigeneity & $0.99$ ($0.94$--$1.04$) & $0.687$ & $0.99$ ($0.94$--$1.05$) & $0.847$ \\
+Falls & Poverty & $1.11$ ($1.06$--$1.17$) & $<.001$ & $1.11$ ($1.06$--$1.16$) & $<.001$ & $1.11$ ($1.06$--$1.16$) & $<.001$ \\
+ & Rurality & $0.90$ ($0.86$--$0.94$) & $<.001$ & $0.91$ ($0.86$--$0.95$) & $<.001$ & $0.91$ ($0.87$--$0.95$) & $<.001$ \\
+ & Indigeneity & $0.99$ ($0.94$--$1.05$) & $0.847$ & $0.99$ ($0.94$--$1.04$) & $0.667$ & $0.99$ ($0.94$--$1.04$) & $0.687$ \\
 \addlinespace
-Drowning & Poverty & $1.06$ ($0.98$--$1.16$) & $0.196$ & $1.05$ ($0.96$--$1.14$) & $0.328$ \\
- & Rurality & $1.30$ ($1.21$--$1.40$) & $<.001$ & $1.35$ ($1.26$--$1.46$) & $<.001$ \\
- & Indigeneity & $1.16$ ($1.06$--$1.26$) & $0.002$ & $1.13$ ($1.03$--$1.24$) & $0.015$ \\
+Drowning & Poverty & $1.05$ ($0.96$--$1.14$) & $0.328$ & $1.06$ ($0.98$--$1.16$) & $0.196$ & $1.06$ ($0.98$--$1.16$) & $0.196$ \\
+ & Rurality & $1.35$ ($1.26$--$1.46$) & $<.001$ & $1.30$ ($1.21$--$1.40$) & $<.001$ & $1.30$ ($1.21$--$1.40$) & $<.001$ \\
+ & Indigeneity & $1.13$ ($1.03$--$1.24$) & $0.015$ & $1.16$ ($1.06$--$1.26$) & $0.002$ & $1.16$ ($1.06$--$1.26$) & $0.002$ \\
 \addlinespace
-Acc.\ poisoning & Poverty & $1.19$ ($1.07$--$1.32$) & $0.002$ & $1.25$ ($1.13$--$1.39$) & $<.001$ \\
- & Rurality & $0.94$ ($0.85$--$1.03$) & $0.200$ & $0.88$ ($0.80$--$0.98$) & $0.027$ \\
- & Indigeneity & $1.28$ ($1.15$--$1.43$) & $<.001$ & $1.34$ ($1.19$--$1.50$) & $<.001$ \\
+Acc.\ poisoning & Poverty & $1.25$ ($1.13$--$1.39$) & $<.001$ & $1.19$ ($1.07$--$1.32$) & $0.002$ & $1.19$ ($1.07$--$1.32$) & $0.002$ \\
+ & Rurality & $0.88$ ($0.80$--$0.98$) & $0.027$ & $0.94$ ($0.85$--$1.03$) & $0.200$ & $0.94$ ($0.85$--$1.03$) & $0.200$ \\
+ & Indigeneity & $1.34$ ($1.19$--$1.50$) & $<.001$ & $1.28$ ($1.15$--$1.43$) & $<.001$ & $1.28$ ($1.15$--$1.43$) & $<.001$ \\
 \addlinespace
-Fire/smoke & Poverty & $1.20$ ($1.10$--$1.31$) & $<.001$ & $1.19$ ($1.09$--$1.29$) & $<.001$ \\
- & Rurality & $1.07$ ($0.98$--$1.16$) & $0.159$ & $1.07$ ($0.99$--$1.15$) & $0.147$ \\
- & Indigeneity & $1.07$ ($0.98$--$1.18$) & $0.166$ & $1.07$ ($0.99$--$1.16$) & $0.147$ \\
+Fire/smoke & Poverty & $1.19$ ($1.09$--$1.29$) & $<.001$ & $1.19$ ($1.09$--$1.30$) & $<.001$ & $1.20$ ($1.10$--$1.31$) & $<.001$ \\
+ & Rurality & $1.07$ ($0.99$--$1.15$) & $0.147$ & $1.07$ ($0.99$--$1.16$) & $0.143$ & $1.07$ ($0.98$--$1.16$) & $0.159$ \\
+ & Indigeneity & $1.07$ ($0.99$--$1.16$) & $0.147$ & $1.08$ ($0.98$--$1.18$) & $0.156$ & $1.07$ ($0.98$--$1.18$) & $0.166$ \\
 \addlinespace
-Homicide & Poverty & $1.27$ ($1.16$--$1.39$) & $<.001$ & $1.27$ ($1.16$--$1.39$) & $<.001$ \\
- & Rurality & $0.78$ ($0.72$--$0.85$) & $<.001$ & $0.77$ ($0.70$--$0.83$) & $<.001$ \\
- & Indigeneity & $1.21$ ($1.10$--$1.34$) & $<.001$ & $1.25$ ($1.13$--$1.38$) & $<.001$ \\
+Homicide & Poverty & $1.27$ ($1.16$--$1.39$) & $<.001$ & $1.27$ ($1.16$--$1.39$) & $<.001$ & $1.27$ ($1.16$--$1.39$) & $<.001$ \\
+ & Rurality & $0.77$ ($0.70$--$0.83$) & $<.001$ & $0.78$ ($0.72$--$0.85$) & $<.001$ & $0.78$ ($0.72$--$0.85$) & $<.001$ \\
+ & Indigeneity & $1.25$ ($1.13$--$1.38$) & $<.001$ & $1.21$ ($1.10$--$1.34$) & $<.001$ & $1.21$ ($1.10$--$1.34$) & $<.001$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering\small
-\caption{\textbf{Table S19.} Residual global Moran's $I$ (deviance residuals; $k=8$ nearest-neighbour row-standardized weights, $999$-permutation $p$) for every injury cause under four specifications: the non-spatial descriptive screen, the thin-plate-surface primary model, the ICAR-only model and the BYM model. The adjacency-based terms remove the residue that the continuous surface leaves for suicide, fire/smoke and homicide.}
-\begin{tabular}{@{}lcccc@{}}
+\caption{\textbf{Table S19.} Fit and residual spatial autocorrelation for every injury cause under four specifications: the non-spatial descriptive screen, the thin-plate-surface primary model, the ICAR model and the BYM model. EDF is the total effective degrees of freedom of the model ($345$ comunas); Moran's $I$ is computed on the deviance residuals with $k=8$ nearest-neighbour row-standardized weights and a $999$-permutation $p$. The ICAR model lowers the AIC relative to the surface for every cause. Residual Moran's $I$ must be read with care once an areal effect is in the model: because that effect carries one parameter per comuna, it absorbs comuna-level residual structure almost by construction, so the near-zero values in the ICAR and BYM rows of the fifth column are largely mechanical rather than evidence that spatial dependence has been explained away. The final column recomputes the same statistic with the areal effect \emph{excluded} from the prediction. It is substantial and highly significant for every cause ($I=0.12$--$0.61$, $p=0.001$ throughout) and in all $14$ fits it \emph{exceeds} the residual $I$ of the corresponding non-spatial model on the same three covariates ($0.10$--$0.45$): estimating the covariates alongside an areal term leaves more spatial structure in the covariate part of the prediction, not less. The honest reading is therefore that the areal specifications fit better and leave the covariate estimates essentially unchanged (Table~S18), not that they eliminate spatial dependence. In the BYM fits for transport, drowning, accidental poisoning and homicide the unstructured component shrinks to zero effective degrees of freedom, so the BYM model collapses onto the ICAR model; for suicide, falls and fire/smoke it instead absorbs the negative-binomial overdispersion (the dispersion parameter $\theta$ diverging), which is the known non-identifiability of an area-level unstructured effect and a count-model dispersion parameter when there is one observation per area.}
+\begin{tabular}{@{}llrrcc@{}}
 \toprule
- & Non-spatial screen & TPRS surface & ICAR only & BYM \\
-Cause & $I$ ($p$) & $I$ ($p$) & $I$ ($p$) & $I$ ($p$) \\
+ & & & & \multicolumn{2}{c}{Residual Moran's $I$ ($p$)} \\
+\cmidrule(lr){5-6}
+Cause & Specification & Total EDF & AIC & Full model & Areal effect excluded \\
 \midrule
-Suicide & $0.172$ ($0.001$) & $0.095$ ($0.001$) & $-0.013$ ($0.668$) & $0.016$ ($0.220$) \\
-Transport & $0.286$ ($0.001$) & $0.016$ ($0.226$) & $-0.031$ ($0.884$) & $-0.031$ ($0.884$) \\
-Falls & $0.096$ ($0.001$) & $0.046$ ($0.029$) & $0.020$ ($0.173$) & $0.029$ ($0.107$) \\
-Drowning & $0.249$ ($0.001$) & $-0.041$ ($0.924$) & $-0.052$ ($0.979$) & $-0.052$ ($0.979$) \\
-Acc.\ poisoning & $0.251$ ($0.001$) & $0.077$ ($0.004$) & $-0.025$ ($0.807$) & $-0.025$ ($0.807$) \\
-Fire/smoke & $0.195$ ($0.001$) & $0.104$ ($0.002$) & $-0.002$ ($0.487$) & $0.013$ ($0.276$) \\
-Homicide & $0.201$ ($0.001$) & $0.109$ ($0.001$) & $0.029$ ($0.087$) & $0.029$ ($0.087$) \\
+Suicide & Non-spatial screen & $5.0$ & $2888.6$ & $0.172$ ($0.001$) & --- \\
+ & TPRS surface & $16.0$ & $2882.0$ & $0.095$ ($0.001$) & --- \\
+ & ICAR & $97.9$ & $2835.1$ & $-0.013$ ($0.668$) & $0.333$ ($0.001$) \\
+ & BYM & $232.6$ & $2714.2$ & $0.016$ ($0.220$) & $0.323$ ($0.001$) \\
+\addlinespace
+Transport & Non-spatial screen & $5.0$ & $3104.1$ & $0.286$ ($0.001$) & --- \\
+ & TPRS surface & $42.6$ & $2983.0$ & $0.016$ ($0.226$) & --- \\
+ & ICAR & $126.5$ & $2954.5$ & $-0.031$ ($0.884$) & $0.451$ ($0.001$) \\
+ & BYM & $126.5$ & $2973.4$ & $-0.031$ ($0.884$) & $0.451$ ($0.001$) \\
+\addlinespace
+Falls & Non-spatial screen & $5.0$ & $2286.6$ & $0.096$ ($0.001$) & --- \\
+ & TPRS surface & $15.3$ & $2281.5$ & $0.046$ ($0.029$) & --- \\
+ & ICAR & $35.1$ & $2278.4$ & $0.020$ ($0.173$) & $0.119$ ($0.001$) \\
+ & BYM & $116.3$ & $2329.6$ & $0.029$ ($0.107$) & $0.145$ ($0.001$) \\
+\addlinespace
+Drowning & Non-spatial screen & $5.0$ & $2397.3$ & $0.249$ ($0.001$) & --- \\
+ & TPRS surface & $45.6$ & $2191.7$ & $-0.041$ ($0.924$) & --- \\
+ & ICAR & $133.0$ & $2180.8$ & $-0.052$ ($0.979$) & $0.613$ ($0.001$) \\
+ & BYM & $133.0$ & $2200.1$ & $-0.052$ ($0.979$) & $0.613$ ($0.001$) \\
+\addlinespace
+Acc.\ poisoning & Non-spatial screen & $5.0$ & $1842.9$ & $0.251$ ($0.001$) & --- \\
+ & TPRS surface & $27.9$ & $1801.4$ & $0.077$ ($0.004$) & --- \\
+ & ICAR & $117.5$ & $1692.7$ & $-0.025$ ($0.807$) & $0.397$ ($0.001$) \\
+ & BYM & $117.5$ & $1708.6$ & $-0.025$ ($0.807$) & $0.397$ ($0.001$) \\
+\addlinespace
+Fire/smoke & Non-spatial screen & $5.0$ & $2119.7$ & $0.195$ ($0.001$) & --- \\
+ & TPRS surface & $13.8$ & $2084.6$ & $0.104$ ($0.002$) & --- \\
+ & ICAR & $81.9$ & $2052.6$ & $-0.002$ ($0.487$) & $0.474$ ($0.001$) \\
+ & BYM & $170.8$ & $2077.4$ & $0.013$ ($0.276$) & $0.435$ ($0.001$) \\
+\addlinespace
+Homicide & Non-spatial screen & $5.0$ & $2460.1$ & $0.201$ ($0.001$) & --- \\
+ & TPRS surface & $24.0$ & $2445.1$ & $0.109$ ($0.001$) & --- \\
+ & ICAR & $75.4$ & $2420.5$ & $0.029$ ($0.087$) & $0.261$ ($0.001$) \\
+ & BYM & $75.5$ & $2432.6$ & $0.029$ ($0.087$) & $0.261$ ($0.001$) \\
 \bottomrule
 \end{tabular}
 \end{table}

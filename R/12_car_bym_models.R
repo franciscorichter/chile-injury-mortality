@@ -854,8 +854,15 @@ NB   <- readRDS(path_model("adjacency_nb.rds"))
 fits <- readRDS(path_model("suicide_fits.rds"))
 
 ## (i) contiguity cross-check
+## NOTE (repo-specific): section (6) rebinds `base` to adjacency_degrees.csv,
+## which has no `com` column, so the comuna ordering is taken from the saved
+## adjacency object instead of from `base`. In the working repository each of
+## these sections was a separate process that re-sourced 00_common.R.
+.com_order <- NB$com
+N <- length(.com_order)
 sf::sf_use_s2(FALSE)
-gsub_ <- geo[match(base$com, geo$com), ]
+gsub_ <- geo[match(.com_order, geo$com), ]
+stopifnot(nrow(gsub_) == N, all(gsub_$com == .com_order))
 nb_sp <- suppressWarnings(poly2nb(sf::st_geometry(gsub_), queen=TRUE))
 A_sp  <- matrix(0L, N, N)
 for(i in seq_len(N)) if(nb_sp[[i]][1] != 0) A_sp[i, nb_sp[[i]]] <- 1L
@@ -869,7 +876,14 @@ cat(sprintf("    spdep isolates = %d ; ours = %d\n",
             sum(rowSums(A_sp)==0), sum(deg$n_neighbours_contiguity==0)))
 
 ## (ii)+(iii) Moran on two weight conventions
-lw_knn <- nb2listw(knn2nb(knearneigh(as.matrix(base[,c("LON","LAT")]), k=8)),
+## Centroid coordinates in the same order as the adjacency object. Taken from
+## adjacency_degrees.csv (written by section 1) rather than from `base`, which
+## section (6) has rebound -- see the note above.
+.deg <- read.csv(path_tab("adjacency_degrees.csv"))
+.deg <- .deg[match(.com_order, .deg$comuna_code), ]
+stopifnot(nrow(.deg) == N, all(.deg$comuna_code == .com_order))
+.xy  <- as.matrix(.deg[, c("lon", "lat")])
+lw_knn <- nb2listw(knn2nb(knearneigh(.xy, k=8)),
                    style="W")
 lw_adj <- mat2listw(A_mine, style="W")
 res <- data.frame()
