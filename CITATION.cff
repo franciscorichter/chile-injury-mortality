@@ -3,7 +3,7 @@ message: >-
   If you use this software or the derived data tables, please cite both the
   software (this repository) and the article it replicates.
 title: >-
-  Replication code and derived data for "Decomposing the Latitude Gradient of
+  Replication code and derived data for "The Latitude Gradient of
   Injury-Cause Mortality across Chile's Comunas, 2002-2023"
 abstract: >-
   Full analysis pipeline in R for a national comuna-level ecological study of
@@ -16,6 +16,8 @@ abstract: >-
   E-values, an undetermined-intent misclassification analysis, and all
   manuscript figures and tables.
 type: software
+version: 1.0.0
+date-released: 2026-12-07
 authors:
   - family-names: Richter
     given-names: Francisco
@@ -35,8 +37,8 @@ keywords:
 preferred-citation:
   type: article
   title: >-
-    Decomposing the Latitude Gradient of Injury-Cause Mortality across Chile's
-    Comunas, 2002-2023: an ecological study
+    The Latitude Gradient of Injury-Cause Mortality across Chile's Comunas,
+    2002-2023: an ecological study
   authors:
     - family-names: Richter
       given-names: Francisco
@@ -44,4 +46,4 @@ preferred-citation:
       affiliation: Università della Svizzera italiana, Lugano, Switzerland
   journal: International Journal of Health Geographics
   year: 2026
-  status: submitted
+  doi: 10.1186/s12942-026-00517-y

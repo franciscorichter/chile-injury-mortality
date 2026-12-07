@@ -5,7 +5,8 @@ Replication code and derived data for
 > **The Latitude Gradient of Injury-Cause Mortality across Chile's Comunas,
 > 2002–2023: an ecological study**
 > Francisco Richter (Università della Svizzera italiana, Lugano)
-> *International Journal of Health Geographics*.
+> *International Journal of Health Geographics* (2026).
+> <https://doi.org/10.1186/s12942-026-00517-y>
 
 ## What the paper does
 
@@ -201,20 +202,19 @@ Machine-readable metadata is in `CITATION.cff`.
 ```bibtex
 @article{richter2026chile,
   author  = {Richter, Francisco},
-  title   = {Decomposing the Latitude Gradient of Injury-Cause Mortality
-             across Chile's Comunas, 2002--2023: an ecological study},
+  title   = {The Latitude Gradient of Injury-Cause Mortality across Chile's
+             Comunas, 2002--2023: an ecological study},
   journal = {International Journal of Health Geographics},
   year    = {2026},
-  note    = {Under revision}
+  doi     = {10.1186/s12942-026-00517-y}
 }
 
 @software{richter2026chilecode,
   author = {Richter, Francisco},
-  title  = {Replication code and derived data for "Decomposing the Latitude
-            Gradient of Injury-Cause Mortality across Chile's Comunas,
-            2002--2023"},
+  title  = {Replication code and derived data for "The Latitude Gradient of
+            Injury-Cause Mortality across Chile's Comunas, 2002--2023"},
   year   = {2026},
-  note   = {A Zenodo DOI will be minted for the archived release at acceptance}
+  url    = {https://github.com/franciscorichter/chile-injury-mortality}
 }
 ```
 
