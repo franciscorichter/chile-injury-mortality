@@ -8,6 +8,10 @@ Replication code and derived data for
 > *International Journal of Health Geographics* (2026).
 > <https://doi.org/10.1186/s12942-026-00517-y>
 
+The code and derived tables are archived on Zenodo:
+<https://doi.org/10.5281/zenodo.24930030> (all versions; v1.0.0 is
+<https://doi.org/10.5281/zenodo.24930031>).
+
 ## What the paper does
 
 Chile is 4,300 km long but rarely 200 km wide, so latitude is its dominant

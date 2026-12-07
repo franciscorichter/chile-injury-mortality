@@ -16,6 +16,7 @@ abstract: >-
   E-values, an undetermined-intent misclassification analysis, and all
   manuscript figures and tables.
 type: software
+doi: 10.5281/zenodo.24930030
 version: 1.0.0
 date-released: 2026-12-07
 authors:
